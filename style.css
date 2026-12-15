@@ -897,6 +897,7 @@ html:has(> body.no-scroll) { background-color: color-mix(in srgb, var(--paper) 4
 /* écran : coins arrondis et barre d’état (la page commence sous l’îlot, comme dans Safari).
    La capture garde ses angles droits : sinon le navigateur arrondit et rogne son bord haut. */
 .phone-screen { box-sizing: border-box; padding-top: 12%; border-radius: 13.6% / 6.3%; overflow: hidden; background-color: var(--sb, #16171d); }
+.phone-screen--full { padding-top: 0; }
 .phone-screen > img, .g-item .phone-screen > img { display: block; width: 100%; border-radius: 0; background-color: transparent; }
 /* image animée : image fixe d'abord (main.js), bouton Pause / Lecture dans l'image */
 .g-anim { position: relative; }

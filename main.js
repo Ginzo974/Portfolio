@@ -640,8 +640,9 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   };
   // fenêtre de navigateur et téléphone : cadres en CSS, sans faux contenu d'interface
   const browserWin = (p, m, sizes, eager) => `<div class="browser"><div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-url">${linkName(p)}</span><span></span></div>${pic(p, m, sizes, eager)}</div>`;
-  // sb : couleur du haut de la capture, pour la barre d’état sous la Dynamic Island
-  const phoneEl = (p, m, sizes, eager) => `<div class="phone"${m.sb ? ` style="--sb: ${m.sb}"` : ''}><div class="phone-screen">${pic(p, m, sizes, eager)}</div></div>`;
+  // sb : couleur du haut de la capture, pour la barre d’état sous la Dynamic Island ;
+  // full : la capture inclut déjà sa barre d’état (page qui commence par une photo)
+  const phoneEl = (p, m, sizes, eager) => `<div class="phone"${m.sb ? ` style="--sb: ${m.sb}"` : ''}><div class="phone-screen${m.full ? ' phone-screen--full' : ''}">${pic(p, m, sizes, eager)}</div></div>`;
   // image animée : son image fixe d'abord, l'animation seulement quand elle est à l'écran (animSet)
   const PLAY_IC = '<svg class="g-play-ic" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path class="i-pause" d="M2 1h2v8H2zM6 1h2v8H6z"/><path class="i-play" d="M2.5 1 9 5l-6.5 4z"/></svg>';
   const media = (p, m, sizes, eager) => m.anim

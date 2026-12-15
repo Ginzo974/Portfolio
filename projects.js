@@ -27,7 +27,7 @@ window.PROJECTS = [
     linkLabel: 'Voir wei-go.fr',
     cover: { w: 800, tint: '#272f22', card: true },
     hero: { type: 'browser', ...im('hd-accueil', 2880, 1602, [1440, 2880], "Page d’accueil du site WEI & GO sur ordinateur : titre « Ton WEI, inoubliable. » sur une photo d’étudiants en rouge qui font la fête, boutons « Demander un devis » et « Voir nos séjours », bandeau de destinations."),
-      phone: im('hd-accueil-mobile', 1170, 2532, [780, 1170], "Accueil du site WEI & GO sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours ».", { sb: '#404a3f' }) },
+      phone: im('hd-accueil-mobile-full', 1170, 2532, [780, 1170], "Accueil du site WEI & GO sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours ».", { full: true }) },
     pitch: "En bref : l’ancien site de WEI & GO, la marque de voyages étudiants du groupe LEZGO, avait vieilli : quatre polices dont deux manuscrites, un vert fluo, et une demande de devis rangée dans la page Contact, entre la présentation de l’équipe et les mentions légales. J’ai refait tout le site, de la direction graphique au parcours, pour qu’un BDE demande son devis depuis l’accueil, en sachant ce qui est inclus et ce qui se passe ensuite. Prototypé dans Lovable, intégré avec Claude Code, le site est en ligne.",
     facts: [['Client', 'Groupe LEZGO'], ['Rôle', 'Product design, prototypage, intégration'], ['Outils', 'Lovable, Claude Code, React, WordPress'], ['Contexte', 'Alternance']],
     cols: [
@@ -63,7 +63,7 @@ window.PROJECTS = [
         im('hd-accueil', 2880, 1602, [1440, 2880], "Nouvel accueil : titre « Ton WEI, inoubliable. » sur une photo d’étudiants qui font la fête, boutons « Demander un devis » et « Voir nos séjours ».")] },
       { layout: 'phones', caption: 'Sur téléphone, avant puis après', items: [
         im('hd-avant-mobile', 1170, 2532, [780, 1170], "Ancien accueil sur mobile : logo, slogan manuscrit sur deux lignes et fil d’Ariane, puis une photo de piste de ski avec le bouton « Demande de devis ».", { sb: '#f2f2f2' }),
-        im('hd-accueil-mobile', 1170, 2532, [780, 1170], "Nouvel accueil sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours ».", { sb: '#404a3f' })] },
+        im('hd-accueil-mobile-full', 1170, 2532, [780, 1170], "Nouvel accueil sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours ».", { full: true })] },
       { head: 'Quatre décisions' },
       { layout: 'aside', caption: '1. Une identité qui parle à des étudiants', text: "L’ancien site mélangeait quatre polices, dont deux manuscrites, sur un vert fluo. J’ai gardé une seule famille, Plus Jakarta Sans, du medium à l’extra-gras : le titre passe de 16 à 112 pixels et porte la promesse. Nouvelles couleurs : un vert forêt et un crème pour l’ambiance, un jaune réservé au devis. Des animations donnent du rythme à la page, et l’accueil passe de seize à huit sections.", items: [
         im('hd-direction', 1500, 1260, [800, 1500], "Haut du nouvel accueil en gros plan : logo WAG, étiquette « Spécialiste voyages étudiants depuis 2016 », titre « Ton WEI, inoubliable. » en très grandes lettres blanches et vertes, bouton jaune « Demander un devis » et bouton « Voir nos séjours ».")] },
