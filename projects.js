@@ -16,10 +16,10 @@
 window.PROJECTS = [
   {
     id: 'wei',
-    summary: 'Refondre la demande de devis des voyages étudiants, du prototype au site en ligne.',
+    summary: 'Refaire le site des voyages étudiants WEI & GO, de la direction graphique à la demande de devis.',
     title: 'WEI & GO',
     tag: 'Live',
-    kind: 'Site avec demande de devis',
+    kind: 'Refonte de site',
     role: 'Product design · Intégration',
     year: '2026',
     tools: 'Lovable, Claude Code, React, WordPress',
@@ -28,7 +28,7 @@ window.PROJECTS = [
     cover: { w: 800, tint: '#272f22', card: true },
     hero: { type: 'browser', ...im('hd-accueil', 2880, 1602, [1440, 2880], "Page d’accueil du site WEI & GO sur ordinateur : titre « Ton WEI, inoubliable. » sur une photo d’étudiants en rouge qui font la fête, boutons « Demander un devis » et « Voir nos séjours », bandeau de destinations."),
       phone: im('hd-accueil-mobile', 1170, 2532, [780, 1170], "Accueil du site WEI & GO sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours ».", { sb: '#404a3f' }) },
-    pitch: "En bref : sur l’ancien site de WEI & GO, la marque de voyages étudiants du groupe LEZGO, la demande de devis passait par la page Contact, entre la présentation de l’équipe et les mentions légales. J’ai refait le parcours pour qu’un BDE demande son devis depuis l’accueil, en sachant ce qui est inclus et ce qui se passe ensuite. Prototypé dans Lovable, intégré avec Claude Code, le site est en ligne.",
+    pitch: "En bref : l’ancien site de WEI & GO, la marque de voyages étudiants du groupe LEZGO, avait vieilli : quatre polices dont deux manuscrites, un vert fluo, et une demande de devis rangée dans la page Contact, entre la présentation de l’équipe et les mentions légales. J’ai refait tout le site, de la direction graphique au parcours, pour qu’un BDE demande son devis depuis l’accueil, en sachant ce qui est inclus et ce qui se passe ensuite. Prototypé dans Lovable, intégré avec Claude Code, le site est en ligne.",
     facts: [['Client', 'Groupe LEZGO'], ['Rôle', 'Product design, prototypage, intégration'], ['Outils', 'Lovable, Claude Code, React, WordPress'], ['Contexte', 'Alternance']],
     cols: [
       [
@@ -41,7 +41,7 @@ window.PROJECTS = [
       ],
       [
             "Mon rôle et les contraintes",
-            "Seul au design, de l’intention à la mise en ligne. Le site devait rester dans le WordPress du groupe, avec son back-office, pour que l’équipe garde la main sur les contenus. Je l’ai intégré via un thème enfant."
+            "Seul au design, de la direction graphique à la mise en ligne. Le site devait rester dans le WordPress du groupe, avec son back-office, pour que l’équipe garde la main sur les contenus. Je l’ai intégré via un thème enfant."
       ],
       [
             "Ma méthode : prototyper dans le code",
@@ -64,12 +64,14 @@ window.PROJECTS = [
       { layout: 'phones', caption: 'Sur téléphone, avant puis après', items: [
         im('hd-avant-mobile', 1170, 2532, [780, 1170], "Ancien accueil sur mobile : logo, slogan manuscrit sur deux lignes et fil d’Ariane, puis une photo de piste de ski avec le bouton « Demande de devis ».", { sb: '#f2f2f2' }),
         im('hd-accueil-mobile', 1170, 2532, [780, 1170], "Nouvel accueil sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours ».", { sb: '#404a3f' })] },
-      { head: 'Trois décisions' },
-      { layout: 'aside', caption: '1. Le devis devient une destination', text: "Il a sa propre section, accessible depuis l’accueil, au lieu de se perdre dans la page Contact. Le formulaire demande ce dont l’équipe a besoin pour chiffrer : école, type de séjour, ville de départ, nombre de participants, dates et budget. C’est plus de champs qu’avant, mais chacun évite un aller-retour par e-mail.", items: [
+      { head: 'Quatre décisions' },
+      { layout: 'aside', caption: '1. Une identité qui parle à des étudiants', text: "L’ancien site mélangeait quatre polices, dont deux manuscrites, sur un vert fluo. J’ai gardé une seule famille, Plus Jakarta Sans, du medium à l’extra-gras : le titre passe de 16 à 112 pixels et porte la promesse. Nouvelles couleurs : un vert forêt et un crème pour l’ambiance, un jaune réservé au devis. Des animations donnent du rythme à la page, et l’accueil passe de seize à huit sections.", items: [
+        im('hd-direction', 1500, 1260, [800, 1500], "Haut du nouvel accueil en gros plan : logo WAG, étiquette « Spécialiste voyages étudiants depuis 2016 », titre « Ton WEI, inoubliable. » en très grandes lettres blanches et vertes, bouton jaune « Demander un devis » et bouton « Voir nos séjours ».")] },
+      { layout: 'aside', caption: '2. Le devis devient une destination', text: "Il a sa propre section, accessible depuis l’accueil, au lieu de se perdre dans la page Contact. Le formulaire demande ce dont l’équipe a besoin pour chiffrer : école, type de séjour, ville de départ, nombre de participants, dates et budget. C’est plus de champs qu’avant, mais chacun évite un aller-retour par e-mail.", items: [
         im('hd-devis-desktop', 2400, 2192, [800, 1600, 2400], "Section « Devis gratuit. » : formulaire blanc sur fond vert avec les champs nom, téléphone, e-mail, école, type de séjour, ville de départ, nombre de participants, dates et budget, et un bouton « Soumettre ».")] },
-      { layout: 'aside', caption: '2. Dire ce qui est inclus avant qu’on le demande', text: "L’ancienne formule tenait en six paragraphes. Je l’ai ramenée à six blocs, hébergement, restauration, transport, animations, organisation et sécurité, lisibles d’un coup d’œil. Un BDE peut rassurer son bureau sans appeler l’agence.", items: [
+      { layout: 'aside', caption: '3. Dire ce qui est inclus avant qu’on le demande', text: "L’ancienne formule tenait en six paragraphes. Je l’ai ramenée à six blocs, hébergement, restauration, transport, animations, organisation et sécurité, lisibles d’un coup d’œil. Un BDE peut rassurer son bureau sans appeler l’agence.", items: [
         im('hd-inclus-desktop', 2400, 1325, [800, 1600, 2400], "Section « Tout est inclus. » sur fond vert foncé : six blocs avec icônes pour l’hébergement, la restauration, le transport, les animations, l’organisation et la sécurité.")] },
-      { layout: 'aside', caption: '3. Annoncer la suite', text: "« C’est simple. » présente le parcours en quatre étapes, de la demande au départ, avec les délais annoncés par la marque. Le tutoiement remplace le vouvoiement : on parle à des étudiants.", items: [
+      { layout: 'aside', caption: '4. Annoncer la suite', text: "« C’est simple. » présente le parcours en quatre étapes, de la demande au départ, avec les délais annoncés par la marque. Le tutoiement remplace le vouvoiement : on parle à des étudiants.", items: [
         im('hd-etapes-desktop', 2400, 1092, [800, 1600, 2400], "Section « C’est simple. » sur fond beige : quatre étapes numérotées avec icônes, de « Tu remplis le devis » à « Tu profites », avec leurs délais.")] },
       { head: 'Les écrans' },
       { layout: 'browser', caption: 'Les séjours, présentés par format', items: [
