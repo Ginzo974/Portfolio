@@ -92,7 +92,7 @@ window.PROJECTS = [
     link: 'https://www.behance.net/gallery/227402211/QUASAR-Application-ducative',
     linkLabel: 'Voir sur Behance',
     cover: { source: 'behance', w: 800, tint: '#241d47' },
-    hero: { type: 'image', ...im('04-accueil', 1600, 1208, D, "Trois écrans de QUASAR : la progression sur la Terre puis Mars, les niveaux verrouillés et la navigation de l’application.") },
+    hero: { type: 'image', ...im('04-accueil', 1920, 1450, [800, 1600, 1920], "Trois écrans de QUASAR : la progression sur la Terre puis Mars, les niveaux verrouillés et la navigation de l’application.") },
     pitch: "En bref : une application pour faire découvrir le système solaire aux adolescents, sur un brief d’école pour Acadomia. Le défi : qu’apprendre ressemble à jouer. J’ai conçu une progression planète par planète, trois mécaniques de mini-jeux avec leurs états de réussite et d’échec, puis repris mes propres écrans après relecture.",
     facts: [['Contexte', 'Projet d’école, brief fictif'], ['Marque', 'Acadomia'], ['Cible', 'Adolescents'], ['Livrables', 'Logo, écrans mobiles, mini-jeux'], ['Outils', 'Figma, Illustrator, Photoshop']],
     cols: [
@@ -120,20 +120,20 @@ window.PROJECTS = [
     gallery: [
       { head: 'Les écrans' },
       { layout: 'inset', caption: 'L’écran de chargement', items: [
-        im('02-chargement', 1600, 1954, D, "Écran de chargement de l’application Quasar sur deux maquettes d’iPhone, avec le mot « Loading... » en très grand.")] },
+        im('02-chargement', 1920, 2345, [800, 1600, 1920], "Écran de chargement de l’application Quasar sur deux maquettes d’iPhone, avec le mot « Loading... » en très grand.")] },
       { layout: 'inset', caption: 'Le menu principal et sa barre de navigation', items: [
-        im('03-menu', 1600, 1175, D, "Écran « Menu » : la Terre au centre de l’écran et la barre de navigation annotée Accueil, Progression, Cours academia et Paramètre.")] },
+        im('03-menu', 1920, 1410, [800, 1600, 1920], "Écran « Menu » : la Terre au centre de l’écran et la barre de navigation annotée Accueil, Progression, Cours academia et Paramètre.")] },
       { layout: 'inset', caption: 'L’identité de QUASAR', items: [
-        im('hero', 1600, 1042, D, "Logo QUASAR, une orbite blanche traversée par une étoile, sur un fond spatial violet.")] },
+        im('hero', 1920, 1250, [800, 1600, 1920], "Logo QUASAR, une orbite blanche traversée par une étoile, sur un fond spatial violet.")] },
       { layout: 'inset', caption: 'La carte des niveaux à débloquer', items: [
-        im('05-maps', 1600, 1525, D, "Deux écrans « Maps » : un chemin illustré au milieu d’une forêt relie les niveaux, dont « Quizz cosmique » et « Astéroïde ».")] },
+        im('05-maps', 1920, 1830, [800, 1600, 1920], "Deux écrans « Maps » : un chemin illustré au milieu d’une forêt relie les niveaux, dont « Quizz cosmique » et « Astéroïde ».")] },
       { head: 'Les mini-jeux' },
       { layout: 'aside', caption: 'Le quiz, puis le niveau terminé', text: "L’écran de réussite n’existait pas dans ma première version. En relisant mes écrans à froid, j’ai noté cinq corrections : placer les étoiles sous les niveaux, créer cet écran, foncer une icône trop claire, revoir la typographie et remplacer les images pixellisées. Un niveau doit se terminer sur une récompense visible, pas sur un retour silencieux à la carte.", items: [
-        im('06-niveaux-quiz', 1600, 1225, D, "Écrans de niveau « Niveaux » : question sur la plus grosse planète du système solaire avec quatre réponses illustrées, et écran de niveau terminé avec trois étoiles.")] },
+        im('06-niveaux-quiz', 1920, 1470, [800, 1600, 1920], "Écrans de niveau « Niveaux » : question sur la plus grosse planète du système solaire avec quatre réponses illustrées, et écran de niveau terminé avec trois étoiles.")] },
       { layout: 'inset', caption: 'Placer les lunes de Mars sur leur orbite', items: [
-        im('07-niveaux-lunes', 1600, 875, D, "Mini-jeu où il faut placer les lunes de Mars, Phobos et Deimos, sur leurs orbites, en quatre états successifs.")] },
+        im('07-niveaux-lunes', 1920, 1050, [800, 1600, 1920], "Mini-jeu où il faut placer les lunes de Mars, Phobos et Deimos, sur leurs orbites, en quatre états successifs.")] },
       { layout: 'inset', caption: 'Trier les planètes, rocheuses ou gazeuses', items: [
-        im('08-niveaux-tri', 1600, 983, D, "Mini-jeu « Glisser les planètes dans le bon tuyau selon leur nature » : Neptune, Mercure, Saturne et Pluton à ranger dans deux tubes, planète rocheuse ou gazeuse, puis les écrans Suivant et Recommencer.")] }
+        im('08-niveaux-tri', 1920, 1180, [800, 1600, 1920], "Mini-jeu « Glisser les planètes dans le bon tuyau selon leur nature » : Neptune, Mercure, Saturne et Pluton à ranger dans deux tubes, planète rocheuse ou gazeuse, puis les écrans Suivant et Recommencer.")] }
     ]
   },
   {
@@ -148,7 +148,7 @@ window.PROJECTS = [
     link: 'https://www.behance.net/gallery/242417537/DIGITAL-CAMPAIGN-ONE-PIECE-S2',
     linkLabel: 'Voir sur Behance',
     cover: { source: 'behance', w: 800, tint: '#7b807e' },
-    hero: { type: 'image', ...im('01-key-visual', 1600, 900, D, "Affiche One Piece : Luffy seul au milieu d’un paysage de montagnes enneigées et de tours de glace, texte « Vous entrez à présent dans le pays sans nom », logo One Piece et mention « Seulement sur Netflix, le 10 mars ».") },
+    hero: { type: 'image', ...im('01-key-visual', 1920, 1080, [800, 1600, 1920], "Affiche One Piece : Luffy seul au milieu d’un paysage de montagnes enneigées et de tours de glace, texte « Vous entrez à présent dans le pays sans nom », logo One Piece et mention « Seulement sur Netflix, le 10 mars ».") },
     pitch: "<span lang=\"en\">The Grand Line Challenge</span>, une campagne digitale imaginée pour la sortie de la saison 2 de la série One Piece en <span lang=\"en\">live action</span>. Trois activations qui s’enchaînent, de la rue jusqu’au téléphone. C’est un exercice de mastère, pas une vraie campagne Netflix.",
     facts: [['Contexte', 'Projet de mastère (M2)'], ['Livrables', 'Vidéo, affiches DOOH, application'], ['Rôle', 'DA, affiches, UI de l’application'], ['Outils', 'Figma, Photoshop, IA générative (Runway, Veo)']],
     cols: [
@@ -159,20 +159,20 @@ window.PROJECTS = [
     ],
     gallery: [
       { layout: 'full', caption: 'La bannière de la campagne', items: [
-        im('02-titre-campagne', 1600, 979, D, "Bannière de la campagne : logo One Piece au-dessus de la mer, sous-titre « The Grand Line Challenge » et étiquette « Saison 2 ».")] },
+        im('02-titre-campagne', 1920, 1175, [800, 1600, 1920], "Bannière de la campagne : logo One Piece au-dessus de la mer, sous-titre « The Grand Line Challenge » et étiquette « Saison 2 ».")] },
       { head: 'Les affiches' },
       { layout: 'full', caption: 'L’affiche dans le métro : « Rejoins l’équipage »', items: [
-        im('03-dooh-affiche-metro', 1600, 1067, D, "Affiche numérique dans une station de métro : un personnage en tenue de Luffy devant le Vogue Merry et la tour Eiffel, titre « Rejoins l’équipage », rame de métro floue à droite.")] },
+        im('03-dooh-affiche-metro', 2400, 1601, [800, 1600, 2400], "Affiche numérique dans une station de métro : un personnage en tenue de Luffy devant le Vogue Merry et la tour Eiffel, titre « Rejoins l’équipage », rame de métro floue à droite.")] },
       { layout: 'pair', caption: 'Le passant est scanné, puis son avatar rejoint l’équipage de France', items: [
-        im('04-dooh-scan', 1600, 1067, D, "Un passant se tient devant l’écran du métro, qui affiche une silhouette humaine en hologramme bleu et le texte « Scanning en cours »."),
-        im('05-dooh-equipage', 1600, 1067, D, "Le même passant devant l’écran, qui montre maintenant un personnage en tenue de Zoro, le titre « Bienvenue à bord de l’équipage de France » et un QR code « Scan pour jouer ».")] },
+        im('04-dooh-scan', 2400, 1601, [800, 1600, 2400], "Un passant se tient devant l’écran du métro, qui affiche une silhouette humaine en hologramme bleu et le texte « Scanning en cours »."),
+        im('05-dooh-equipage', 2400, 1601, [800, 1600, 2400], "Le même passant devant l’écran, qui montre maintenant un personnage en tenue de Zoro, le titre « Bienvenue à bord de l’équipage de France » et un QR code « Scan pour jouer ».")] },
       { head: 'Le jeu' },
       { layout: 'inset', caption: 'La carte de Grand Line avec le classement des pays, puis le mini-jeu QCM', items: [
-        im('07-advergame-accueil-qcm', 1600, 1350, D, "Écrans du jeu : carte de Grand Line avec le classement des pays, puis deux questions du mini-jeu QCM sur l’univers One Piece.")] },
+        im('07-advergame-accueil-qcm', 1920, 1620, [800, 1600, 1920], "Écrans du jeu : carte de Grand Line avec le classement des pays, puis deux questions du mini-jeu QCM sur l’univers One Piece.")] },
       { layout: 'inset', caption: 'Le mini-jeu du trésor, puis la mission réussie', items: [
-        im('08-advergame-tresor-reussi', 1600, 1367, D, "Écrans du mini-jeu trésor, avec une carte au trésor et trois coordonnées à choisir, puis écrans « Mission réussie ! +0,2 % d’avancement pour votre navire ».")] },
+        im('08-advergame-tresor-reussi', 1920, 1640, [800, 1600, 1920], "Écrans du mini-jeu trésor, avec une carte au trésor et trois coordonnées à choisir, puis écrans « Mission réussie ! +0,2 % d’avancement pour votre navire ».")] },
       { layout: 'inset', caption: 'L’écran de fin : Drum Island est atteinte', items: [
-        im('09-advergame-fin', 1600, 735, D, "Écran de fin du jeu : le Vogue Merry et Chopper dans un décor enneigé, message « Drum Island atteinte ! L’équipage de France est arrivé à destination et engage Chopper ».")] }
+        im('09-advergame-fin', 1920, 882, [800, 1600, 1920], "Écran de fin du jeu : le Vogue Merry et Chopper dans un décor enneigé, message « Drum Island atteinte ! L’équipage de France est arrivé à destination et engage Chopper ».")] }
     ]
   },
   {
@@ -282,25 +282,25 @@ window.PROJECTS = [
     ],
     gallery: [
       { layout: 'full', caption: 'L’affiche « <span lang="en">Make Them Shine</span> »', items: [
-        im('02-affiches', 1600, 1131, D, "Trois affiches identiques collées sur un mur de carrelage, avec le slogan « Make Them Shine » en lettres cursives sur un visuel de vague, la date du 15/05/2025 et le logo LCO 25. Une passante floue marche devant.")] },
+        im('02-affiches', 2400, 1697, [800, 1600, 2400], "Trois affiches identiques collées sur un mur de carrelage, avec le slogan « Make Them Shine » en lettres cursives sur un visuel de vague, la date du 15/05/2025 et le logo LCO 25. Une passante floue marche devant.")] },
       { head: 'La scène' },
       { layout: 'pair', caption: 'Le logo sur les écrans de la salle', items: [
-        im('03-mur-led', 1600, 1067, D, "Mur LED dans une salle sombre affichant le logo LCO et le nom complet de la ligue, avec des silhouettes de personnes devant un comptoir."),
-        im('04-salle', 1600, 1067, D, "Grand écran de scène dans une salle de conférence pleine, affichant le logo et le nom de la ligue sur fond de vague.")] },
+        im('03-mur-led', 2400, 1601, [800, 1600, 2400], "Mur LED dans une salle sombre affichant le logo LCO et le nom complet de la ligue, avec des silhouettes de personnes devant un comptoir."),
+        im('04-salle', 2400, 1601, [800, 1600, 2400], "Grand écran de scène dans une salle de conférence pleine, affichant le logo et le nom de la ligue sur fond de vague.")] },
       { layout: 'full', caption: 'La scène de la finale', items: [
         im('05-scene', 1400, 881, [800, 1400], "Scène de compétition esport : écran suspendu « LCO 25 », postes de jeu blancs face à face et sol lumineux bleu.")] },
       { head: 'Le trophée' },
       { layout: 'pair', caption: 'Le trophée, puis son animation', items: [
-        im('06-trophee', 1600, 1600, D, "Trophée en métal argenté en forme de vague bleue, posé sur un socle sombre sous des rayons de lumière, avec le logo LCO 25 en haut."),
+        im('06-trophee', 2400, 2400, [800, 1600, 2400], "Trophée en métal argenté en forme de vague bleue, posé sur un socle sombre sous des rayons de lumière, avec le logo LCO 25 en haut."),
         im('07-trophee-rotation-hd-poster', 1400, 1400, [720, 1400], "Animation du trophée qui tourne sur lui-même sur fond gris, montrant la vague bleue enroulée dans le métal.", { anim: '07-trophee-rotation-hd.anim.webp', label: 'le trophée qui tourne' })] },
       { head: 'La <span lang="en">skinline</span> : Varus, Ekko, Nami' },
       { layout: 'full', caption: 'Varus', items: [
         im('08-skin-varus', 1600, 935, D, "Illustration du skin LCO de Varus : le champion aux cheveux blancs et aux yeux violets tient un arc dans un décor sous-marin.")] },
       { layout: 'pair', caption: 'Ekko et Nami', items: [
-        im('09-skin-ekko', 1600, 887, D, "Illustration du skin LCO d’Ekko : le champion nage parmi des coraux et des poissons colorés, une épée bleue à la main."),
-        im('10-skin-nami', 1600, 887, D, "Illustration du skin LCO de Nami : la sirène à queue dorée tient un trident dans un récif.")] },
+        im('09-skin-ekko', 2400, 1330, [800, 1600, 2400], "Illustration du skin LCO d’Ekko : le champion nage parmi des coraux et des poissons colorés, une épée bleue à la main."),
+        im('10-skin-nami', 2400, 1330, [800, 1600, 2400], "Illustration du skin LCO de Nami : la sirène à queue dorée tient un trident dans un récif.")] },
       { layout: 'full', caption: 'L’écran de connexion du client du jeu', items: [
-        im('11-client-riot', 1600, 900, D, "Maquette de l’écran de connexion du client Riot Games sur un bureau Windows, avec l’illustration du skin Varus à droite.")] }
+        im('11-client-riot', 1920, 1080, [800, 1600, 1920], "Maquette de l’écran de connexion du client Riot Games sur un bureau Windows, avec l’illustration du skin Varus à droite.")] }
     ]
   },
   {
@@ -315,7 +315,7 @@ window.PROJECTS = [
     link: 'https://www.behance.net/gallery/246152569/POP-MART-X-BUMI-BRANDING-2026',
     linkLabel: 'Voir sur Behance',
     cover: { source: 'behance', w: 800, tint: '#ceb5a8' },
-    hero: { type: 'image', ...im('01-key-visual', 1600, 856, D, "Visuel principal : les figurines Bumi, un petit dragon crème, assises sur des nuages avec une part de pizza, un croissant, des sushis, des macarons, un taco et un bol de ramen.") },
+    hero: { type: 'image', ...im('01-key-visual', 2400, 1284, [800, 1600, 2400], "Visuel principal : les figurines Bumi, un petit dragon crème, assises sur des nuages avec une part de pizza, un croissant, des sushis, des macarons, un taco et un bol de ramen.") },
     pitch: "BUMI est un petit dragon né avec des ailes trop petites pour voler, qui fait le tour du monde à pied pour goûter les spécialités de chaque pays. Un projet de branding mené en duo avec Vincent Aurillac, du personnage jusqu’au packaging de la collection « <span lang=\"en\">Tasty World</span> ».",
     facts: [['Contexte', 'Projet d’école'], ['Équipe', 'En duo avec Vincent Aurillac'], ['Livrables', 'Personnage, logo, packaging, campagne'], ['Outils', 'Photoshop, Illustrator, After Effects, IA générative']],
     cols: [
@@ -326,17 +326,17 @@ window.PROJECTS = [
       { layout: 'full', caption: 'La série <span lang="en">Tasty World</span>', items: [
         im('02-figurines-anime-poster', 1280, 640, [800, 1280], "Animation qui fait défiler les figurines de la série Tasty World, chacune dans un décor pastel lié à un plat : taco, croissant, sushi, pizza, macarons, ramen.", { anim: '02-figurines-anime.anim.webp', label: 'les figurines' })] },
       { layout: 'full', caption: 'Les logotypes de la collection', items: [
-        im('03-logo-tasty-world', 1600, 516, D, "Logotype de la collection : tête de dragon rouge au trait, mention « POP MART x BUMI » et titre « Tasty World » en jaune pâle."),
-        im('05-logo-bumi', 1600, 450, D, "Logotype « BUMI Tasty World » en lettres blanches contourées de rouge sur fond jaune.")] },
+        im('03-logo-tasty-world', 2400, 774, [800, 1600, 2400], "Logotype de la collection : tête de dragon rouge au trait, mention « POP MART x BUMI » et titre « Tasty World » en jaune pâle."),
+        im('05-logo-bumi', 2400, 675, [800, 1600, 2400], "Logotype « BUMI Tasty World » en lettres blanches contourées de rouge sur fond jaune.")] },
       { layout: 'aside', caption: 'Bumi, dessiné à l’encre pour la boîte', text: "Un petit dragon né avec des ailes trop petites pour voler. Alors il part à pied, de pays en pays, goûter les spécialités de chacun.", items: [
         im('04-dessin-bumi', 880, 713, [800, 880], "Illustration à l’encre de Bumi, petit dragon à cornes aux ailes minuscules, entouré de légumes, de champignons et de morceaux de viande.")] },
       { layout: 'pair', caption: 'La boîte surprise, puis le présentoir', items: [
-        im('06-boite-figurine', 1600, 1000, D, "Boîte jaune « Bumi Tasty World » à côté de la figurine de Bumi qui mange des ramen avec un masque de renard."),
+        im('06-boite-figurine', 2400, 1500, [800, 1600, 2400], "Boîte jaune « Bumi Tasty World » à côté de la figurine de Bumi qui mange des ramen avec un masque de renard."),
         im('07-presentoir', 1434, 896, [800, 1434], "Présentoir en carton avec plusieurs boîtes blind box « Tasty World », mention « 6 designs ».")] },
       { layout: 'full', caption: 'Le patron de la boîte', items: [
-        im('08-patron-packaging', 1600, 1011, D, "Patron à plat de la boîte, sur fond de nuages : faces avec l’illustration de Bumi, les six figurines de la série, une figurine secrète, mentions légales et code-barres.")] },
+        im('08-patron-packaging', 2400, 1516, [800, 1600, 2400], "Patron à plat de la boîte, sur fond de nuages : faces avec l’illustration de Bumi, les six figurines de la série, une figurine secrète, mentions légales et code-barres.")] },
       { layout: 'full', caption: 'La campagne, sur écran géant et en affiche', items: [
-        im('09-campagne', 1600, 634, D, "Mur d’écrans en magasin affichant les figurines Bumi dans les nuages avec « Découvrez la collection Tasty World ! », et à droite une grande affiche illustrée de Bumi regardée par un parent et un enfant.")] }
+        im('09-campagne', 2400, 951, [800, 1600, 2400], "Mur d’écrans en magasin affichant les figurines Bumi dans les nuages avec « Découvrez la collection Tasty World ! », et à droite une grande affiche illustrée de Bumi regardée par un parent et un enfant.")] }
     ]
   },
   {
@@ -359,7 +359,7 @@ window.PROJECTS = [
     ],
     gallery: [
       { layout: 'pair', caption: 'L’identité et ses déclinaisons', items: [
-        im('01-logo', 1600, 900, D, "Logo MEOOW! bleu clair sur fond orange et chat noir aux grands yeux."),
+        im('01-logo', 1920, 1080, [800, 1600, 1920], "Logo MEOOW! bleu clair sur fond orange et chat noir aux grands yeux."),
         im('03-sachets-flottants', 1448, 1086, [800, 1448], "Les trois sachets MEOOW! inclinés sur fond blanc, avec les mentions « 70 % protéine naturelle » et « 100 % adoré par les chats ».")] },
       { layout: 'full', caption: 'Un sachet, trois saveurs', items: [
         im('04-saveurs-anime-poster', 1280, 720, [800, 1280], "Animation d’un sachet MEOOW! posé sur une étagère qui change de saveur, poulet, saumon puis bœuf.", { anim: '04-saveurs-anime.anim.webp', label: 'le sachet qui change de saveur' })] },
@@ -367,14 +367,14 @@ window.PROJECTS = [
         im('05-rayon-magasin', 1400, 1050, [800, 1400], "Les trois sachets sur l’étagère d’une animalerie, avec des étiquettes de prix « Gamme MEOOW! 24 € »."),
         im('06-gamme-5kg', 1400, 1050, [800, 1400], "Trois grands sacs MEOOW! de 5 kg, en orange, rose et marron, sur fond saumon.")] },
       { layout: 'full', caption: 'Sur le comptoir', items: [
-        im('07-etagere', 1400, 788, [800, 1400], "Les trois sachets alignés sur un comptoir en bois devant des étagères de boutique.")] },
+        im('07-etagere', 1672, 941, [800, 1672], "Les trois sachets alignés sur un comptoir en bois devant des étagères de boutique.")] },
       { layout: 'full', caption: 'À l’heure du repas', items: [
         im('08-usage', 1448, 1086, [800, 1448], "Une personne verse des croquettes d’un sachet MEOOW! au poulet dans une gamelle, devant un chat noir assis sur le parquet.")] },
       { layout: 'pair', caption: 'Le sac en toile et la gamelle', items: [
         im('09-tote-bag', 1254, 1254, [800, 1254], "Les trois sachets MEOOW! qui dépassent d’un tote bag en toile posé sur un parquet."),
         im('10-gamelle', 1254, 1254, [800, 1254], "Gamelle en céramique blanche à l’intérieur bleu, avec le chat noir au fond et le logo MEOOW! sur le côté.")] },
       { layout: 'full', caption: 'L’affichage', items: [
-        im('11-affichage', 1600, 1200, D, "Panneau d’affichage extérieur orange : « HMMMM... MEOOW! » et le chat noir qui regarde par-dessus le bord.")] }
+        im('11-affichage', 2400, 1800, [800, 1600, 2400], "Panneau d’affichage extérieur orange : « HMMMM... MEOOW! » et le chat noir qui regarde par-dessus le bord.")] }
     ]
   },
   {
@@ -389,7 +389,7 @@ window.PROJECTS = [
     link: 'https://www.behance.net/gallery/216527627/REBRANDING-LES-DIEUX',
     linkLabel: 'Voir sur Behance',
     cover: { source: 'behance', w: 800, tint: '#004f7f' },
-    hero: { type: 'image', ...im('01-logo', 1600, 900, D, "Logo Les Dieux : le nom en lettres blanches hautes et étroites, avec une sardine à côté de « Les », dans une couronne de sardines bleu clair, sur un fond bleu à motif de colonnes grecques, de rameaux et d’étoiles.") },
+    hero: { type: 'image', ...im('01-logo', 1920, 1080, [800, 1600, 1920], "Logo Les Dieux : le nom en lettres blanches hautes et étroites, avec une sardine à côté de « Les », dans une couronne de sardines bleu clair, sur un fond bleu à motif de colonnes grecques, de rameaux et d’étoiles.") },
     pitch: "Un rebranding pour Les Dieux, une marque de sardines en boîte : un nouveau logo autour d’une sardine, et des boîtes plus modernes pour ses trois recettes. Un projet d’école, en première année de mastère à l’ESD.",
     facts: [['Contexte', 'Projet d’école, 1re année de mastère à l’ESD'], ['Gamme', 'Naturel, à l’olive, au piment'], ['Livrables', 'Logo, déclinaisons, packaging'], ['Outils', 'Photoshop, Illustrator, Figma']],
     cols: [
@@ -399,12 +399,12 @@ window.PROJECTS = [
     ],
     gallery: [
       { layout: 'inset', caption: 'Le brief', items: [
-        im('02-brief', 1600, 938, D, "Panneau « Le brief » sur fond bleu : « Les Dieux souhaitent se redonner une nouvelle image de marque en renouant avec leurs origines grecques et leur attachement à la mer. À travers la création d’un nouveau logo, centré sur une sardine emblématique, et des designs de boîtes modernes pour leurs trois recettes phares : “naturel”, “à l’olive” et “au piment”. La marque ambitionne de réaffirmer son authenticité, sa filière de pêche locale, et son engagement en faveur de la modernité et de la tradition. »")] },
+        im('02-brief', 1920, 1126, [800, 1600, 1920], "Panneau « Le brief » sur fond bleu : « Les Dieux souhaitent se redonner une nouvelle image de marque en renouant avec leurs origines grecques et leur attachement à la mer. À travers la création d’un nouveau logo, centré sur une sardine emblématique, et des designs de boîtes modernes pour leurs trois recettes phares : “naturel”, “à l’olive” et “au piment”. La marque ambitionne de réaffirmer son authenticité, sa filière de pêche locale, et son engagement en faveur de la modernité et de la tradition. »")] },
       { layout: 'full', caption: 'Le logo en trois couleurs', items: [
-        im('03-logos', 1600, 558, D, "Le logo Les Dieux en trois versions sur fond bleu nuit : le nom en blanc dans une couronne de sardines jaune, puis bleu clair, puis rouge.")] },
+        im('03-logos', 1920, 670, [800, 1600, 1920], "Le logo Les Dieux en trois versions sur fond bleu nuit : le nom en blanc dans une couronne de sardines jaune, puis bleu clair, puis rouge.")] },
       { head: 'Les boîtes' },
       { layout: 'full', caption: 'La sardine au naturel', items: [
-        im('04-boite-naturel', 1600, 828, D, "Boîte de sardines bleue, inclinée sur un fond bleu : couvercle au motif grec, anneau d’ouverture bleu clair, logo Les Dieux au centre, mentions « La sardine » et « Au naturel. »")] },
+        im('04-boite-naturel', 1920, 994, [800, 1600, 1920], "Boîte de sardines bleue, inclinée sur un fond bleu : couvercle au motif grec, anneau d’ouverture bleu clair, logo Les Dieux au centre, mentions « La sardine » et « Au naturel. »")] },
       { layout: 'pair', caption: 'À l’olive, puis au piment', items: [
         im('05-boite-olive', 960, 720, [800, 960], "Boîte de sardines verte sur un fond jaune, avec un anneau d’ouverture et un logo dorés, et les mentions « La sardine » et « À l’olive. »"),
         im('06-boite-piment', 960, 720, [800, 960], "Boîte de sardines rouge sur un fond rouge foncé, avec le logo Les Dieux et les mentions « La sardine » et « Au piment. »")] }
