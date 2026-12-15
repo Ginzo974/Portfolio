@@ -640,9 +640,14 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   };
   // fenêtre de navigateur et téléphone : cadres en CSS, sans faux contenu d'interface
   const browserWin = (p, m, sizes, eager) => `<div class="browser"><div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-url">${linkName(p)}</span><span></span></div>${pic(p, m, sizes, eager)}</div>`;
-  // sb : couleur du haut de la capture, pour la barre d’état sous la Dynamic Island ;
-  // full : la capture inclut déjà sa barre d’état (page qui commence par une photo)
-  const phoneEl = (p, m, sizes, eager) => `<div class="phone"${m.sb ? ` style="--sb: ${m.sb}"` : ''}><div class="phone-screen${m.full ? ' phone-screen--full' : ''}">${pic(p, m, sizes, eager)}</div></div>`;
+    // barre d’état iOS (heure, réseau, wifi, batterie) dans la couleur du haut de la page, comme Safari ;
+  // la capture commence dessous, entière. sb : couleur de la barre ; texte clair ou foncé selon sa luminance.
+  const PHONE_SB = '<svg class="phone-sb" viewBox="0 0 390 54" aria-hidden="true" focusable="false"><text x="72" y="37" text-anchor="middle">9:41</text><rect x="290" y="32" width="3" height="4" rx=".8"/><rect x="294.6" y="30" width="3" height="6" rx=".8"/><rect x="299.2" y="27.5" width="3" height="8.5" rx=".8"/><rect x="303.8" y="25" width="3" height="11" rx=".8"/><path d="M322 36.4l-2.4-2.5a3.4 3.4 0 0 1 4.8 0z"/><path class="sb-s" d="M317.3 31a6.7 6.7 0 0 1 9.4 0"/><path class="sb-s" d="M314.5 28.1a10.7 10.7 0 0 1 15 0"/><rect class="sb-b" x="336.5" y="25.5" width="24" height="12" rx="3.8"/><rect x="338.5" y="27.5" width="20" height="8" rx="2.2"/><rect class="sb-c" x="362" y="29.5" width="1.6" height="4" rx=".8"/></svg>';
+  const sbInk = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 150 ? '#000' : '#fff'; };
+  const phoneEl = (p, m, sizes, eager) => m.sb === 'photo'
+    // capture faite avec la photo sous la barre d’état : la barre se pose dessus, icônes blanches
+    ? `<div class="phone"><div class="phone-screen phone-screen--photo">${PHONE_SB}${pic(p, m, sizes, eager)}</div></div>`
+    : `<div class="phone"><div class="phone-screen" style="--sb: ${m.sb || '#000'}; --sbt: ${sbInk(m.sb || '#000000')}">${PHONE_SB}${pic(p, m, sizes, eager)}</div></div>`;
   // image animée : son image fixe d'abord, l'animation seulement quand elle est à l'écran (animSet)
   const PLAY_IC = '<svg class="g-play-ic" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path class="i-pause" d="M2 1h2v8H2zM6 1h2v8H6z"/><path class="i-play" d="M2.5 1 9 5l-6.5 4z"/></svg>';
   const media = (p, m, sizes, eager) => m.anim

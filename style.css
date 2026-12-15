@@ -832,9 +832,10 @@ html:has(> body.no-scroll) { background-color: color-mix(in srgb, var(--paper) 4
 .hero-desk .browser { height: 100%; aspect-ratio: 1.54; max-width: 100%; display: flex; flex-direction: column; }
 .hero-desk .browser > img { flex: 1; min-height: 0; height: auto; object-fit: cover; object-position: top; }
 .hero-mob { display: none; position: absolute; inset: 7% 0; justify-content: center; }
-.hero-mob .phone { height: 100%; aspect-ratio: .478; }
-.hero-mob .phone-screen { height: 100%; display: flex; flex-direction: column; }
-.hero-mob .phone-screen > img { flex: 1; min-height: 0; height: auto; object-fit: cover; object-position: top; }
+/* téléphone de l’en-tête : écran au ratio barre d’état (390 × 54) + capture (390 × 844), rien n’est rogné */
+.hero-mob .phone { height: 100%; box-sizing: border-box; }
+.hero-mob .phone-screen { height: 100%; aspect-ratio: 390 / 898; display: flex; flex-direction: column; }
+.hero-mob .phone-screen > img { flex: 1; min-height: 0; width: 100%; height: auto; object-fit: cover; object-position: top; }
 .frame-label { position: absolute; inset: 0; pointer-events: none; font-size: var(--mono-xs); line-height: 1; color: var(--spec); }
 .frame-label span { position: absolute; white-space: nowrap; }
 .frame-label span:first-child { left: 0; bottom: 100%; margin-bottom: var(--s-2); }
@@ -880,7 +881,7 @@ html:has(> body.no-scroll) { background-color: color-mix(in srgb, var(--paper) 4
 .g-browser .browser { width: 100%; max-width: 1100px; }
 .g-browser-pair .g-canvas { grid-template-columns: 1fr 1fr; align-items: start; }
 .g-browser-pair .browser { width: 100%; }
-.g-phone-row { display: flex; justify-content: center; gap: clamp(16px, 4vw, 64px); }
+.g-phone-row { display: flex; justify-content: center; align-items: flex-start; gap: clamp(16px, 4vw, 64px); }
 .g-phone-row .phone { flex: none; width: clamp(160px, 20vw, 300px); }
 /* cadres d'appareil en CSS : aucun faux contenu d'interface */
 .browser { border-radius: var(--r-md); overflow: hidden; background: var(--paper-3); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(0, 0, 0, .5); }
@@ -890,14 +891,17 @@ html:has(> body.no-scroll) { background-color: color-mix(in srgb, var(--paper) 4
 .browser-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-4); }
 .browser-url { justify-self: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--f-mono); font-size: var(--mono-xs); font-variation-settings: "wdth" 87.5; line-height: 1.5; color: var(--ink-3); background: var(--paper-2); border-radius: var(--r-pill); padding: 2px var(--s-3); }
 .browser > img, .g-item .browser > img { display: block; width: 100%; border-radius: 0; }
-/* Téléphone façon iPhone : cadre fin et constant (en px, pas en % qui suivrait la largeur de la rangée),
-   coins de l’appareil, Dynamic Island posée sur l’écran. */
-.phone { --bz: 7px; position: relative; padding: var(--bz); background: linear-gradient(145deg, #3b3d44, #17181c 45%, #2b2d33); border-radius: 16% / 7.4%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 0 0 3px #0a0a0c, 0 0 0 1px rgba(0, 0, 0, .5), 0 40px 70px -32px rgba(0, 0, 0, .65); }
-.phone::before { content: ""; position: absolute; z-index: 1; top: var(--bz); margin-top: 1.6%; left: 50%; width: 29%; aspect-ratio: 125 / 36; transform: translateX(-50%); background: #000; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); pointer-events: none; }
-/* écran : coins arrondis et barre d’état (la page commence sous l’îlot, comme dans Safari).
-   La capture garde ses angles droits : sinon le navigateur arrondit et rogne son bord haut. */
-.phone-screen { box-sizing: border-box; padding-top: 12%; border-radius: 13.6% / 6.3%; overflow: hidden; background-color: var(--sb, #16171d); }
-.phone-screen--full { padding-top: 0; }
+/* Téléphone simple : bord fin et régulier, coins arrondis, écran rempli par la capture
+   (pas d’îlot ni de barre d’état : rien à recaler d’une capture à l’autre). */
+.phone { --bz: 7px; position: relative; padding: var(--bz); background: linear-gradient(145deg, #3b3d44, #17181c 45%, #2b2d33); border-radius: 13% / 6.1%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 0 0 3px #0a0a0c, 0 0 0 1px rgba(0, 0, 0, .5), 0 40px 70px -32px rgba(0, 0, 0, .65); }
+.phone-screen { border-radius: 10.5% / 4.9%; overflow: hidden; background-color: #16171d; }
+.phone-sb { display: block; width: 100%; height: auto; background: var(--sb, #000); color: var(--sbt, #fff); fill: currentColor; }
+.phone-screen--photo { position: relative; }
+.phone-screen--photo .phone-sb { position: absolute; inset: 0 0 auto; z-index: 1; background: none; color: #fff; }
+.phone-sb text { font: 600 17px/1 -apple-system, "SF Pro Text", system-ui, sans-serif; letter-spacing: -.02em; }
+.phone-sb .sb-s { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.phone-sb .sb-b { fill: none; stroke: currentColor; stroke-opacity: .4; }
+.phone-sb .sb-c { opacity: .4; }
 .phone-screen > img, .g-item .phone-screen > img { display: block; width: 100%; border-radius: 0; background-color: transparent; }
 /* image animée : image fixe d'abord (main.js), bouton Pause / Lecture dans l'image */
 .g-anim { position: relative; }
