@@ -16,82 +16,103 @@
 window.PROJECTS = [
   {
     id: 'wei',
-    summary: 'Concevoir un parcours de demande de devis pour les voyages étudiants.',
+    summary: 'Refondre la demande de devis des voyages étudiants, du prototype au site en ligne.',
     title: 'WEI & GO',
     tag: 'Live',
     kind: 'Site avec demande de devis',
-    role: 'UI/UX · Intégration',
+    role: 'Product design · Intégration',
     year: '2026',
-    tools: 'Lovable, Claude, React, WordPress',
+    tools: 'Lovable, Claude Code, React, WordPress',
     link: 'https://wei-go.fr',
     linkLabel: 'Voir wei-go.fr',
-    cover: { w: 800, tint: '#272f22' },
-    hero: { type: 'browser', ...im('hero', 1250, 695, [1250], "Page d’accueil du site WEI & GO sur ordinateur : titre « Ton WEI, inoubliable. » sur une photo d’étudiants en rouge qui font la fête, boutons « Demander un devis » et « Voir nos séjours », bandeau de destinations.", { file: 'site-current.jpg' }),
-      phone: im('06-accueil-mobile', 780, 1688, M, "Accueil du site WEI & GO sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours ».") },
-    pitch: "Le site de WEI & GO, la marque du groupe LEZGO qui organise des voyages étudiants sur mesure pour les écoles depuis 2016. Le cœur du site, c’est la demande de devis : il fallait qu’un BDE puisse la faire vite, sans se perdre.",
-    facts: [['Client', 'Groupe LEZGO'], ['Rôle', 'UI/UX, intégration'], ['Outils', 'Lovable, Claude, React, WordPress'], ['Contexte', 'Alternance']],
+    cover: { w: 800, tint: '#272f22', card: true },
+    hero: { type: 'browser', ...im('hd-accueil', 2880, 1602, [1440, 2880], "Page d’accueil du site WEI & GO sur ordinateur : titre « Ton WEI, inoubliable. » sur une photo d’étudiants en rouge qui font la fête, boutons « Demander un devis » et « Voir nos séjours », bandeau de destinations."),
+      phone: im('hd-accueil-mobile', 1170, 2532, [780, 1170], "Accueil du site WEI & GO sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours ».", { sb: '#404a3f' }) },
+    pitch: "En bref : sur l’ancien site de WEI & GO, la marque de voyages étudiants du groupe LEZGO, la demande de devis passait par la page Contact, entre la présentation de l’équipe et les mentions légales. J’ai refait le parcours pour qu’un BDE demande son devis depuis l’accueil, en sachant ce qui est inclus et ce qui se passe ensuite. Prototypé dans Lovable, intégré avec Claude Code, le site est en ligne.",
+    facts: [['Client', 'Groupe LEZGO'], ['Rôle', 'Product design, prototypage, intégration'], ['Outils', 'Lovable, Claude Code, React, WordPress'], ['Contexte', 'Alternance']],
     cols: [
       [
-            "Le besoin et les utilisateurs",
-            "WEI & GO organise des voyages étudiants pour les écoles. Le parcours central est la demande de devis : un BDE doit pouvoir décrire son séjour et comprendre la suite de la démarche."
+            "Le problème",
+            "Le bouton « Demande de devis » menait à la page Contact. Le formulaire y côtoyait la présentation de l’équipe et les mentions légales, sans dire quoi préparer ni ce qui se passait après l’envoi. Sur l’accueil, un carrousel faisait défiler six messages, et les offres tenaient en cinq tuiles titrées."
+      ],
+      [
+            "Pour qui",
+            "Les membres d’un BDE qui organisent le week-end d’intégration de leur école. Ils comparent plusieurs agences, souvent depuis leur téléphone, et rendent des comptes à leur bureau : il leur faut un prix, et la certitude que tout est prévu."
       ],
       [
             "Mon rôle et les contraintes",
-            "J’ai conçu le moodboard, les wireframes, les maquettes et le parcours de demande de devis, puis intégré le site dans le WordPress du groupe via un thème enfant. Le back-office existant devait être conservé. Lovable et Claude m’ont accompagné dans la réalisation."
+            "Seul au design, de l’intention à la mise en ligne. Le site devait rester dans le WordPress du groupe, avec son back-office, pour que l’équipe garde la main sur les contenus. Je l’ai intégré via un thème enfant."
       ],
       [
-            "Les décisions d’interface",
-            "Le tutoiement adapte le ton aux étudiants. Deux actions structurent l’accueil : demander un devis ou découvrir les séjours. Le parcours est présenté en quatre étapes, avec les délais annoncés par la marque. Sur mobile, les cartes et les étapes s’empilent pour garder une lecture claire."
+            "Ma méthode : prototyper dans le code",
+            "Pas de maquette Figma sur ce projet. J’ai prototypé directement dans Lovable, pour juger le parcours dans un vrai navigateur et sur téléphone, et comparer plusieurs versions d’une section en quelques minutes. Une fois la direction validée, j’ai repris le code avec Claude Code (modèle Opus) pour l’intégrer au WordPress."
       ],
       [
-            "La réalisation et le recul",
-            "La refonte a été validée et mise en ligne. Le travail couvre l’accueil, les séjours, les animations, le devis, le contact et le blog. Les écrans ci-dessous montrent le formulaire de devis et les déclinaisons mobiles."
+            "Le résultat",
+            "La refonte a été validée par l’équipe et mise en ligne sur wei-go.fr : accueil, séjours, animations, devis, contact et blog. Pour en mesurer l’effet, je suivrais deux chiffres : la part des visites qui aboutissent à une demande de devis, et le taux d’abandon du formulaire."
+      ],
+      [
+            "Ce que je referais autrement",
+            "Prototyper dans le code m’a fait gagner du temps, mais je n’ai pas testé le formulaire avec des BDE avant la mise en ligne. Aujourd’hui, je ferais cinq sessions courtes sur téléphone, pour vérifier que chaque champ se remplit sans hésitation."
       ]
 ],
     gallery: [
-      { layout: 'browser', caption: 'La demande de devis, le cœur du site', items: [
-        im('05-devis-desktop', 1600, 1156, D, "Section « Devis gratuit. » : formulaire blanc sur fond vert avec les champs nom, téléphone, e-mail, école, type de séjour, ville de départ, nombre de participants, dates et budget, et un bouton « Soumettre ».")] },
-      { layout: 'browser-pair', caption: 'Les séjours, puis tout ce qui est inclus', items: [
-        im('02-sejours-desktop', 1600, 1000, D, "Section « Construis le séjour qui te ressemble » : grande carte verte présentant le format WEI / WED avec une photo de piscine, et le début des cartes Animations, Séjour Ski et City Trip."),
-        im('04-inclus-desktop', 1600, 1000, D, "Section « Tout est inclus. » sur fond vert foncé : six blocs avec icônes pour l’hébergement, la restauration, le transport, les animations, l’organisation et la sécurité.")] },
-      { layout: 'browser', caption: '« C’est simple. » : le parcours en quatre étapes', items: [
-        im('03-process-desktop', 1600, 1000, D, "Bas des cartes Animations, Séjour Ski et City Trip, puis section « C’est simple. » sur fond beige : quatre étapes numérotées avec icônes, de « Tu remplis le devis » à « Tu profites ».")] },
-      { layout: 'phones', caption: 'Sur téléphone', items: [
-        im('06-accueil-mobile', 780, 1688, M, "Accueil du site WEI & GO sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours »."),
-        im('07-sejours-mobile', 780, 1688, M, "Carte WEI / WED sur mobile : photo de piscine, liste hébergement, animations, soirées et transport, bouton « Voir les séjours »."),
-        im('08-process-mobile', 780, 1688, M, "Section « C’est simple. » sur mobile : les quatre étapes empilées verticalement avec leurs icônes vertes.")] }
+      { head: 'Avant, après' },
+      { layout: 'browser-pair', caption: 'L’accueil, avant puis après : six messages en carrousel, remplacés par une promesse et deux actions', items: [
+        im('hd-avant-desktop', 2400, 1335, [800, 1600, 2400], "Ancien accueil de WEI and GO, capturé sur la Wayback Machine : menu sur fond gris clair, slogan en écriture manuscrite, photo d’un étudiant au mégaphone et titre « Week-End De Désintégration » en lettres manuscrites, avec un petit bouton « Demande de devis »."),
+        im('hd-accueil', 2880, 1602, [1440, 2880], "Nouvel accueil : titre « Ton WEI, inoubliable. » sur une photo d’étudiants qui font la fête, boutons « Demander un devis » et « Voir nos séjours ».")] },
+      { layout: 'phones', caption: 'Sur téléphone, avant puis après', items: [
+        im('hd-avant-mobile', 1170, 2532, [780, 1170], "Ancien accueil sur mobile : logo, slogan manuscrit sur deux lignes et fil d’Ariane, puis une photo de piste de ski avec le bouton « Demande de devis ».", { sb: '#f2f2f2' }),
+        im('hd-accueil-mobile', 1170, 2532, [780, 1170], "Nouvel accueil sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours ».", { sb: '#404a3f' })] },
+      { head: 'Trois décisions' },
+      { layout: 'aside', caption: '1. Le devis devient une destination', text: "Il a sa propre section, accessible depuis l’accueil, au lieu de se perdre dans la page Contact. Le formulaire demande ce dont l’équipe a besoin pour chiffrer : école, type de séjour, ville de départ, nombre de participants, dates et budget. C’est plus de champs qu’avant, mais chacun évite un aller-retour par e-mail.", items: [
+        im('hd-devis-desktop', 2400, 2192, [800, 1600, 2400], "Section « Devis gratuit. » : formulaire blanc sur fond vert avec les champs nom, téléphone, e-mail, école, type de séjour, ville de départ, nombre de participants, dates et budget, et un bouton « Soumettre ».")] },
+      { layout: 'aside', caption: '2. Dire ce qui est inclus avant qu’on le demande', text: "L’ancienne formule tenait en six paragraphes. Je l’ai ramenée à six blocs, hébergement, restauration, transport, animations, organisation et sécurité, lisibles d’un coup d’œil. Un BDE peut rassurer son bureau sans appeler l’agence.", items: [
+        im('hd-inclus-desktop', 2400, 1325, [800, 1600, 2400], "Section « Tout est inclus. » sur fond vert foncé : six blocs avec icônes pour l’hébergement, la restauration, le transport, les animations, l’organisation et la sécurité.")] },
+      { layout: 'aside', caption: '3. Annoncer la suite', text: "« C’est simple. » présente le parcours en quatre étapes, de la demande au départ, avec les délais annoncés par la marque. Le tutoiement remplace le vouvoiement : on parle à des étudiants.", items: [
+        im('hd-etapes-desktop', 2400, 1092, [800, 1600, 2400], "Section « C’est simple. » sur fond beige : quatre étapes numérotées avec icônes, de « Tu remplis le devis » à « Tu profites », avec leurs délais.")] },
+      { head: 'Les écrans' },
+      { layout: 'browser', caption: 'Les séjours, présentés par format', items: [
+        im('hd-sejours-desktop', 2400, 2683, [800, 1600, 2400], "Section « Construis le séjour qui te ressemble » : grande carte verte présentant le format WEI / WED avec une photo de piscine, puis trois cartes photo Animations, Séjour Ski et City Trip.")] },
+      { layout: 'phones', caption: 'Les séjours et les étapes, sur téléphone', items: [
+        im('hd-sejours-mobile', 1170, 2532, [780, 1170], "Début de la section des séjours sur mobile : titre « Construis le séjour qui te ressemble », texte d’introduction et carte « Le classique » avec une photo de piscine.", { sb: '#ffffff' }),
+        im('hd-etapes-mobile', 1170, 2532, [780, 1170], "Section « C’est simple. » sur mobile : les quatre étapes empilées verticalement avec leurs icônes vertes.", { sb: '#f5f2ec' })] }
     ]
   },
   {
     id: 'quasar',
-    summary: 'Apprendre le système solaire à travers une progression et des mini-jeux.',
+    summary: 'Faire d’une leçon d’astronomie un jeu de progression, pour des adolescents.',
     title: 'QUASAR',
     kind: 'Application éducative',
-    role: 'UI · Interaction',
+    role: 'Product design · UI',
     year: '2025',
     tools: 'Figma, Illustrator, Photoshop',
     link: 'https://www.behance.net/gallery/227402211/QUASAR-Application-ducative',
     linkLabel: 'Voir sur Behance',
     cover: { source: 'behance', w: 800, tint: '#241d47' },
-    hero: { type: 'image', ...im('04-accueil', 1600, 1208, D, "Trois écrans de QUASAR : la progression sur la Terre puis Mars, les niveaux verrouillés et la navigation de l’application.") },
-    pitch: "Une application éducative pour les adolescents qui veulent découvrir le système solaire autrement. Chaque planète devient un terrain de jeu, avec ses niveaux à débloquer et ses mini-jeux.",
+    hero: { type: 'image', ...im('04-accueil', 1600, 1208, D, "Trois écrans de QUASAR : la progression sur la Terre puis Mars, les niveaux verrouillés et la navigation de l’application.") },
+    pitch: "En bref : une application pour faire découvrir le système solaire aux adolescents, sur un brief d’école pour Acadomia. Le défi : qu’apprendre ressemble à jouer. J’ai conçu une progression planète par planète, trois mécaniques de mini-jeux avec leurs états de réussite et d’échec, puis repris mes propres écrans après relecture.",
     facts: [['Contexte', 'Projet d’école, brief fictif'], ['Marque', 'Acadomia'], ['Cible', 'Adolescents'], ['Livrables', 'Logo, écrans mobiles, mini-jeux'], ['Outils', 'Figma, Illustrator, Photoshop']],
     cols: [
       [
-            "Le brief et la cible",
-            "Un projet d’école sur un brief fictif pour Acadomia : concevoir une application éducative sur le sujet de notre choix. J’ai choisi le système solaire, avec une expérience destinée aux adolescents."
+            "Le brief et le problème",
+            "Un projet d’école sur un brief fictif pour Acadomia : concevoir une application éducative sur le sujet de notre choix. J’ai choisi le système solaire, pour des adolescents. Le risque : un contenu scolaire vécu comme une corvée, qu’on lâche dès qu’on ne voit plus où l’on va."
       ],
       [
-            "Le parcours proposé",
-            "Depuis l’accueil, chaque planète donne accès à une progression par niveaux. La navigation sépare l’accueil, la progression, les cours et les paramètres. Des cadenas et des étoiles rendent visibles les niveaux à débloquer et l’avancement."
+            "Mon rôle",
+            "Seul sur le projet, de l’identité aux écrans, dans Figma, Illustrator et Photoshop. Les illustrations des planètes viennent d’une bibliothèque (Rizalmotret, The Noun Project), adaptées à l’univers."
       ],
       [
-            "Les interactions et leurs états",
-            "Les exercices varient : répondre à un QCM, placer les lunes de Mars sur leur orbite ou trier les planètes. Les écrans prévoient la réussite et l’échec, avec une action pour continuer ou recommencer. L’univers cartoon et le fond spatial relient les activités au thème."
+            "La décision structurante",
+            "Une carte de progression plutôt qu’un sommaire de chapitres. Chaque planète devient un monde, avec ses niveaux à débloquer. Les cadenas montrent ce qui reste à faire, les étoiles ce qui est acquis : on sait toujours où l’on en est. La cible connaît déjà ce modèle par les jeux mobiles."
       ],
       [
-            "Les livrables",
-            "Le projet présente une identité, des écrans mobiles et plusieurs mini-jeux conçus avec Figma, Illustrator et Photoshop. Il s’agit d’une proposition d’interface pour un exercice scolaire, et non d’une application Acadomia en production."
+            "Trois gestes, une même boucle",
+            "Répondre à un quiz, placer les lunes de Mars sur leur orbite, trier les planètes rocheuses et gazeuses. Chaque mini-jeu change de geste pour garder l’attention, mais suit la même boucle : une consigne courte, une action, puis un écran de réussite ou d’échec avec une seule suite, Suivant ou Recommencer."
+      ],
+      [
+            "Ce que je referais autrement",
+            "Je n’ai pas testé l’application avec des adolescents. Ce serait la première étape : observer si la carte suffit à comprendre où aller, sans explication. Je prototyperais aussi le glisser-déposer dans Figma, pour régler la taille des cibles au doigt."
       ]
 ],
     gallery: [
@@ -105,7 +126,7 @@ window.PROJECTS = [
       { layout: 'inset', caption: 'La carte des niveaux à débloquer', items: [
         im('05-maps', 1600, 1525, D, "Deux écrans « Maps » : un chemin illustré au milieu d’une forêt relie les niveaux, dont « Quizz cosmique » et « Astéroïde ».")] },
       { head: 'Les mini-jeux' },
-      { layout: 'inset', caption: 'Le quiz, puis le niveau terminé', items: [
+      { layout: 'aside', caption: 'Le quiz, puis le niveau terminé', text: "L’écran de réussite n’existait pas dans ma première version. En relisant mes écrans à froid, j’ai noté cinq corrections : placer les étoiles sous les niveaux, créer cet écran, foncer une icône trop claire, revoir la typographie et remplacer les images pixellisées. Un niveau doit se terminer sur une récompense visible, pas sur un retour silencieux à la carte.", items: [
         im('06-niveaux-quiz', 1600, 1225, D, "Écrans de niveau « Niveaux » : question sur la plus grosse planète du système solaire avec quatre réponses illustrées, et écran de niveau terminé avec trois étoiles.")] },
       { layout: 'inset', caption: 'Placer les lunes de Mars sur leur orbite', items: [
         im('07-niveaux-lunes', 1600, 875, D, "Mini-jeu où il faut placer les lunes de Mars, Phobos et Deimos, sur leurs orbites, en quatre états successifs.")] },
@@ -163,9 +184,9 @@ window.PROJECTS = [
     tools: 'Illustrator, WordPress, Divi',
     link: 'https://lez-go.fr',
     linkLabel: 'Voir lez-go.fr',
-    cover: { w: 780, tint: '#9a928e' },
-    hero: { type: 'browser', ...im('hero', 1250, 695, [1250], "Page d’accueil du site LEZGO sur ordinateur : titre « Voyagez en groupe autrement... » sur une photo de groupe au bord d’une piscine, bouton orange « Contactez-nous » au-dessus de la photo de piscine.", { file: 'site-current.jpg' }),
-      phone: im('05-accueil-mobile', 780, 1688, M, "Accueil du site LEZGO sur mobile : titre « Voyagez en groupe autrement... », bouton orange « Contactez-nous » et phrases clés sur la photo de groupe.") },
+    cover: { w: 780, tint: '#9a928e', card: true },
+    hero: { type: 'browser', ...im('hd-accueil', 2880, 1602, [1440, 2880], "Page d’accueil du site LEZGO sur ordinateur : titre « Voyagez en groupe autrement... » sur une photo de groupe au bord d’une piscine, bouton orange « Contactez-nous » au-dessus de la photo de piscine."),
+      phone: im('hd-accueil-mobile', 1170, 2532, [780, 1170], "Accueil du site LEZGO sur mobile : titre « Voyagez en groupe autrement... », bouton orange « Contactez-nous » et phrases clés sur la photo de groupe.", { sb: '#f0ece4' }) },
     pitch: "Le logo et le site vitrine de LEZGO, le groupe qui chapeaute plusieurs marques de voyages, dont WEI & GO et Ze Trip. J’ai commencé par le logo, puis il a fallu lui donner un endroit où vivre : le site.",
     facts: [['Client', 'Groupe LEZGO'], ['Rôle', 'Logo, maquette, intégration'], ['Délai', 'Une semaine pour le site'], ['Contexte', 'Alternance']],
     cols: [
@@ -183,19 +204,20 @@ window.PROJECTS = [
       ],
       [
             "Le résultat et les améliorations identifiées",
-            "Le site vitrine est en ligne. Quelques mois après sa réalisation, j’ai audité mon propre travail : je rendrais la page plus légère et donnerais davantage de place à l’orange de la marque. Ce recul fait partie du projet, au même titre que les écrans livrés."
+            "Le site vitrine est en ligne. Quelques mois après sa réalisation, j’ai audité mon propre travail : je rendrais la page plus légère et donnerais davantage de place à l’orange de la marque. Ce recul fait partie du projet, au même titre que les écrans livrés."
       ]
 ],
     gallery: [
       { layout: 'browser', caption: 'Le savoir-faire du groupe', items: [
-        im('03-savoir-faire-desktop', 1600, 1000, D, "Section « Notre savoir-faire » : photos arrondies de séjours et d’équipe, alternées avec trois textes courts sur la conception des séjours, la synergie entre les marques et l’humain.")] },
-      { layout: 'browser-pair', caption: 'Les chiffres du groupe, puis ses engagements', items: [
-        im('02-chiffres-desktop', 1600, 1000, D, "Section « Ils nous font confiance » avec des logos de partenaires, puis un bandeau dégradé bleu et orange avec quatre chiffres : 60 000 participants, 200 collaborateurs réceptifs, 420 séjours organisés, 10 années d’expérience."),
-        im('04-engagements-desktop', 1600, 1000, D, "Section « Nos engagements » sur une photo assombrie : texte d’introduction, bouton « Contactez-nous » et quatre cartes Esprit d’équipe, Simplicité, Confiance et L’humain.")] },
+        im('hd-savoir-faire-desktop', 2400, 1467, [800, 1600, 2400], "Section « Notre savoir-faire » : photos arrondies de séjours et d’équipe, alternées avec trois textes courts sur la conception des séjours, la synergie entre les marques et l’humain.")] },
+      { layout: 'browser', caption: 'Les chiffres du groupe', items: [
+        im('hd-chiffres-desktop', 2400, 892, [800, 1600, 2400], "Bandeau dégradé bleu nuit vers orange avec les chiffres clés de LEZGO : 60 000 participants, 200 collaborateurs réceptifs, 420 séjours organisés et 10 années d’expérience.")] },
+      { layout: 'browser', caption: 'Ses engagements', items: [
+        im('hd-engagements-desktop', 2400, 1563, [800, 1600, 2400], "Section « Nos engagements » sur une photo assombrie : texte d’introduction, bouton « Contactez-nous » et quatre cartes Esprit d’équipe, Simplicité, Confiance et L’humain.")] },
       { layout: 'phones', caption: 'Sur téléphone', items: [
-        im('05-accueil-mobile', 780, 1688, M, "Accueil du site LEZGO sur mobile : titre « Voyagez en groupe autrement... », bouton orange « Contactez-nous » et phrases clés sur la photo de groupe."),
-        im('06-chiffres-mobile', 780, 1688, M, "Les quatre chiffres clés de LEZGO empilés sur mobile, dans des cartes translucides sur un fond dégradé bleu et orange."),
-        im('07-engagements-mobile', 780, 1688, M, "Section « Nos engagements » sur mobile : texte d’introduction, bouton orange et première carte « Esprit d’équipe ».")] }
+        im('hd-accueil-mobile', 1170, 2532, [780, 1170], "Accueil du site LEZGO sur mobile : titre « Voyagez en groupe autrement... », bouton orange « Contactez-nous » et phrases clés sur la photo de groupe.", { sb: '#f0ece4' }),
+        im('hd-chiffres-mobile', 1170, 2532, [780, 1170], "Les quatre chiffres clés de LEZGO empilés sur mobile, dans des cartes translucides sur un fond dégradé bleu et orange.", { sb: '#f0ece4' }),
+        im('hd-engagements-mobile', 1170, 2532, [780, 1170], "Section « Nos engagements » sur mobile : texte d’introduction, bouton orange et première carte « Esprit d’équipe ».", { sb: '#003c46' })] }
     ]
   },
   {
@@ -209,9 +231,9 @@ window.PROJECTS = [
     tools: 'Next.js, Motion, Lenis, Vercel',
     link: 'https://du-logo-a-la-scene.vercel.app',
     linkLabel: 'Lire le livre blanc',
-    cover: { w: 780, tint: '#1b1111' },
+    cover: { w: 780, tint: '#1b1111', card: true },
     hero: { type: 'browser', ...im('hero', 2200, 1375, [800, 1400, 2200], "Ouverture du site « Du logo à la scène » sur ordinateur : titre en blanc et rouge sur fond noir, sous-titre sur les six cas d’étude, sommaire des chapitres à gauche."),
-      phone: im('07-ouverture-mobile', 780, 1688, M, "Ouverture du site « Du logo à la scène » sur mobile : titre blanc et rouge centré, sous-titre et bouton de sommaire en bas.") },
+      phone: im('07-ouverture-mobile', 780, 1688, M, "Ouverture du site « Du logo à la scène » sur mobile : titre blanc et rouge centré, sous-titre et bouton de sommaire en bas.", { sb: '#0a0a0a' }) },
     pitch: "Un livre blanc pour décrypter et concevoir l’identité visuelle d’une équipe esport : six cas d’étude, une méthode en sept étapes, et une équipe inventée de zéro pour l’appliquer. Je l’ai écrit, mis en page et développé moi-même, sous forme de site qui se lit au scroll.",
     facts: [['Format', 'Site en <span lang="en">scrollytelling</span>'], ['Contenu', '6 cas d’étude, méthode en 7 étapes'], ['Lecture', '25 minutes, accès libre'], ['Rôle', 'Écriture, design, développement']],
     cols: [
@@ -231,9 +253,9 @@ window.PROJECTS = [
         im('05-hunters-brand-board-desktop', 1600, 1000, D, "Planche d’identité HUNTERS sur fond clair : construction géométrique du logo en forme de griffe, anatomie du logo en quatre étapes et palette Blood et Ink."),
         im('06-hunters-maillot-desktop', 1600, 1000, D, "Étape « écosystème 360 » de HUNTERS : le maillot noir et rouge présenté seul, puis porté en tenue de ville.")] },
       { layout: 'phones', caption: 'Sur téléphone', items: [
-        im('07-ouverture-mobile', 780, 1688, M, "Ouverture du site « Du logo à la scène » sur mobile : titre blanc et rouge centré, sous-titre et bouton de sommaire en bas."),
-        im('08-hunters-mobile', 780, 1688, M, "Ouverture du chapitre HUNTERS sur mobile : logo griffe rouge et texte « Que la chasse commence »."),
-        im('09-hunters-maillot-mobile', 780, 1688, M, "Maillot HUNTERS présenté sur mobile, avec sa légende, au-dessus d’une photo du maillot porté.")] }
+        im('07-ouverture-mobile', 780, 1688, M, "Ouverture du site « Du logo à la scène » sur mobile : titre blanc et rouge centré, sous-titre et bouton de sommaire en bas.", { sb: '#0a0a0a' }),
+        im('08-hunters-mobile', 780, 1688, M, "Ouverture du chapitre HUNTERS sur mobile : logo griffe rouge et texte « Que la chasse commence ».", { sb: '#0a0a0a' }),
+        im('09-hunters-maillot-mobile', 780, 1688, M, "Maillot HUNTERS présenté sur mobile, avec sa légende, au-dessus d’une photo du maillot porté.", { sb: '#0d0909' })] }
     ]
   },
   {
@@ -247,7 +269,7 @@ window.PROJECTS = [
     link: 'https://www.behance.net/gallery/226161957/LCO-League-of-Legends-Championship-Overseas',
     linkLabel: 'Voir sur Behance',
     cover: { source: 'behance', w: 800, tint: '#257181' },
-    hero: { type: 'image', ...im('01-logo-anime-poster', 960, 540, [800, 960], "Animation du logo LCO, un soleil stylisé à rayons, et du nom « League of Legends Championship Overseas » sur un fond de vagues sous-marines bleues en mouvement.", { anim: '01-logo-anime.anim.webp', label: 'le logo animé' }) },
+    hero: { type: 'image', ...im('01-logo-anime-hd-poster', 1920, 1080, [800, 1440, 1920], "Animation du logo LCO, un soleil stylisé à rayons, et du nom « League of Legends Championship Overseas » sur un fond de vagues sous-marines bleues en mouvement.", { anim: '01-logo-anime-hd.anim.webp', label: 'le logo animé' }) },
     pitch: "L’identité visuelle d’une compétition de League of Legends imaginée pour les outre-mer, de La Réunion à la Martinique. Un projet de cours de trois semaines, et mon premier projet autour de l’esport.",
     facts: [['Contexte', 'Projet de cours, 3 semaines'], ['Date', 'Mai 2025'], ['Livrables', 'Logo, affiche, trophée, skins, scène'], ['Outils', 'Illustrator, Photoshop, After Effects, IA générative (Midjourney, Runway)']],
     cols: [
@@ -268,7 +290,7 @@ window.PROJECTS = [
       { head: 'Le trophée' },
       { layout: 'pair', caption: 'Le trophée, puis son animation', items: [
         im('06-trophee', 1600, 1600, D, "Trophée en métal argenté en forme de vague bleue, posé sur un socle sombre sous des rayons de lumière, avec le logo LCO 25 en haut."),
-        im('07-trophee-rotation-poster', 720, 720, [720], "Animation du trophée qui tourne sur lui-même sur fond gris, montrant la vague bleue enroulée dans le métal.", { anim: '07-trophee-rotation.anim.webp', label: 'le trophée qui tourne' })] },
+        im('07-trophee-rotation-hd-poster', 1400, 1400, [720, 1400], "Animation du trophée qui tourne sur lui-même sur fond gris, montrant la vague bleue enroulée dans le métal.", { anim: '07-trophee-rotation-hd.anim.webp', label: 'le trophée qui tourne' })] },
       { head: 'La <span lang="en">skinline</span> : Varus, Ekko, Nami' },
       { layout: 'full', caption: 'Varus', items: [
         im('08-skin-varus', 1600, 935, D, "Illustration du skin LCO de Varus : le champion aux cheveux blancs et aux yeux violets tient un arc dans un décor sous-marin.")] },
@@ -326,7 +348,7 @@ window.PROJECTS = [
     linkLabel: 'Voir sur Behance',
     tools: 'Photoshop, Illustrator, IA générative',
     cover: { source: 'behance', w: 800, tint: '#969378' },
-    hero: { type: 'image', ...im('02-gamme-studio', 1400, 1050, [800, 1400], "La gamme MEOOW! : trois sachets poulet, saumon et bœuf présentés sur un fond couleur pêche.") },
+    hero: { type: 'image', ...im('02-gamme-studio', 1400, 1050, [800, 1400], "La gamme MEOOW! : trois sachets poulet, saumon et bœuf présentés sur un fond couleur pêche.") },
     pitch: "Une marque de croquettes pour chats, pensée comme si le chat l’avait créée lui-même : de la vraie viande locale et des ingrédients qu’on comprend. Un logo, une gamme de trois recettes et ses déclinaisons.",
     facts: [['Contexte', 'Projet d’école'], ['Gamme', 'Poulet, saumon, bœuf'], ['Livrables', 'Logo, packaging, affiche, objets'], ['Outils', 'Photoshop, Illustrator, IA générative']],
     cols: [

@@ -719,6 +719,7 @@ html:not(.is-inspect) .work-list--grid .work-row:focus-visible .card-cover img {
 .work-list--grid .card-cover img { object-fit: contain; transform: none !important; }
 .work-list--grid .card-cover--web { display: flex; align-items: center; }
 .work-list--grid .card-cover--web img { width: 100%; height: auto; }
+.work-list--grid .card-cover--shot img { object-fit: cover; object-position: top; }
 .work-list--grid .work-row .ttl { font-size: clamp(24px, 4.2cqi, 38px); }
 .work-list--grid .work-row .meta { font-size: clamp(10px, 1.8cqi, 12px); }
 
@@ -832,7 +833,8 @@ html:has(> body.no-scroll) { background-color: color-mix(in srgb, var(--paper) 4
 .hero-desk .browser > img { flex: 1; min-height: 0; height: auto; object-fit: cover; object-position: top; }
 .hero-mob { display: none; position: absolute; inset: 7% 0; justify-content: center; }
 .hero-mob .phone { height: 100%; aspect-ratio: .478; }
-.hero-mob .phone > img { height: 100%; object-fit: cover; object-position: top; }
+.hero-mob .phone-screen { height: 100%; display: flex; flex-direction: column; }
+.hero-mob .phone-screen > img { flex: 1; min-height: 0; height: auto; object-fit: cover; object-position: top; }
 .frame-label { position: absolute; inset: 0; pointer-events: none; font-size: var(--mono-xs); line-height: 1; color: var(--spec); }
 .frame-label span { position: absolute; white-space: nowrap; }
 .frame-label span:first-child { left: 0; bottom: 100%; margin-bottom: var(--s-2); }
@@ -888,8 +890,14 @@ html:has(> body.no-scroll) { background-color: color-mix(in srgb, var(--paper) 4
 .browser-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-4); }
 .browser-url { justify-self: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--f-mono); font-size: var(--mono-xs); font-variation-settings: "wdth" 87.5; line-height: 1.5; color: var(--ink-3); background: var(--paper-2); border-radius: var(--r-pill); padding: 2px var(--s-3); }
 .browser > img, .g-item .browser > img { display: block; width: 100%; border-radius: 0; }
-.phone { padding: 3.2%; background: #0b0c10; border-radius: 13% / 6%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 0 0 1px var(--line), 0 30px 60px -30px rgba(0, 0, 0, .55); }
-.phone > img, .g-item .phone > img { display: block; width: 100%; border-radius: 10% / 4.6%; background-color: #16171d; }
+/* Téléphone façon iPhone : cadre fin et constant (en px, pas en % qui suivrait la largeur de la rangée),
+   coins de l’appareil, Dynamic Island posée sur l’écran. */
+.phone { --bz: 7px; position: relative; padding: var(--bz); background: linear-gradient(145deg, #3b3d44, #17181c 45%, #2b2d33); border-radius: 16% / 7.4%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 0 0 3px #0a0a0c, 0 0 0 1px rgba(0, 0, 0, .5), 0 40px 70px -32px rgba(0, 0, 0, .65); }
+.phone::before { content: ""; position: absolute; z-index: 1; top: var(--bz); margin-top: 1.6%; left: 50%; width: 29%; aspect-ratio: 125 / 36; transform: translateX(-50%); background: #000; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); pointer-events: none; }
+/* écran : coins arrondis et barre d’état (la page commence sous l’îlot, comme dans Safari).
+   La capture garde ses angles droits : sinon le navigateur arrondit et rogne son bord haut. */
+.phone-screen { box-sizing: border-box; padding-top: 12%; border-radius: 13.6% / 6.3%; overflow: hidden; background-color: var(--sb, #16171d); }
+.phone-screen > img, .g-item .phone-screen > img { display: block; width: 100%; border-radius: 0; background-color: transparent; }
 /* image animée : image fixe d'abord (main.js), bouton Pause / Lecture dans l'image */
 .g-anim { position: relative; }
 .g-play {
@@ -2048,11 +2056,22 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
 
 /* Fiches : des captures lisibles, sans recadrage ni décor de logiciel. */
 .frame-label { display: none; }
-.hero-desk { inset: clamp(16px, 2.4cqi, 40px); }
-.hero-desk .browser { aspect-ratio: auto; width: 100%; }
-.hero-desk .browser > img { object-fit: contain; }
-.g-canvas { background-image: none; }
+/* Site, sur ordinateur : la fenêtre de navigateur seule, sur toute la largeur de la fiche,
+   à la taille de la capture (entière, sans canevas ni bandes vides autour). */
+@media (min-width: 761px) {
+  .case-hero.is-site .frame { aspect-ratio: auto; background: none; outline: none; overflow: visible; }
+  .case-hero.is-site .hero-desk { position: static; display: block; }
+  .case-hero.is-site .hero-desk .browser { width: 100%; height: auto; max-width: none; aspect-ratio: auto; }
+  .case-hero.is-site .hero-desk .browser > img { flex: none; width: 100%; height: auto; object-fit: fill; }
+}
+/* Galerie : les fenêtres et téléphones posés directement sur la page, sans bloc de fond derrière. */
+.g-canvas { background: none; border-radius: 0; }
+.g-canvas:not(.g-phone-row) { padding: 0; }
+@media (min-width: 761px) { .g-phone-row { padding: var(--s-5) 0; } }
 @media (min-width: 761px) { .g-inset { grid-column: 1 / -1; } }
+/* Grandes images de la galerie : 1100 px au plus, comme les captures de sites, centrées.
+   Les fichiers Behance font 1600 px : à cette largeur ils restent nets (écrans 1,25x) au lieu d’être agrandis. */
+@media (min-width: 761px) { .g-full .g-row, .g-inset .g-row { max-width: 1100px; margin-inline: auto; } }
 @media print { .work-list--grid .card-summary { display: none; } }
 
 .g-details { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: var(--mono-xs); }

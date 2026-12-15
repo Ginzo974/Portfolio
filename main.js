@@ -55,7 +55,11 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     ? `<img src="${dirOf(p)}behance-cover.webp" width="808" height="632" alt="" decoding="async"${extra}>`
     : `<img src="${srcOf(p, p.hero)}" srcset="${srcsetOf(p, p.hero)}" sizes="${sizes}" width="${p.hero.w}" height="${p.hero.h}" alt="" decoding="async"${extra}>`;
   const liveTag = p => p.tag === 'Live' ? '<span class="live-tag"><span aria-hidden="true"></span>en ligne</span>' : '';
-  const cardVisual = p => `<span class="card-cover${p.cover.source === 'behance' ? '' : ' card-cover--web'}" aria-hidden="true">${coverImg(p, '(max-width: 760px) calc(100vw - 32px), min(calc(50vw - 48px), 808px)', ' loading="lazy"')}</span>`;
+  // site en ligne : capture faite au format de la carte (808 × 632), pleine, sans bandes ni recadrage
+  const CARD_SIZES = '(max-width: 760px) calc(100vw - 32px), min(calc(50vw - 48px), 808px)';
+  const cardVisual = p => `<span class="card-cover${p.cover.card ? ' card-cover--shot' : p.cover.source === 'behance' ? '' : ' card-cover--web'}" aria-hidden="true">${p.cover.card
+    ? `<img src="${dirOf(p)}card-cover-808.webp" srcset="${dirOf(p)}card-cover-808.webp 808w, ${dirOf(p)}card-cover-1616.webp 1616w" sizes="${CARD_SIZES}" width="808" height="632" alt="" decoding="async" loading="lazy">`
+    : coverImg(p, CARD_SIZES, ' loading="lazy"')}</span>`;
   // carte de la grille : couverture paysage (décorative), numéro, titre, « type · année »,
   // et la mention « en ligne » au bout de cette ligne (le titre garde toute la largeur)
   const card = (p, i) => `
@@ -624,19 +628,20 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   const rmQ = matchMedia('(prefers-reduced-motion: reduce)');   // relue à chaque changement (animations de la galerie)
   const SIZES = {
     hero: '(max-width: 760px) 100vw, min(calc(100vw - 64px), 1616px)',
-    heroBrowser: '(max-width: 760px) 62vw, min(calc(90vw - 280px), 1230px)',
+    heroBrowser: '(max-width: 760px) 62vw, min(calc(100vw - 88px), 1616px)',   // fenêtre sur toute la largeur de la fiche
     heroPhone: '(max-width: 760px) 50vw, 300px',
-    full: '(max-width: 760px) calc(100vw - 32px), min(calc(100vw - 64px), 1616px)',
-    inset: '(max-width: 1100px) calc(100vw - 48px), min(calc(83vw - 45px), 1340px)',
+    full: '(max-width: 760px) calc(100vw - 32px), min(calc(100vw - 64px), 1100px)',
+    inset: '(max-width: 1100px) calc(100vw - 48px), min(calc(100vw - 64px), 1100px)',
     pair: '(max-width: 760px) calc(100vw - 32px), min(calc(50vw - 44px), 796px)',
     aside: '(max-width: 1100px) calc(100vw - 48px), min(calc(58vw - 30px), 930px)',
     browser: '(max-width: 760px) calc(100vw - 64px), min(calc(100vw - 224px), 1100px)',
-    'browser-pair': '(max-width: 760px) calc(100vw - 64px), min(calc(50vw - 140px), 700px)',
+    'browser-pair': '(max-width: 760px) calc(100vw - 64px), min(calc(50vw - 56px), 800px)',
     phones: '(max-width: 760px) 62vw, clamp(160px, 20vw, 300px)'
   };
   // fenêtre de navigateur et téléphone : cadres en CSS, sans faux contenu d'interface
   const browserWin = (p, m, sizes, eager) => `<div class="browser"><div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-url">${linkName(p)}</span><span></span></div>${pic(p, m, sizes, eager)}</div>`;
-  const phoneEl = (p, m, sizes, eager) => `<div class="phone">${pic(p, m, sizes, eager)}</div>`;
+  // sb : couleur du haut de la capture, pour la barre d’état sous la Dynamic Island
+  const phoneEl = (p, m, sizes, eager) => `<div class="phone"${m.sb ? ` style="--sb: ${m.sb}"` : ''}><div class="phone-screen">${pic(p, m, sizes, eager)}</div></div>`;
   // image animée : son image fixe d'abord, l'animation seulement quand elle est à l'écran (animSet)
   const PLAY_IC = '<svg class="g-play-ic" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path class="i-pause" d="M2 1h2v8H2zM6 1h2v8H6z"/><path class="i-play" d="M2.5 1 9 5l-6.5 4z"/></svg>';
   const media = (p, m, sizes, eager) => m.anim
@@ -665,7 +670,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       const cap = L === 'aside'
         ? `<figcaption><span class="g-cap mono">${g.caption}</span>${g.text ? `<span class="g-txt">${g.text}</span>` : ''}</figcaption>`
         : `<figcaption class="mono">${g.caption}</figcaption>`;
-      const details = `<div class="g-details mono">${it.map((m, i) => `<a href="${fullSrc(p, m)}" target="_blank" rel="noopener">${it.length === 1 ? 'Voir en grand' : 'Visuel ' + (i + 1) + ' en grand'}<span class="sr-only"> : ${attr(plain(g.caption))} (nouvel onglet)</span> ${ARROW}</a>`).join('')}</div>`;
+      const details = `<div class="g-details mono">${it.map((m, i) => `<a href="${fullSrc(p, m)}" target="_blank" rel="noopener">${it.length === 1 ? 'Voir en grand' : 'Visuel ' + (i + 1) + ' en grand'}<span class="sr-only"> : ${attr(plain(g.caption))} (nouvel onglet)</span> ${ARROW}</a>`).join('')}</div>`;
       return `<figure class="g-item g-${L}" role="figure" aria-label="${attr(plain(g.caption))}">${body}${cap}${details}</figure>`;
     }).join('');
   }
