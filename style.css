@@ -348,7 +348,7 @@ html:not(.js) .topbar::before { opacity: 1; }
 .is-named .hero-meta > * { opacity: 1; transition: opacity var(--dur-2) var(--ease); }
 .is-named .hero-meta::after { transform: scaleX(1); transition: transform var(--dur-4) var(--ease); }
 .status { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--ink); }
-.status > span { width: 7px; height: 7px; border-radius: var(--r-2xs); transform: rotate(45deg); background: var(--accent-t); animation: none; }
+.status > span[aria-hidden] { width: 7px; height: 7px; border-radius: var(--r-2xs); transform: rotate(45deg); background: var(--accent-t); animation: none; }
 
 .hero .wrap, .contact .wrap { container-type: inline-size; }
 /* Le nom est caché jusqu'à son entrée : le texte avant découpage et le passage
@@ -1569,6 +1569,7 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
   .hero .live { position: relative; z-index: 1; }
   /* infos du recruteur lisibles au doigt : statut 13 px, adresse 14 px, réponses 16 px */
   .status { font-size: 13px; }
+  .status-lead { display: none; }   /* « CDI · Bordeaux, mobilité Paris » tient sur une ligne */
   .mail-addr { font-size: 14px; }
   /* l'adresse garde sa ligne ; « Copier » passe dessous s'il manque de place (320 px),
      24 px plus bas : les zones de 44 px de l'adresse et du bouton ne se touchent pas */

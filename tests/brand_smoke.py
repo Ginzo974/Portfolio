@@ -74,7 +74,7 @@ with sync_playwright() as p:
                   q('meta[property="og:image"]').content, ld.jobTitle, ld.url, q('.status').textContent.trim(), q('.sec-title').textContent.trim()]; })()""")
         want = ['brand', 'Quentin Louis, UI/UX & Brand Designer', 'https://portfolio-quentin-louis.vercel.app/brand/', 'https://portfolio-quentin-louis.vercel.app/brand/',
                 'https://portfolio-quentin-louis.vercel.app/assets/og-brand.jpg', 'UI/UX & Brand Designer', 'https://portfolio-quentin-louis.vercel.app/brand/',
-                'Recherche CDI · Bordeaux']
+                'Recherche CDI · Bordeaux, mobilité Paris']
         return r[:8] == want and 'Neuf projets' in r[8], r
     check('brand: edition, title, canonical, og, JSON-LD and hero status', head)
 
@@ -258,9 +258,9 @@ with sync_playwright() as p:
         r = pg.evaluate("""[document.documentElement.dataset.edition || '', document.querySelectorAll('.work-list > li > .work-row').length,
             [...document.querySelectorAll('.work-list .ttl')].map(t => t.textContent.replace(/\\u00a0/g, ' ').replace(/\\u2060/g, '').replace('en ligne', '')),
             !!document.querySelector('.work-list--grid'), document.querySelector('.sec-title').textContent]""")
-        want = ['WEI & GO', 'QUASAR', 'LEZGO', 'ONE PIECE S2', 'Du logo à la scène', 'LCO', 'POP MART X BUMI', 'MEOOW!']
-        return r[0] == '' and r[1] == 8 and r[2] == want and r[3] and 'Huit projets' in r[4] and not pg.errs, f'{r} errs={pg.errs[:2]}'
-    check('root: 8 projects in the UX order, no Les Dieux, grid mode, "Huit projets"', root_list)
+        want = ['WEI & GO', 'QUASAR', 'LEZGO', 'ONE PIECE S2', 'Du logo à la scène', 'LCO']
+        return r[0] == '' and r[1] == 6 and r[2] == want and r[3] and 'Six projets' in r[4] and not pg.errs, f'{r} errs={pg.errs[:2]}'
+    check('root: 6 projects in the UX order, no Les Dieux, grid mode, "Six projets"', root_list)
     def root_hash():
         # a fresh load (not a same-document hash change), like a shared link
         pg.goto(BASE + Q + '-fresh#les-dieux', wait_until='load'); pg.wait_for_selector('html.is-ready', state='attached'); pg.wait_for_timeout(1500)
@@ -268,8 +268,8 @@ with sync_playwright() as p:
         load(pg, BASE, '#lco'); pg.wait_for_function("!document.querySelector('.case').hidden", timeout=5000); pg.wait_for_timeout(900)
         idx = pg.text_content('.case-idx')
         imgs = pg.evaluate("[...document.querySelectorAll('.case-body img')].slice(0, 2).map(i => i.getAttribute('src'))")
-        return r == [False, ''] and idx.startswith('06 / 08') and all(s.startswith('assets/projects/lco/') for s in imgs), f'#les-dieux -> open/hash={r}; #lco idx={idx!r} srcs={imgs}'
-    check('root: #les-dieux is an unknown hash (no case, hash cleared), #lco still 06 / 08 with relative image paths', root_hash)
+        return r == [False, ''] and idx.startswith('06 / 06') and all(s.startswith('assets/projects/lco/') for s in imgs), f'#les-dieux -> open/hash={r}; #lco idx={idx!r} srcs={imgs}'
+    check('root: #les-dieux is an unknown hash (no case, hash cleared), #lco still 06 / 06 with relative image paths', root_hash)
     check('root: no errors', lambda: (not pg.errs, pg.errs[:3]))
     ctx.close()
 

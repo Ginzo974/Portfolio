@@ -40,7 +40,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/martian-mono-latin.woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="/assets/quentin-band-1400.webp" imagesrcset="/assets/quentin-band-800.webp 800w, /assets/quentin-band-1400.webp 1400w" imagesizes="(max-width: 760px) 45vw, 48vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/vendor/lenis.css">
-<link rel="stylesheet" href="/style.css?v=20261014d">
+<link rel="stylesheet" href="/style.css?v=20261215">
 <script>
 // JS actif : les états de départ des animations s'appliquent. Si main.js n'a pas fini de s'initialiser en 4 s,
 // ou si une erreur survient avant l'entrée du nom (is-named), tout s'affiche dans son état final,
@@ -118,7 +118,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
   <section class="hero">
     <div class="wrap">
       <div class="hero-meta mono">
-        <span class="status"><span aria-hidden="true"></span>Recherche CDI · Bordeaux</span>
+        <span class="status"><span aria-hidden="true"></span><span class="status-lead">Recherche </span>CDI · Bordeaux, mobilité Paris</span>
         <span class="meta-clocks"><span class="sr-only">Heure locale à </span>Bordeaux <b data-clock="Europe/Paris">--:--</b><span class="meta-sep" aria-hidden="true">·</span><span class="sr-only">Heure locale à </span>La Réunion <b data-clock="Indian/Reunion">--:--</b></span>
       </div>
 
@@ -277,12 +277,12 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
       </div>
 
       <div class="method-intro grid12">
-        <p class="method-note reveal">Je fais ensuite l’intégration moi-même, sur WordPress, Lovable ou Next.js selon le projet. La taille des boutons et le nombre d’étapes dépendent surtout de l’endroit où l’interface sera utilisée. Trois exemples tirés des projets :</p>
+        <p class="method-note reveal">Je prototype dans Figma, puis dans le code dès qu’une interaction doit être éprouvée en conditions réelles. L’intégration, je la fais moi-même, sur WordPress, Lovable ou Next.js, pour que le produit livré reste fidèle à ce qui a été conçu. Avant le style, c’est l’usage qui décide. Où, quand et dans quel état d’esprit on utilise l’interface fixe sa densité, la taille des cibles et le nombre d’étapes. Trois cas tirés des projets :</p>
       </div>
       <ol class="contexts">
-        <li class="grid12 reveal"><span class="mono">Mobile</span><p>Une demande de devis qu’un BDE doit pouvoir faire vite, sans se perdre.</p><button type="button" data-case="wei" aria-label="WEI &amp; GO, ouvrir la fiche">WEI &amp; GO <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
-        <li class="grid12 reveal" style="--d:80ms"><span class="mono">Lecture</span><p>Un livre blanc qu’on lit au scroll, vingt-cinq minutes sans perdre le fil.</p><button type="button" data-case="livre-blanc" aria-label="Du logo à la scène, ouvrir la fiche">Du logo à la scène <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
-        <li class="grid12 reveal" style="--d:160ms"><span class="mono">Jeu</span><p>Des mini-jeux pensés de l’accueil jusqu’à l’écran de fin, pour faire avancer tout un équipage.</p><button type="button" data-case="one-piece" aria-label="ONE PIECE S2, ouvrir la fiche">ONE PIECE S2 <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
+        <li class="grid12 reveal"><span class="mono">Mobile</span><p>Un BDE demande un devis entre deux cours, depuis son téléphone. Deux actions dès l’accueil, un formulaire direct, et la suite annoncée avant qu’on se la demande.</p><button type="button" data-case="wei" aria-label="WEI &amp; GO, ouvrir la fiche">WEI &amp; GO <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
+        <li class="grid12 reveal" style="--d:80ms"><span class="mono">Lecture</span><p>Vingt-cinq minutes de lecture au scroll. Le rythme et la hiérarchie font le travail, pour qu’on ne perde jamais le fil.</p><button type="button" data-case="livre-blanc" aria-label="Du logo à la scène, ouvrir la fiche">Du logo à la scène <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
+        <li class="grid12 reveal" style="--d:160ms"><span class="mono">Jeu</span><p>Des mini-jeux, de l’accueil à l’écran de fin. Chaque écran doit se comprendre d’un coup d’œil et donner envie de passer au suivant, pour faire avancer tout un équipage.</p><button type="button" data-case="one-piece" aria-label="ONE PIECE S2, ouvrir la fiche">ONE PIECE S2 <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
       </ol>
     </div>
   </section>
@@ -312,7 +312,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
           <li class="reveal"><time class="mono" datetime="2022-12"><span>déc. 2022</span><span class="sr-only"> à </span><span>sept. 2023</span></time><div><h3>Chargé de communication, Kalico System</h3><p>Maquettes Figma et intégration WordPress, contenus <span lang="en">social media</span>, reels et publicités print. En parallèle du bachelor chef de projet digital (Digital Campus).</p></div><span class="tag mono">Alternance</span></li>
           <li class="reveal"><time class="mono" datetime="2023-09"><span>sept. 2023</span><span class="sr-only"> à </span><span>juil. 2024</span></time><div><h3>Master 1 direction artistique</h3><p>Crealise Réunion, Digital College. Encore trop tourné marketing pour ce que je voulais faire.</p></div><span class="tag mono">Formation</span></li>
           <li class="reveal"><time class="mono" datetime="2024-01"><span>janv. 2024</span><span class="sr-only"> à </span><span>août 2024</span></time><div><h3>Assistant en direction artistique, Livingstone</h3><p>Campagne réseaux sociaux des écoles de la CCI Réunion. Visuels Photoshop, templates vidéo et montages Premiere Pro.</p></div><span class="tag mono">Alternance</span></li>
-          <li class="reveal is-move"><time class="mono" datetime="2024-09"><span>sept. 2024</span></time><div><h3>Départ pour Bordeaux</h3><p>Mastère Digital Design &amp; Creative Technologies à l’ESD Bordeaux, jusqu’en 2026.</p></div><span class="tag mono">9 250 km</span></li>
+          <li class="reveal is-move"><time class="mono" datetime="2024-09"><span>sept. 2024</span></time><div><h3>Départ pour Bordeaux</h3><p>Mastère Digital Design &amp; Creative Technologies à l’ESD Bordeaux, de 2024 à 2026.</p></div><span class="tag mono">9 250 km</span></li>
           <li class="reveal"><time class="mono" datetime="2024-11"><span>nov. 2024</span><span class="sr-only"> à </span><span>sept. 2025</span></time><div><h3>UI/UX designer &amp; intégrateur web, Startec Energy</h3><p>Refonte du site Neogy et création d’un design system, maquettes de <span lang="en">landing pages</span>, intégration et gestion des sites sur WordPress.</p></div><span class="tag mono">Alternance</span></li>
           <li class="reveal"><time class="mono" datetime="2025-09"><span>sept. 2025</span><span class="sr-only"> à </span><span>sept. 2026</span></time><div><h3>UI/UX designer &amp; intégrateur web, Groupe LEZGO</h3><p>Refonte de Springbreak, site WEI &amp; GO, site vitrine LEZGO. SEO et contenus de cinq marques, gérés en autonomie, et accessibilité web de zetrip.fr (WCAG, RGAA).</p></div><span class="tag mono">Alternance</span></li>
           </ol>
@@ -325,8 +325,8 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
         <dl class="kit-table">
           <div class="reveal" style="--d:0ms"><dt class="mono">Compétences</dt><dd>Identité visuelle et branding, UI/UX web et responsive, design systems et composants réutilisables, maquettes et prototypes, visuels réseaux sociaux, agents IA et automatisation</dd></div>
           <div class="reveal" style="--d:60ms"><dt class="mono">Design</dt><dd>Figma, Photoshop, Illustrator, InDesign, Premiere Pro</dd></div>
-          <div class="reveal" style="--d:120ms"><dt class="mono">Prototypage et web</dt><dd>Lovable, Cursor, Windsurf, VS Code, WordPress</dd></div>
-          <div class="reveal" style="--d:180ms"><dt class="mono">IA et automatisation</dt><dd>Claude Code, Claude Cowork, ChatGPT, n8n</dd></div>
+          <div class="reveal" style="--d:120ms"><dt class="mono">Prototypage et web</dt><dd>Figma (prototypes interactifs), Lovable, Cursor, Windsurf, VS Code, WordPress</dd></div>
+          <div class="reveal" style="--d:180ms"><dt class="mono">IA et automatisation</dt><dd>Claude Code, Muse, ChatGPT, n8n</dd></div>
           <div class="reveal" style="--d:240ms"><dt class="mono">Langues</dt><dd>Français natif, anglais B2</dd></div>
         </dl>
       </div>
@@ -337,7 +337,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
   <section class="contact" id="contact">
     <div class="wrap">
       <p class="eyebrow mono reveal"><b>04</b> Contact</p>
-      <h2 class="contact-kicker reveal">Basé à Bordeaux, je cherche un CDI sur un poste de UI/UX designer.</h2>
+      <h2 class="contact-kicker reveal">Basé à Bordeaux, je cherche un CDI sur un poste de UI/UX designer. Je souhaite m’installer à Paris par la suite.</h2>
       <p class="contact-avail mono reveal">Disponibilité : <span>À la recherche d’un CDI</span></p>
       <!-- Contact direct ; le bouton Copier reste disponible à côté de l’adresse. -->
       <button class="mail" type="button" data-mail="quentinlouis97400@gmail.com" data-spec="CTA · ouvre la messagerie" aria-label="Écrivez-moi : écrire à quentinlouis97400@gmail.com">
@@ -425,7 +425,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
 <span class="sr-only ip-live" aria-live="polite"></span>
 
 <script src="/assets/vendor/lenis.min.js"></script>
-<script src="/projects.js?v=20261014d"></script>
-<script src="/main.js?v=20261014d"></script>
+<script src="/projects.js?v=20261215"></script>
+<script src="/main.js?v=20261215"></script>
 </body>
 </html>

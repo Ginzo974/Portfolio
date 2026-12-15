@@ -215,7 +215,7 @@ with sync_playwright() as p:
     check('P2: main.js blocked -> .js removed after 4 s, everything visible', p2_abort)
     ctx.close()
 
-    # JavaScript disabled: the noscript project list is there (8 rows, 5 links)
+    # JavaScript disabled: the noscript project list is there (6 rows, 6 links)
     ctx = b.new_context(java_script_enabled=False, viewport={'width': 1440, 'height': 900})
     pg = ctx.new_page()
     def p2_nojs():
@@ -223,7 +223,7 @@ with sync_playwright() as p:
         rows = pg.locator('.work-list--static .work-row').count()
         links = pg.locator('.work-list--static a').count()
         lede = pg.locator('.hero .lede').evaluate('e => getComputedStyle(e).opacity')
-        return rows == 8 and links == 8 and lede == '1', f'rows={rows} links={links} lede opacity={lede}'
+        return rows == 6 and links == 6 and lede == '1', f'rows={rows} links={links} lede opacity={lede}'
     check('P2: no-JS page shows the static project list and the hero', p2_nojs)
     ctx.close()
 
@@ -415,11 +415,11 @@ with sync_playwright() as p:
           return out; })()"""
         bad = pg.evaluate(scan)
         seen = []
-        for i in range(8):
+        for i in range(6):
             pg.evaluate(f"document.querySelectorAll('.work-row')[{i}].click()"); pg.wait_for_timeout(250)
             seen.append(pg.evaluate("document.querySelector('#case-title')?.textContent || ''")); bad += pg.evaluate(scan)
             pg.keyboard.press('Escape'); pg.wait_for_timeout(950)
-        bad += [] if len(set(seen)) == 8 else ['case sheets opened: ' + str(seen)]
+        bad += [] if len(set(seen)) == 6 else ['case sheets opened: ' + str(seen)]
         ld = pg.evaluate("JSON.parse(document.querySelector('script[type=\"application/ld+json\"]').textContent)['@type']")
         meta = pg.evaluate("[document.querySelector('meta[property=\"og:image:width\"]')?.content, document.querySelector('meta[name=\"twitter:card\"]')?.content, document.querySelector('link[rel=icon]')?.getAttribute('href')]")
         ok = not bad and ld == 'Person' and meta == ['1200', 'summary_large_image', 'assets/favicon-32.png'] and not pg.errs
@@ -532,7 +532,7 @@ with sync_playwright() as p:
     check('P6 mobile: 56 px thumbs, single centre-focus row, real 200 px covers', p6_touch)
     ctx.close()
     def p6_honest():
-        # no invented labels; removed projects are gone; every image of the 8 sheets has alt, width and height
+        # no invented labels; removed projects are gone; every image of the 6 sheets has alt, width and height
         import os as _os
         pj = open('C:/Users/quent/Projects/portfolio-quentin/projects.js', encoding='utf-8').read()
         cvp = 'C:/Users/quent/Projects/portfolio-quentin/covers.css'
@@ -543,7 +543,7 @@ with sync_playwright() as p:
         gone = [s for s in ["id: 'springbreak'", "id: 'zecheck'", "id: 'poulettes'", 'Rôtisserie', 'ZE CHECK'] if s in pj]
         c2 = b.new_context(viewport={'width': 1440, 'height': 900}); m = c2.new_page(); load(m); m.wait_for_timeout(800)
         noattr = []
-        for pid in ['wei', 'lezgo', 'livre-blanc', 'one-piece', 'quasar', 'lco', 'pop-mart-bumi', 'meoow']:
+        for pid in ['wei', 'lezgo', 'livre-blanc', 'one-piece', 'quasar', 'lco']:
             m.evaluate(f"location.hash = '#{pid}'"); m.wait_for_timeout(500)
             noattr += m.evaluate("[...document.querySelectorAll('.case-body img')].filter(i => !i.hasAttribute('alt') || !i.getAttribute('width') || !i.getAttribute('height')).map(i => i.src)")
         c2.close()
@@ -556,13 +556,13 @@ with sync_playwright() as p:
     def p7_fit():
         # 390: every title fits its mask; bar shows the position, no Esc key on touch
         bad, seen = [], []
-        for k in range(8):
+        for k in range(6):
             if k: pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(600)
             seen.append(pg.evaluate("document.querySelector('#case-title').textContent"))
             if pg.evaluate("[...document.querySelectorAll('.case-title .ln > span')].some(s => s.scrollWidth > s.clientWidth + 1)"): bad.append(seen[-1])
         idx = pg.evaluate("[document.querySelector('.case-idx').textContent.slice(0, 7), getComputedStyle(document.querySelector('.case-close kbd')).display]")
-        return not bad and len(set(seen)) == 8 and idx == ['08 / 08', 'none'] and not pg.errs, f'overflow={bad} idx/kbd={idx} errs={pg.errs[:2]}'
-    check('P7 mobile: 8 fitted case titles, position in the bar, Esc hidden on touch', p7_fit)
+        return not bad and len(set(seen)) == 6 and idx == ['06 / 06', 'none'] and not pg.errs, f'overflow={bad} idx/kbd={idx} errs={pg.errs[:2]}'
+    check('P7 mobile: 6 fitted case titles, position in the bar, Esc hidden on touch', p7_fit)
     ctx.close()
     ctx, pg = ctx_page(b)
     load(pg, '#wei'); pg.wait_for_timeout(1200)
@@ -597,7 +597,7 @@ with sync_playwright() as p:
     def p7v_small():
         # 360: every title fits, the bar stays on one line with the short site label, arrows carry one glyph each
         bad, bars = [], []
-        for k in range(8):
+        for k in range(6):
             if k: pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(600)
             r = pg.evaluate("""(() => { const bar = document.querySelector('.case-bar');
               return [document.querySelector('#case-title').textContent,
@@ -637,7 +637,7 @@ with sync_playwright() as p:
         pg.locator('.work-row').nth(1).click(); pg.wait_for_timeout(1200)
         reset = pg.evaluate("getComputedStyle(document.querySelector('.case-bar'), '::after').transform")
         sx = lambda m: float(m.split('(')[1].split(',')[0])
-        ok = r == ['#lezgo', '04 / 08', True, '1'] and sx(full) >= .98 and sx(reset) <= .02 and not pg.errs
+        ok = r == ['#lezgo', '04 / 06', True, '1'] and sx(full) >= .98 and sx(reset) <= .02 and not pg.errs
         return ok, f'rapid={r} progress bottom={full} after reopen={reset} errs={pg.errs[:2]}'
     check('P7v desktop: rapid ArrowRight x3 lands on 04, reading progress fills and resets', p7v_rapid)
     ctx.close()
@@ -1095,7 +1095,7 @@ with sync_playwright() as p:
         m.evaluate("document.querySelector('.case-bar [data-step=\"1\"]').focus()"); m.keyboard.press('Enter'); m.wait_for_timeout(900)
         ann = m.evaluate("document.querySelector('.case-announce').textContent")
         c2.close()
-        ok = not moved and on and off[0] is False and float(off[1]) > .95 and cap == ['wei-go.fr', None, 'true'] and ann == 'Projet 2 sur 8\u202f: QUASAR'
+        ok = not moved and on and off[0] is False and float(off[1]) > .95 and cap == ['wei-go.fr', None, 'true'] and ann == 'Projet 2 sur 6\u202f: QUASAR'
         return ok, f'rows reflowed on hover={moved} peek on/after Esc={on}/{off} caption/role/cover hidden={cap} announce={ann!r}'
     check('Fix B1/B3/B5/B6/B15: honest caption, no hover reflow, Esc closes the peek, arrows announced', fb_list_case)
     def fb_bar_fit():
@@ -1130,7 +1130,7 @@ with sync_playwright() as p:
         m.goto(BASE + Q + '&e4', wait_until='load'); m.wait_for_timeout(300)
         out.append(m.evaluate("['.lede', '.brief-cell', '.cta-row', '.hero .name'].map(s => { const e = document.querySelector(s), c = getComputedStyle(e); return c.visibility + '/' + c.opacity; })"))
         c2.close()
-        ok = out[0] == [False, 'visible', '1', 8] and out[1] == ['visible/1', 'visible/1', 'visible/1', 'hidden/1']
+        ok = out[0] == [False, 'visible', '1', 6] and out[1] == ['visible/1', 'visible/1', 'visible/1', 'hidden/1']
         return ok, f'no RO -> js/name/row opacity/rows={out[0]} ; main.js held: lede/brief/cta/name={out[1]}'
     check('Fix E1/E4: error before the entrance shows the page; hero text paints before main.js', fe_error_fallback)
     def fe_idle_loop():

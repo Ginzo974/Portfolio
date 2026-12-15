@@ -6,7 +6,7 @@
    inset, aside, browser, browser-pair ou phones (main.js, gallery()). Une image
    animée (anim) a son image fixe (poster) : c’est elle qu’on voit d’abord, et
    la seule en mouvement réduit.
-   À tenir à jour avec index.html, section Travaux : le titre (« Huit projets »),
+   À tenir à jour avec index.html, section Travaux : le titre (« Six projets »),
    la note et la liste de secours du noscript ; de même pour
    brand/index.html (« Neuf projets »). only : projet réservé à une édition. */
   // image : nom de fichier sans largeur, dimensions de la plus grande, largeurs disponibles, alternative
@@ -45,7 +45,7 @@ window.PROJECTS = [
       ],
       [
             "La réalisation et le recul",
-            "La refonte a été validée et mise en ligne. Le travail couvre l’accueil, les séjours, les animations, le devis, le contact et le blog. Les écrans ci-dessous montrent le formulaire et les déclinaisons mobiles ; les délais et avis affichés sont des informations commerciales du site, pas des mesures de performance de la refonte."
+            "La refonte a été validée et mise en ligne. Le travail couvre l’accueil, les séjours, les animations, le devis, le contact et le blog. Les écrans ci-dessous montrent le formulaire de devis et les déclinaisons mobiles."
       ]
 ],
     gallery: [
@@ -392,7 +392,7 @@ window.PROJECTS = [
    montre les projets sans « only » et ceux réservés à l’édition, dans
    l’ordre ci-dessus. Édition « brand » : /brand/index.html. */
 window.PROJECT_ORDER = {
-  ux: ['wei', 'quasar', 'lezgo', 'one-piece', 'livre-blanc', 'lco', 'pop-mart-bumi', 'meoow'],
+  ux: ['wei', 'quasar', 'lezgo', 'one-piece', 'livre-blanc', 'lco'],
   brand: ['lco', 'pop-mart-bumi', 'meoow', 'les-dieux', 'one-piece', 'livre-blanc', 'lezgo', 'wei', 'quasar']
 };
 
