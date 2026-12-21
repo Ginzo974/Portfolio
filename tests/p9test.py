@@ -5,7 +5,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='backslashreplace')
 BASE = 'http://localhost:5178/'
 SP = 'C:/Users/quent/AppData/Local/Temp/claude/C--Users-quent/7ecaec2d-9cac-488a-8694-2aeea20012bb/scratchpad/'
 Q = '?t=p9' + str(int(time.time()))
-MAIL = 'quentinlouis97400@gmail.com'
+MAIL = 'quentin.louis97400@gmail.com'
 res = []
 out = open(SP + 'p9test_out.txt', 'w', encoding='utf-8')
 def check(name, ok, ev=''):

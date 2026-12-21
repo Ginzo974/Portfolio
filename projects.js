@@ -331,31 +331,31 @@ window.PROJECTS = [
     title: 'ONE PIECE S2',
     subtitle: '<span lang="en">The Grand Line Challenge</span>',
     kind: 'Campagne digitale',
-    role: 'DA · UI/UX · Campagne',
+    role: 'DA de campagne · UI mobile',
     year: '2026',
     tools: 'Figma, Photoshop, IA générative (Runway, Veo)',
     link: 'https://www.behance.net/gallery/242417537/DIGITAL-CAMPAIGN-ONE-PIECE-S2',
     linkLabel: 'Voir sur Behance',
     cover: { source: 'behance', w: 800, tint: '#7b807e' },
     hero: { type: 'image', ...im('01-key-visual', 1920, 1080, [800, 1600, 1920], "Affiche One Piece : Luffy seul au milieu d’un paysage de montagnes enneigées et de tours de glace, texte « Vous entrez à présent dans le pays sans nom », logo One Piece et mention « Seulement sur Netflix, le 10 mars ».") },
-    pitch: "<span lang=\"en\">The Grand Line Challenge</span>, une campagne digitale imaginée pour la sortie de la saison 2 de la série One Piece en <span lang=\"en\">live action</span>. Elle repose sur trois activations qui s’enchaînent, de la rue jusqu’au téléphone. C’est un exercice de mastère, pas une vraie campagne Netflix.",
-    facts: [['Contexte', 'Projet de mastère (M2)'], ['Livrables', 'Vidéo, affiches DOOH, application'], ['Rôle', 'DA, affiches, UI de l’application'], ['Outils', 'Figma, Photoshop, IA générative (Runway, Veo)']],
+    pitch: "<span lang=\"en\">The Grand Line Challenge</span>, une campagne digitale imaginée pour la sortie de la saison 2 de la série One Piece en <span lang=\"en\">live action</span>. Elle repose sur trois activations qui s’enchaînent, de la rue jusqu’au téléphone. J’ai fait la direction artistique de la campagne, puis l’interface de l’application de jeu qui la termine. C’est un exercice de mastère, pas une vraie campagne Netflix.",
+    facts: [['Contexte', 'Projet de mastère (M2)'], ['Livrables', 'Vidéo, affiches DOOH, application'], ['Rôle', 'Direction artistique de la campagne, UI de l’application'], ['Outils', 'Figma, Photoshop, IA générative (Runway, Veo)']],
     cols: [
       ['Le point de départ', "Un projet de deuxième année de mastère : imaginer une campagne pour la saison 2. Mon idée, c’était que chaque activation prolonge la précédente, pour faire entrer le public dans l’univers petit à petit."],
-      ['Ce que j’ai fait', "J’ai d’abord réalisé avec Runway et Veo une vidéo FOOH, « En route pour l’île de Drum », pensée pour des lieux très fréquentés. Viennent ensuite des affiches DOOH : chaque pays a son capitaine, incarné par un influenceur, et le passant détecté voit son avatar rejoindre l’équipage. Enfin, un QR code mène à un <span lang=\"en\">advergame</span> mobile."],
-      ['Les écrans', "Dans l’application, chaque joueur fait avancer l’équipage de son pays sur la carte de Grand Line jusqu’à Drum Island, grâce à des mini-jeux courts : un QCM, une chasse aux coordonnées sur une carte au trésor. J’ai dessiné tout le parcours dans Figma et Photoshop, de l’accueil à l’écran de fin, avec le classement des pays toujours visible."],
+      ['La campagne', "Côté direction artistique, j’ai d’abord réalisé avec Runway et Veo une vidéo FOOH, « En route pour l’île de Drum », pensée pour des lieux très fréquentés. Viennent ensuite des affiches DOOH, faites sans IA : chaque pays a son capitaine, incarné par un influenceur, et le passant détecté voit son avatar rejoindre l’équipage. Enfin, un QR code mène à l’application de jeu."],
+      ['L’application', "Côté produit, chaque joueur fait avancer l’équipage de son pays sur la carte de Grand Line jusqu’à Drum Island, grâce à des mini-jeux courts : un QCM, une chasse aux coordonnées sur une carte au trésor. J’ai dessiné tout le parcours dans Figma et Photoshop, de l’accueil à l’écran de fin, avec le classement des pays toujours visible."],
       ['Ce que j’en retiens', "C’est un projet qui m’a fait progresser en UI/UX. Et il m’a confirmé qu’une activation ne vaut pas grand-chose seule : c’est l’enchaînement qui tient la campagne."]
     ],
     gallery: [
       { layout: 'full', caption: 'La bannière de la campagne', items: [
         im('02-titre-campagne', 1920, 1175, [800, 1600, 1920], "Bannière de la campagne : logo One Piece au-dessus de la mer, sous-titre « The Grand Line Challenge » et étiquette « Saison 2 ».")] },
-      { head: 'Les affiches' },
+      { head: 'La campagne : les affiches' },
       { layout: 'full', caption: 'L’affiche dans le métro : « Rejoins l’équipage »', items: [
         im('03-dooh-affiche-metro', 2400, 1601, [800, 1600, 2400], "Affiche numérique dans une station de métro : un personnage en tenue de Luffy devant le Vogue Merry et la tour Eiffel, titre « Rejoins l’équipage », rame de métro floue à droite.")] },
       { layout: 'pair', caption: 'Le passant est scanné, puis son avatar rejoint l’équipage de France', items: [
         im('04-dooh-scan', 2400, 1601, [800, 1600, 2400], "Un passant se tient devant l’écran du métro, qui affiche une silhouette humaine en hologramme bleu et le texte « Scanning en cours »."),
         im('05-dooh-equipage', 2400, 1601, [800, 1600, 2400], "Le même passant devant l’écran, qui montre maintenant un personnage en tenue de Zoro, le titre « Bienvenue à bord de l’équipage de France » et un QR code « Scan pour jouer ».")] },
-      { head: 'Le jeu' },
+      { head: 'L’application de jeu' },
       { layout: 'inset', caption: 'La carte de Grand Line avec le classement des pays, puis le mini-jeu QCM', items: [
         im('07-advergame-accueil-qcm', 1920, 1620, [800, 1600, 1920], "Écrans du jeu : carte de Grand Line avec le classement des pays, puis deux questions du mini-jeu QCM sur l’univers One Piece.")] },
       { layout: 'inset', caption: 'Le mini-jeu du trésor, puis la mission réussie', items: [

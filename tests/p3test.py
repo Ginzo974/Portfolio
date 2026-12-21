@@ -196,7 +196,7 @@ with sync_playwright() as p:
     vt2 = pg.evaluate("document.querySelector('[data-token=radius]').getAttribute('aria-valuetext')")
     check('range aria-valuetext + output aria-hidden', vt == ['10 px', '26 px', '650', '100 %'] and oh and vt2 == '20 px', f'{vt} {oh} {vt2}')
     mail = pg.evaluate("document.querySelector('.mail').getAttribute('aria-label')")
-    check('.mail aria-label', mail == 'Écrivez-moi\u202f: copier l’adresse quentinlouis97400@gmail.com', mail)
+    check('.mail aria-label', mail == 'Écrivez-moi\u202f: copier l’adresse quentin.louis97400@gmail.com', mail)
 
     # nav link -> focus + hash
     pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(600)

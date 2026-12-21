@@ -788,7 +788,7 @@ with sync_playwright() as p:
         pg.mouse.move(5, 5); pg.wait_for_timeout(1500)
         end = pg.evaluate("[...document.querySelectorAll('.mail-txt .ch')].every(c => (c.style.getPropertyValue('--w') || '100') === '100')")
         lab = pg.evaluate("[document.querySelector('.mail').getAttribute('aria-label'), document.querySelector('.mail-hint').textContent, document.querySelector('.toast') ? document.querySelector('.toast').textContent : '']")
-        ok = mid and end and lab[0] == 'Écrivez-moi\u202f: écrire à quentinlouis97400@gmail.com' and 'messagerie' in lab[1] and 'mailto' in lab[2] and not pg.errs
+        ok = mid and end and lab[0] == 'Écrivez-moi\u202f: écrire à quentin.louis97400@gmail.com' and 'messagerie' in lab[1] and 'mailto' in lab[2] and not pg.errs
         return ok, f'ripple={mid} rest={end} label/hint/toast={lab} errs={pg.errs[:2]}'
     check('P9v desktop: ÉCRIVEZ-MOI ripples then rests, opens the mail app (guarded under webdriver), honest label and hint', p9v_ripple)
     ctx.close()
