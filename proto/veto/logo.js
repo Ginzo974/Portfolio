@@ -1,0 +1,2 @@
+// Veto : le V est une coche (oui), le O est un bouton stop (non).
+export const logo = (h = '1em') => `<svg class="logo" viewBox="0 0 356 112" style="height:${h}" role="img" aria-label="Veto" fill="currentColor"><path d="M0 38h36l15 31L89 0h36L67 108H35z"/><path d="M124 32h66v21h-39v7h35v18h-35v9h39v21h-66z"/><path d="M196 32h72v22h-22v54h-28V54h-22z"/><path fill-rule="evenodd" d="M314 28a42 42 0 1 1 0 84 42 42 0 0 1 0-84zm-14 28v28h28V56z"/></svg>`;

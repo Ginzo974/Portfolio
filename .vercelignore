@@ -2,3 +2,11 @@
 tests/
 .gitignore
 CLAUDE.md
+
+# brouillons de rédaction : dans le dépôt, pas en ligne
+brouillons/
+research_notes/
+reports/
+
+# réglages locaux de la skill Impeccable
+.impeccable/

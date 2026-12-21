@@ -10,6 +10,7 @@ sys.stdout.reconfigure(errors='backslashreplace')   # arrows and accents in evid
 
 import os
 ONLY = [x for x in os.environ.get('SMOKE_ONLY', '').split('||') if x]
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'   # le dépôt, quel que soit le PC
 def check(name, fn):
     if ONLY and not any(x in name for x in ONLY):
         return
@@ -34,6 +35,10 @@ def ctx_page(b, mobile=False, theme=None):
     if theme is None:
         ctx.add_init_script("try{ if(!sessionStorage.getItem('smoke-keep')) localStorage.removeItem('ql-theme') }catch(e){}")
     return ctx, pg
+
+def load_brand(pg):
+    pg.goto(BASE + 'brand/' + Q, wait_until='load')
+    pg.wait_for_selector('html.is-ready', state='attached', timeout=10000)
 
 def load(pg, path=''):
     pg.goto(BASE + Q + path if not path.startswith('#') else BASE + Q + path, wait_until='load')
@@ -223,7 +228,7 @@ with sync_playwright() as p:
         rows = pg.locator('.work-list--static .work-row').count()
         links = pg.locator('.work-list--static a').count()
         lede = pg.locator('.hero .lede').evaluate('e => getComputedStyle(e).opacity')
-        return rows == 6 and links == 6 and lede == '1', f'rows={rows} links={links} lede opacity={lede}'
+        return rows == 8 and links == 8 and lede == '1', f'rows={rows} links={links} lede opacity={lede}'
     check('P2: no-JS page shows the static project list and the hero', p2_nojs)
     ctx.close()
 
@@ -258,13 +263,15 @@ with sync_playwright() as p:
         a = pg.evaluate('document.activeElement.id')
         pg.keyboard.press('Tab')
         row = pg.evaluate("document.activeElement.classList.contains('work-row') && document.activeElement.dataset.i")
-        tabs = pg.evaluate("[...document.querySelectorAll('.lab-props .seg button')].map(b => b.tabIndex)")
-        pg.focus('.lab-props .seg button[aria-checked=true]'); pg.keyboard.press('ArrowRight')
-        seg = pg.evaluate("[document.activeElement.dataset.state, document.activeElement.getAttribute('aria-checked'), [...document.querySelectorAll('.lab-props .seg button')].filter(b => b.tabIndex === 0).length]")
-        pg.keyboard.press('ArrowLeft')
+        # le playground n'existe plus que dans l'édition Brand
+        c2 = b.new_context(viewport={'width': 1440, 'height': 900}); m = c2.new_page(); load_brand(m); m.wait_for_timeout(600)
+        tabs = m.evaluate("[...document.querySelectorAll('.lab-props .seg button')].map(b => b.tabIndex)")
+        m.focus('.lab-props .seg button[aria-checked=true]'); m.keyboard.press('ArrowRight')
+        seg = m.evaluate("[document.activeElement.dataset.state, document.activeElement.getAttribute('aria-checked'), [...document.querySelectorAll('.lab-props .seg button')].filter(b => b.tabIndex === 0).length]")
+        c2.close()
         ok = a == 'travaux' and row == '0' and tabs == [0, -1, -1, -1] and seg == ['hover', 'true', 1]
-        return ok, f'skip->{a} tab->row {row} seg tabindex={tabs} after ArrowRight={seg}'
-    check('P3: skip link focus + Tab to first row; .seg roving tabindex and arrows', p3_keys)
+        return ok, f'skip->{a} tab->row {row} brand seg tabindex={tabs} after ArrowRight={seg}'
+    check('P3: skip link focus + Tab to first row; brand .seg roving tabindex and arrows', p3_keys)
     def p3_case_race():
         # closing then reopening fast leaves a usable dialog; the page behind is inert only while open;
         # an arrow key during the close does not reopen the sheet
@@ -307,17 +314,19 @@ with sync_playwright() as p:
         r = pg.evaluate("""() => { const seen = new Set(), bad = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             while (w.nextNode()) { const e = w.currentNode.parentElement; if (!w.currentNode.textContent.trim() || seen.has(e) || e.closest('.cover, .ruler, .probe')) continue; seen.add(e);
               const f = getComputedStyle(e).fontSize; if (parseFloat(f) < 11) bad.push(e.className || e.tagName); }
-            const rad = ['.lab', '.cv-thumb', '.peek-in'].map(s => getComputedStyle(document.querySelector(s)).borderTopLeftRadius);
+            const rad = ['.feat-link', '.cv-thumb', '.work-list--grid .card-cover'].map(s => getComputedStyle(document.querySelector(s)).borderTopLeftRadius);
             const note = getComputedStyle(document.querySelector('.sec-note'));
             return { bad, rad, note: [note.fontFamily.split(',')[0].replace(/"/g, ''), parseFloat(note.fontSize)], sheet: getComputedStyle(document.querySelector('.case-sheet')).borderTopLeftRadius }; }""")
-        pg.evaluate("document.querySelector('.lab').scrollIntoView({ block: 'center' })"); pg.wait_for_timeout(600)
-        pg.focus('.seg button[aria-checked=true]'); pg.keyboard.press('Tab')
-        d = pg.evaluate("(() => { const s = getComputedStyle(document.activeElement); return [document.activeElement.className, s.outlineWidth, s.outlineColor]; })()")
-        vt = pg.evaluate("[...document.querySelectorAll('[data-token]')].map(i => i.getAttribute('aria-valuetext'))")
+        c2 = b.new_context(viewport={'width': 1440, 'height': 900}); m = c2.new_page(); load_brand(m)
+        m.evaluate("document.querySelector('.lab').scrollIntoView({ block: 'center' })"); m.wait_for_timeout(600)
+        m.focus('.seg button[aria-checked=true]'); m.keyboard.press('Tab')
+        d = m.evaluate("(() => { const s = getComputedStyle(document.activeElement); return [document.activeElement.className, s.outlineWidth, s.outlineColor]; })()")
+        vt = m.evaluate("[...document.querySelectorAll('[data-token]')].map(i => i.getAttribute('aria-valuetext'))")
+        c2.close()
         ok = (not r['bad'] and r['rad'] == ['12px'] * 3 and r['sheet'] == '16px' and r['note'][0] == 'Anybody' and r['note'][1] >= 16
               and 'demo-btn' in d[0] and d[1] == '2px' and not d[2].endswith(', 0)') and vt == ['10 px', '26 px', '650', '100 %'])
         return ok, f"text under 11px={r['bad'][:3]} radii={r['rad']} sheet={r['sheet']} note={r['note']} demo focus={d} valuetext={vt}"
-    check('P3: tokens (radii, mono sizes, reading notes), demo-btn focus ring, slider valuetext', p3_tokens_focus)
+    check('P3: tokens (radii, mono sizes, reading notes), brand demo-btn focus ring, slider valuetext', p3_tokens_focus)
     ctx.close()
 
     ctx, pg = ctx_page(b, mobile=True)
@@ -325,14 +334,17 @@ with sync_playwright() as p:
     def p3_touch():
         # after a tap the CTA returns to its resting accent style (no sticky hover fill); dock and CV line fit small phones
         pg.wait_for_timeout(1500)
-        pg.locator('.hero a.btn--accent', has_text='Voir les projets').tap(); pg.wait_for_timeout(600)
-        st = pg.evaluate("(() => { const b = document.querySelector('.hero a.btn--accent'); return [getComputedStyle(b).backgroundColor, getComputedStyle(b).color, getComputedStyle(b, '::before').transform]; })()")
-        rest = st[2] != 'none' and not st[2].endswith(', 0)')
+        rest_bg = pg.evaluate("getComputedStyle(document.querySelector('.feat-link')).backgroundColor")
+        pg.locator('.feat-link[data-case=veto]').tap(); pg.wait_for_timeout(1200)
+        opened = pg.evaluate('location.hash')
+        pg.go_back(); pg.wait_for_timeout(1200)
+        st = pg.evaluate("(() => { const b = document.querySelector('.feat-link'); return [getComputedStyle(b).backgroundColor, getComputedStyle(b).scale, document.activeElement.dataset.case]; })()")
+        rest = opened == '#veto' and st[0] == rest_bg and st[1] in ('none', '1') and st[2] == 'veto'
         pg.set_viewport_size({'width': 320, 'height': 700}); pg.wait_for_timeout(400)
         dk = pg.evaluate("(() => { const d = document.querySelector('.dock').getBoundingClientRect(); const c = [...document.querySelector('.cv-meta').children].map(e => e.getBoundingClientRect()); return [Math.round(d.left), Math.round(d.right), innerWidth, c[1].top >= c[0].bottom ? 99 : Math.round(c[1].left - c[0].right), Math.round(c[1].right - document.querySelector('.cv-card').getBoundingClientRect().right)]; })()")
-        ok = st[0] == 'rgb(35, 61, 244)' and st[1] == 'rgb(255, 255, 255)' and rest and dk[0] >= 0 and dk[1] <= dk[2] and dk[3] >= 12 and dk[4] <= 1 and not pg.errs   # P9 : les actions du CV passent à la ligne (99) ou gardent 12 px, sans déborder de la carte
-        return ok, f'CTA +600ms bg/color/::before={st} dock@320 left/right/vw + cv-meta gap={dk} errs={pg.errs[:2]}'
-    check('P3 mobile: tapped CTA back to resting style, dock and CV line fit at 320', p3_touch)
+        ok = rest and dk[0] >= 0 and dk[1] <= dk[2] and dk[3] >= 12 and dk[4] <= 1 and not pg.errs   # P9 : les actions du CV passent à la ligne (99) ou gardent 12 px, sans déborder de la carte
+        return ok, f'tile opened={opened} after back bg/scale/focus={st} resting bg={rest_bg} dock@320 left/right/vw + cv-meta gap={dk} errs={pg.errs[:2]}'
+    check('P3 mobile: tapped hero tile opens its case and returns to rest, dock and CV line fit at 320', p3_touch)
     ctx.close()
 
     # ---------------- P4: phones, tablets, extreme viewports ----------------
@@ -397,16 +409,18 @@ with sync_playwright() as p:
     ctx, pg = ctx_page(b)
     load(pg); pg.wait_for_timeout(2600)
     def p5_hero():
-        # brief under the name, all in the first screen at 1440 x 900; CTA row on grid column 9, equal buttons; 3 live sites; CV opens (no download)
+        # brief under the name, all in the first screen at 1440 x 900; Veto and Doublure tiles on grid column 9, equal widths,
+        # inside the first screen; 3 live sites; the CV preview opens the PDF (no download)
         r = pg.evaluate("""(() => { const R = s => document.querySelector(s).getBoundingClientRect();
-          const w = [...document.querySelectorAll('.cta-row .btn')].map(e => e.getBoundingClientRect().width), g = document.querySelector('.cta-row .btn--ghost');
-          return [R('.brief').bottom, R('.hero').height, R('.cta-row').left - R('.grid-overlay .grid12 > span:nth-child(9)').left, w[0] - w[1],
+          const w = [...document.querySelectorAll('.feat-link')].map(e => e.getBoundingClientRect().width), g = document.querySelector('.cv-thumb');
+          return [Math.max(R('.brief').bottom, R('.feat').bottom), R('.hero').height, R('.feat').left - R('.grid-overlay .grid12 > span:nth-child(9)').left, w[0] - w[1],
                   [...document.querySelectorAll('.hero .live a[target=_blank]')].map(a => a.hostname).join(' '), g.hasAttribute('download'), g.target,
-                  [...document.querySelectorAll('.brief-cell')].map(e => getComputedStyle(e).opacity).join('')]; })()""")
-        ok = (r[0] < 900 and abs(r[1] - 900) < .5 and abs(r[2]) <= 1 and abs(r[3]) <= 1 and r[4] == 'wei-go.fr lez-go.fr du-logo-a-la-scene.vercel.app'
+                  [...document.querySelectorAll('.brief-cell')].map(e => getComputedStyle(e).opacity).join(''),
+                  [...document.querySelectorAll('.feat-link')].map(a => a.dataset.case).join(' ')]; })()""")
+        ok = (r[0] < 900 and r[8] == 'veto doublure' and abs(r[1] - 900) < .5 and abs(r[2]) <= 1 and abs(r[3]) <= 1 and r[4] == 'wei-go.fr lez-go.fr du-logo-a-la-scene.vercel.app'
               and not r[5] and r[6] == '_blank' and r[7] == '11111' and not pg.errs)
-        return ok, f'brief bottom/hero h/cta-col9/btn diff/live/download/target/opacities={r} errs={pg.errs[:2]}'
-    check('P5 desktop: brief in the first screen, CTA row on column 9, live links, CV opens', p5_hero)
+        return ok, f'brief+tiles bottom/hero h/tiles-col9/width diff/live/download/target/opacities/cases={r} errs={pg.errs[:2]}'
+    check('P5 desktop: brief and hero tiles in the first screen, tiles on column 9, live links, CV opens', p5_hero)
     def p5_text():
         # visible text (page + every case sheet): typographic apostrophes, narrow space before : ; ? !, no em dash, no emoji; share metadata parses
         scan = r"""(() => { const out = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
@@ -415,11 +429,11 @@ with sync_playwright() as p:
           return out; })()"""
         bad = pg.evaluate(scan)
         seen = []
-        for i in range(6):
-            pg.evaluate(f"document.querySelectorAll('.work-row')[{i}].click()"); pg.wait_for_timeout(250)
+        for i in range(8):
+            pg.evaluate(f"document.querySelectorAll('.work-list .work-row, .more-row')[{i}].click()"); pg.wait_for_timeout(250)
             seen.append(pg.evaluate("document.querySelector('#case-title')?.textContent || ''")); bad += pg.evaluate(scan)
             pg.keyboard.press('Escape'); pg.wait_for_timeout(950)
-        bad += [] if len(set(seen)) == 6 else ['case sheets opened: ' + str(seen)]
+        bad += [] if len(set(seen)) == 8 else ['case sheets opened: ' + str(seen)]
         ld = pg.evaluate("JSON.parse(document.querySelector('script[type=\"application/ld+json\"]').textContent)['@type']")
         meta = pg.evaluate("[document.querySelector('meta[property=\"og:image:width\"]')?.content, document.querySelector('meta[name=\"twitter:card\"]')?.content, document.querySelector('link[rel=icon]')?.getAttribute('href')]")
         ok = not bad and ld == 'Person' and meta == ['1200', 'summary_large_image', 'assets/favicon-32.png'] and not pg.errs
@@ -444,12 +458,12 @@ with sync_playwright() as p:
         # 390 x 844: each brief answer on two lines at most (16 px, balanced); both hero CTAs fully in the first screen
         # and not covered: the dock is away while they are on screen (fix A1)
         r = pg.evaluate("""(() => { const d = document.querySelector('.dock'); const t = d.classList.contains('dock-hidden') ? 1e9 : d.getBoundingClientRect().top;
-          const b = [...document.querySelectorAll('.cta-row .btn')].map(e => Math.round(e.getBoundingClientRect().bottom));
+          const b = [...document.querySelectorAll('.feat-link')].map(e => Math.round(e.getBoundingClientRect().bottom));
           const h = [...document.querySelectorAll('.brief dd')].map(e => Math.round(e.getBoundingClientRect().height));
           return [Math.min(Math.round(t), innerHeight), b, h]; })()""")
         ok = len(r[1]) == 2 and max(r[1]) <= r[0] and max(r[2]) <= 44 and not pg.errs
-        return ok, f'dock top/cta bottoms/dd heights={r} errs={pg.errs[:2]}'
-    check('P5v mobile: both hero CTAs fully visible and uncovered at 390x844, brief answers on one line', p5v_mobile_cta)
+        return ok, f'dock top/tile bottoms/dd heights={r} errs={pg.errs[:2]}'
+    check('P5v mobile: both hero tiles fully visible and uncovered at 390x844, brief answers on one line', p5v_mobile_cta)
     ctx.close()
     ctx, pg = ctx_page(b)
     load(pg); pg.wait_for_timeout(2600)
@@ -458,7 +472,7 @@ with sync_playwright() as p:
         pg.locator('.live a').nth(0).hover(); pg.wait_for_timeout(600)
         hov = pg.evaluate("getComputedStyle(document.querySelectorAll('.live a')[0]).backgroundSize")
         pg.mouse.move(600, 300); pg.wait_for_timeout(100)
-        pg.evaluate("document.querySelector('.cta-row .btn--ghost').focus()"); pg.keyboard.press('Tab'); pg.wait_for_timeout(600)
+        pg.evaluate("[...document.querySelectorAll('.feat-link')].pop().focus()"); pg.keyboard.press('Tab'); pg.wait_for_timeout(600)
         foc = pg.evaluate("[document.activeElement.getAttribute('href'), getComputedStyle(document.activeElement).backgroundSize]")
         head = pg.evaluate("""(() => { const j = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
           return [!!document.querySelector('meta[property="og:url"], link[rel=canonical]'), document.querySelector('meta[property="og:image"]').content,
@@ -471,7 +485,7 @@ with sync_playwright() as p:
         # share card and icons: sizes, weight, opaque apple-touch-icon (iOS fills transparency with black)
         import os
         from PIL import Image
-        A = 'C:/Users/quent/Projects/portfolio-quentin/assets/'
+        A = REPO + 'assets/'
         og, f32, ati = Image.open(A + 'og.jpg'), Image.open(A + 'favicon-32.png'), Image.open(A + 'apple-touch-icon.png')
         corner = ati.convert('RGBA').getpixel((0, 0))
         ok = og.size == (1200, 630) and os.path.getsize(A + 'og.jpg') < 200 * 1024 and f32.size == (32, 32) and ati.size == (180, 180) and corner[3] == 255
@@ -481,61 +495,52 @@ with sync_playwright() as p:
     ctx, pg = ctx_page(b)
     load(pg); pg.wait_for_timeout(2600)
     def p6_peek():
-        # hover row 3: peek on grid column 9, centred on the row (or clamped), reel on cover 3, no rotation;
-        # the lerp loop stops (only Lenis keeps a rAF); Inspect mode never shows the peek
+        # grille de cartes (depuis la refonte) : pas d'aperçu au survol, quatre cartes avec leur couverture,
+        # les autres projets en liste ; la page au repos ne lance aucune boucle (seul Lenis garde un rAF)
         y = pg.evaluate("document.querySelectorAll('.work-row')[2].getBoundingClientRect().top + scrollY - 350")
-        pg.evaluate("y => window.__lenis ? __lenis.scrollTo(y, {immediate: true, force: true}) : scrollTo(0, y)", y); pg.wait_for_timeout(400)
+        pg.evaluate("y => window.__lenis ? __lenis.scrollTo(y, {immediate: true, force: true}) : scrollTo(0, y)", y); pg.wait_for_timeout(1200)
         r = pg.evaluate("(() => { const r = document.querySelectorAll('.work-row')[2].getBoundingClientRect(); return [r.left + 200, r.top + r.height / 2]; })()")
-        pg.mouse.move(r[0], r[1] - 60); pg.mouse.move(r[0], r[1], steps=4); pg.wait_for_timeout(1600)   # P10v: the row's 1.1s reveal transform can end ~1.05s after the hover and re-aim once (a finite lerp, not a loop)
-        d = pg.evaluate("""(() => { const pk = document.querySelector('.peek'), row = document.querySelectorAll('.work-row')[2];
-          const p = pk.getBoundingClientRect(), w = row.getBoundingClientRect(), col = document.querySelector('.grid-overlay .grid12 > span:nth-child(9)').getBoundingClientRect().left;
-          const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar')) || 60;
-          const exp = Math.min(Math.max(w.top + w.height / 2, top + 24 + p.height / 2), innerHeight - 24 - p.height / 2);
-          const m = new DOMMatrix(getComputedStyle(document.querySelector('.peek-track')).transform);
-          return [pk.classList.contains('is-on'), Math.round(p.left - col), Math.round(p.top + p.height / 2 - exp), Math.round(m.m42 + 2 * p.height), new DOMMatrix(getComputedStyle(pk).transform).b]; })()""")
+        pg.mouse.move(r[0], r[1] - 60); pg.mouse.move(r[0], r[1], steps=4); pg.wait_for_timeout(900)
+        d = pg.evaluate("""(() => [!!document.querySelector('.peek'), document.querySelectorAll('.work-list .work-row').length,
+          [...document.querySelectorAll('.work-list .card-cover img')].filter(i => i.complete && i.naturalWidth > 0 && i.alt === '').length,
+          document.querySelectorAll('.more-row').length, document.querySelector('.more').hidden])()""")
+        pg.mouse.move(5, 5); pg.wait_for_timeout(400)
         idle = pg.evaluate("() => new Promise(res => { let c = 0; const o = window.requestAnimationFrame; window.requestAnimationFrame = f => { if (!String(f).includes('lenis.raf')) c++; return o(f); }; setTimeout(() => { window.requestAnimationFrame = o; res(c); }, 700); })")
-        pg.keyboard.press('i'); pg.wait_for_timeout(200)
-        pg.mouse.move(r[0], r[1] - 70); pg.mouse.move(r[0], r[1], steps=3); pg.wait_for_timeout(500)
-        ins = pg.evaluate("document.querySelector('.peek').classList.contains('is-on')")
-        pg.keyboard.press('i'); pg.wait_for_timeout(200)
-        ok = d[0] and abs(d[1]) <= 1 and abs(d[2]) <= 2 and abs(d[3]) <= 1 and d[4] == 0 and idle == 0 and not ins and not pg.errs
-        return ok, f'on/dx col9/dy centre/reel offset/rot={d} extra rAF idle={idle} peek in inspect={ins} errs={pg.errs[:2]}'
-    check('P6 desktop: peek on column 9 facing the hovered row, reel on its cover, loop stops, hidden in Inspect', p6_peek)
+        ok = d == [False, 4, 4, 4, False] and idle == 0 and not pg.errs
+        return ok, f'peek on/cards/loaded covers/more rows/more hidden={d} extra rAF idle={idle} errs={pg.errs[:2]}'
+    check('P6 desktop: four cards with covers and no peek, four more projects in a list, idle page has no loop', p6_peek)
     def p6_list_case():
-        # list: only 'en ligne' tags (3), no DS/Web/App/Brand; case hero: a 16:9 canvas (site in a browser window) centred on the
-        # sheet columns, Figma caption (the real capture's domain) and live size
-        t = pg.evaluate("""(() => [[...document.querySelectorAll('.work-row .ttl')].map(e => e.textContent).join('|'),
-          document.querySelectorAll('.work-row .live-tag').length])()""")
+        # liste : seule mention « en ligne » (WEI & GO dans les cartes, deux sites dans « Autres travaux »), aucun DS/Web/App/Brand ;
+        # fiche : la capture du site dans une fenêtre de navigateur calée sur les colonnes, la vraie adresse dans la barre, image non déformée
+        t = pg.evaluate("""(() => [[...document.querySelectorAll('.work-row .ttl, .more-ttl')].map(e => e.textContent).join('|'),
+          document.querySelectorAll('.work-row .live-tag').length, [...document.querySelectorAll('.more-kind')].filter(e => /en ligne/.test(e.textContent)).length])()""")
         pg.goto(BASE + Q + '#wei', wait_until='load'); pg.wait_for_timeout(1500)
-        c = pg.evaluate("""(() => { const f = document.querySelector('.case .frame').getBoundingClientRect(), m = document.querySelector('.case-hero').getBoundingClientRect();
-          return [+(f.width / f.height).toFixed(3), Math.round(Math.abs((m.left + m.right) / 2 - (document.querySelector('.case-cols').getBoundingClientRect().left + document.querySelector('.case-cols').getBoundingClientRect().right) / 2)),
-                  document.querySelector('.frame-label span').textContent, document.querySelector('.frame-size').textContent]; })()""")
+        c = pg.evaluate("""(() => { const R = s => document.querySelector(s).getBoundingClientRect(), h = R('.case-hero .browser'), k = R('.case-cols'), i = document.querySelector('.case-hero .browser img'), ir = i.getBoundingClientRect();
+          return [Math.round(Math.abs(h.left - k.left)), Math.round(Math.abs(h.right - k.right)), document.querySelector('.case-hero .browser-url').textContent,
+                  document.querySelector('.case-hero .browser-bar').getAttribute('aria-hidden'), +Math.abs(ir.width / ir.height - i.naturalWidth / i.naturalHeight).toFixed(3), !!i.alt]; })()""")
         import re as _re
-        ok = not _re.search(r'\b(DS|Web|App|Brand)\b', t[0]) and t[1] == 3 and abs(c[0] - 16 / 9) <= .01 and c[1] <= 1 and c[2] == 'wei-go.fr' \
-            and _re.match(r'^\d+\u00a0×\u00a0\d+$', c[3]) is not None and not pg.errs
-        return ok, f'titles={t[0][:80]} live tags={t[1]} frame ratio/canvas vs cols/caption/size={c}'
-    check('P6: list shows only en ligne tags; case hero 16:9 canvas with caption and size', p6_list_case)
+        ok = not _re.search(r'\b(DS|Web|App|Brand)\b', t[0]) and t[1] == 1 and t[2] == 2 and c[0] <= 1 and c[1] <= 1 and c[2] == 'wei-go.fr' \
+            and c[3] == 'true' and c[4] <= .01 and c[5] and not pg.errs
+        return ok, f'titles={t[0][:80]} live tags in cards={t[1]} in the list={t[2]} browser vs cols left/right, url, bar hidden, ratio gap, alt={c}'
+    check('P6: only en ligne tags; case hero is the real capture in a browser window on the columns, true address', p6_list_case)
     ctx.close()
     ctx, pg = ctx_page(b, mobile=True)
     load(pg); pg.wait_for_timeout(2600)
     def p6_touch():
-        # touch list: 56 px 4:5 thumbs (real WebP covers, the 200 px file), the row at the viewport centre alone gets .is-focus
-        y = pg.evaluate("(() => { const r = document.querySelectorAll('.work-row')[3].getBoundingClientRect(); return r.top + scrollY + r.height / 2 - innerHeight / 2; })()")
-        pg.evaluate("y => window.__lenis ? __lenis.scrollTo(y, {immediate: true, force: true}) : scrollTo(0, y)", y); pg.wait_for_timeout(600)
-        d = pg.evaluate("""(() => { const rows = [...document.querySelectorAll('.work-row')];
-          const im = [...document.querySelectorAll('.thumb img')].filter(i => i.complete && i.naturalWidth > 0);
-          return [rows.map(r => { const t = r.querySelector('.thumb'); return t ? t.offsetWidth + 'x' + t.offsetHeight : 'none'; }),
-                  rows.map((r, i) => r.classList.contains('is-focus') ? i : -1).filter(i => i >= 0),
-                  im.length > 0 && im.every(i => i.currentSrc.endsWith('/cover-200.webp') && i.alt === '')]; })()""")
-        ok = all(x == '56x70' for x in d[0]) and d[1] == [3] and d[2] and not pg.errs
-        return ok, f'thumbs={set(d[0])} focused={d[1]} loaded 200px covers, alt empty={d[2]} errs={pg.errs[:2]}'
-    check('P6 mobile: 56 px thumbs, single centre-focus row, real 200 px covers', p6_touch)
+        # téléphone : cartes pleine largeur avec leur couverture, liste « Autres travaux » lisible (titre et année sur une ligne)
+        pg.evaluate("document.querySelector('.more').scrollIntoView({ block: 'center' })"); pg.wait_for_timeout(1200)
+        d = pg.evaluate("""(() => [[...document.querySelectorAll('.work-list .card-cover')].map(c => Math.round(c.getBoundingClientRect().width)),
+          [...document.querySelectorAll('.more-row')].map(r => { const t = r.querySelector('.more-ttl').getBoundingClientRect(), y = r.querySelector('.more-yr').getBoundingClientRect(); return Math.abs(t.top - y.top) < 12 && y.right <= innerWidth; }),
+          Math.min(...[...document.querySelectorAll('.more-row')].map(r => r.getBoundingClientRect().height))])()""")
+        ok = len(d[0]) == 4 and min(d[0]) >= 340 and all(d[1]) and len(d[1]) == 4 and d[2] >= 44 and not pg.errs
+        return ok, f'card cover widths={d[0]} more rows title+year on a line={d[1]} min row h={d[2]} errs={pg.errs[:2]}'
+    check('P6 mobile: full-width cards with covers, readable list of the other projects, 44px rows', p6_touch)
     ctx.close()
     def p6_honest():
         # no invented labels; removed projects are gone; every image of the 6 sheets has alt, width and height
         import os as _os
-        pj = open('C:/Users/quent/Projects/portfolio-quentin/projects.js', encoding='utf-8').read()
-        cvp = 'C:/Users/quent/Projects/portfolio-quentin/covers.css'
+        pj = open(REPO + 'projects.js', encoding='utf-8').read()
+        cvp = REPO + 'covers.css'
         cv = open(cvp, encoding='utf-8').read() if _os.path.exists(cvp) else ''
         bad = [s for s in ['142', 'arrivés', 'Bus 1', 'KEDGE', 'Montaigne', 'Mission 3', '12 questions', '8 min', 'WEI<br>2026', 'Math.random',
                            'Chapitre 02', '45%', 'Le poulet du jour', 'backdrop-filter'] if s in pj or s in cv]
@@ -543,7 +548,7 @@ with sync_playwright() as p:
         gone = [s for s in ["id: 'springbreak'", "id: 'zecheck'", "id: 'poulettes'", 'Rôtisserie', 'ZE CHECK'] if s in pj]
         c2 = b.new_context(viewport={'width': 1440, 'height': 900}); m = c2.new_page(); load(m); m.wait_for_timeout(800)
         noattr = []
-        for pid in ['wei', 'lezgo', 'livre-blanc', 'one-piece', 'quasar', 'lco']:
+        for pid in ['veto', 'doublure', 'wei', 'lezgo', 'livre-blanc', 'one-piece', 'quasar', 'lco']:
             m.evaluate(f"location.hash = '#{pid}'"); m.wait_for_timeout(500)
             noattr += m.evaluate("[...document.querySelectorAll('.case-body img')].filter(i => !i.hasAttribute('alt') || !i.getAttribute('width') || !i.getAttribute('height')).map(i => i.src)")
         c2.close()
@@ -556,13 +561,13 @@ with sync_playwright() as p:
     def p7_fit():
         # 390: every title fits its mask; bar shows the position, no Esc key on touch
         bad, seen = [], []
-        for k in range(6):
+        for k in range(8):
             if k: pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(600)
             seen.append(pg.evaluate("document.querySelector('#case-title').textContent"))
             if pg.evaluate("[...document.querySelectorAll('.case-title .ln > span')].some(s => s.scrollWidth > s.clientWidth + 1)"): bad.append(seen[-1])
         idx = pg.evaluate("[document.querySelector('.case-idx').textContent.slice(0, 7), getComputedStyle(document.querySelector('.case-close kbd')).display]")
-        return not bad and len(set(seen)) == 6 and idx == ['06 / 06', 'none'] and not pg.errs, f'overflow={bad} idx/kbd={idx} errs={pg.errs[:2]}'
-    check('P7 mobile: 6 fitted case titles, position in the bar, Esc hidden on touch', p7_fit)
+        return not bad and len(set(seen)) == 8 and idx == ['02 / 08', 'none'] and not pg.errs, f'overflow={bad} idx/kbd={idx} errs={pg.errs[:2]}'
+    check('P7 mobile: 8 fitted case titles, position in the bar, Esc hidden on touch', p7_fit)
     ctx.close()
     ctx, pg = ctx_page(b)
     load(pg, '#wei'); pg.wait_for_timeout(1200)
@@ -597,7 +602,7 @@ with sync_playwright() as p:
     def p7v_small():
         # 360: every title fits, the bar stays on one line with the short site label, arrows carry one glyph each
         bad, bars = [], []
-        for k in range(6):
+        for k in range(8):
             if k: pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(600)
             r = pg.evaluate("""(() => { const bar = document.querySelector('.case-bar');
               return [document.querySelector('#case-title').textContent,
@@ -637,9 +642,9 @@ with sync_playwright() as p:
         pg.locator('.work-row').nth(1).click(); pg.wait_for_timeout(1200)
         reset = pg.evaluate("getComputedStyle(document.querySelector('.case-bar'), '::after').transform")
         sx = lambda m: float(m.split('(')[1].split(',')[0])
-        ok = r == ['#lezgo', '04 / 06', True, '1'] and sx(full) >= .98 and sx(reset) <= .02 and not pg.errs
+        ok = r == ['#one-piece', '06 / 08', True, '1'] and sx(full) >= .98 and sx(reset) <= .02 and not pg.errs
         return ok, f'rapid={r} progress bottom={full} after reopen={reset} errs={pg.errs[:2]}'
-    check('P7v desktop: rapid ArrowRight x3 lands on 04, reading progress fills and resets', p7v_rapid)
+    check('P7v desktop: rapid ArrowRight x3 lands on 06, reading progress fills and resets', p7v_rapid)
     ctx.close()
     ctx = b.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce'); pg = ctx.new_page(); pg.errs = []
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
@@ -651,9 +656,9 @@ with sync_playwright() as p:
     check('P7v reduced motion: arrow swap is instant', p7v_reduce)
     ctx.close()
 
-    # P8: lab outputs, contrast readout, reset, contexts
+    # P8: lab outputs, contrast readout, reset (édition Brand, seule à garder le playground), then contexts (accueil)
     ctx, pg = ctx_page(b)
-    load(pg); pg.evaluate("document.querySelector('.lab').scrollIntoView({ block: 'center' })"); pg.wait_for_timeout(1400)
+    load_brand(pg); pg.evaluate("document.querySelector('.lab').scrollIntoView({ block: 'center' })"); pg.wait_for_timeout(1400)
     def p8_lab():
         import json as _json
         pg.click('.seg--tabs [data-fmt="json"]')
@@ -685,21 +690,27 @@ with sync_playwright() as p:
         ok = not bad and dis == ['Inactif · contraste non requis', 'true'] and dflt[0].endswith(':1 · AAA') and dflt[1] is None
         return ok and not pg.errs, f'bad={bad} disabled={dis} default={dflt} errs={pg.errs[:2]}'
     check('C1/C5/C17: lab CSS states valid and copied as shown, Inactif readout, AAA', c1_states_css)
+    ctx.close()
+    ctx, pg = ctx_page(b)
+    load(pg); pg.wait_for_timeout(1400)
     def p8_contexts():
+        # accueil : ni playground ni tableau (il vit dans la fiche Doublure) ; trois cas qui ouvrent leur fiche
+        gone = pg.evaluate("[!!document.querySelector('.lab'), !document.querySelector('.proof'), [...document.querySelectorAll('.contexts [data-case]')].map(b => b.dataset.case).join(' ')]")
         r = pg.evaluate("[document.querySelectorAll('.steps').length, document.querySelectorAll('.contexts li').length]")
         pg.evaluate("document.querySelector('.contexts').scrollIntoView({ block: 'center' })"); pg.wait_for_timeout(1200)
         pg.click('.contexts [data-case="wei"]'); pg.wait_for_timeout(900)
         h = pg.evaluate('location.hash')
         pg.keyboard.press('Escape'); pg.wait_for_timeout(900)
         f = pg.evaluate("document.activeElement.dataset.case")
-        return r == [0, 3] and h == '#wei' and f == 'wei' and not pg.errs, f'steps/rows={r} hash={h} focus back={f} errs={pg.errs[:2]}'
-    check('P8: contexts replace the steps, WEI & GO opens #wei, Esc returns focus', p8_contexts)
+        ok = gone == [False, True, 'doublure veto wei'] and r == [0, 3] and h == '#wei' and f == 'wei' and not pg.errs
+        return ok, f'lab/proof/cases={gone} steps/rows={r} hash={h} focus back={f} errs={pg.errs[:2]}'
+    check('P8: home has no playground nor chart, 3 cases, WEI & GO opens #wei, Esc returns focus', p8_contexts)
     ctx.close()
 
     # ---------------- P8v additions ----------------
     # keyboard: the tablist is one Tab stop, arrows switch format; Focus state draws the ring and outputs :focus-visible
     ctx, pg = ctx_page(b)
-    load(pg); pg.evaluate("document.querySelector('.lab').scrollIntoView({ block: 'center' })"); pg.wait_for_timeout(1400)
+    load_brand(pg); pg.evaluate("document.querySelector('.lab').scrollIntoView({ block: 'center' })"); pg.wait_for_timeout(1400)
     def p8v_keys():
         pg.click('.lab-props .seg [data-state="focus"]'); pg.wait_for_timeout(80)
         ow = pg.evaluate("getComputedStyle(document.querySelector('.demo-btn')).outlineWidth")
@@ -719,7 +730,7 @@ with sync_playwright() as p:
         bad = []
         for vw, mob in [(320, True), (1180, False)]:
             c2 = b.new_context(viewport={'width': vw, 'height': 800}, is_mobile=mob, has_touch=mob)
-            p2 = c2.new_page(); p2.goto(BASE + Q, wait_until='load'); p2.wait_for_selector('html.is-ready', state='attached'); p2.wait_for_timeout(900)
+            p2 = c2.new_page(); load_brand(p2); p2.wait_for_timeout(900)
             p2.evaluate("""() => { document.querySelector('.lab-props .seg [data-state="disabled"]').click(); document.querySelector('.swatches [data-fill="outline"]').click(); document.querySelector('.seg--tabs [data-fmt="tw"]').click(); const d = document.querySelector('.lab-details'); if (d) d.open = true; }""")   # touch folds the code: measure it as the visitor sees it, unfolded
             p2.wait_for_timeout(700)
             r = p2.evaluate("""(() => { const lab = document.querySelector('.lab').getBoundingClientRect();
@@ -733,7 +744,7 @@ with sync_playwright() as p:
     check('P8v 320 + 1180: Propriétés inside the lab, seg indicators on their option, no clipped labels', p8v_fit)
     # mobile: details folded, sticky canvas keeps the button visible while the Rayon slider is in view
     ctx, pg = ctx_page(b, mobile=True)
-    load(pg); pg.wait_for_timeout(600)
+    load_brand(pg); pg.wait_for_timeout(600)
     def p8v_mobile():
         det = pg.evaluate("document.querySelector('.lab-details').open")
         pg.evaluate("document.querySelector('[data-token=radius]').scrollIntoView({ block: 'end' })"); pg.wait_for_timeout(1300)
@@ -762,23 +773,24 @@ with sync_playwright() as p:
                   Math.abs(rail.left + rail.width / 2 - c[5].left), Math.abs(document.querySelector('.kit-table').getBoundingClientRect().left - c[4].left),
                   document.querySelector('.cv-card').getBoundingClientRect().right <= document.querySelector('.timeline').getBoundingClientRect().left]; })()""")
         cv = pg.evaluate("""(() => { const c = document.querySelector('.cv-card'), t = c.querySelector('a.cv-thumb'), d = [...c.querySelectorAll('a')].find(a => a.textContent.trim().startsWith('Télécharger'));   // A3: the name adds (PDF, 327 Ko) in sr-only
-          return [t.target, t.hasAttribute('download'), !!d && d.hasAttribute('download'), c.querySelector('.cv-meta').textContent.includes('PDF · 1 page · 327 Ko'), document.querySelectorAll('.chips, .kit-skills').length]; })()""")
+          return [t.target, t.hasAttribute('download'), !!d && d.hasAttribute('download'), c.querySelector('.cv-meta').textContent.includes('PDF · 1 page · 343 Ko'), document.querySelectorAll('.chips, .kit-skills').length]; })()""")
         ok = got == want and g[0] <= 2 and g[1] <= 2 and g[2] <= 2 and g[3] and cv == ['_blank', False, True, True, 0]
         return ok, f'dates ok={got == want} geo(time,rail,kit dev; cv clear)={[round(x, 2) if not isinstance(x, bool) else x for x in g]} cv={cv}'
     check('P9v 1440: CV-exact dates (no-break spaces), timeline and kit on the 12-col grid, CV card links', p9v_path)
     def p9v_ripple():
+        # ÉCRIVEZ-MOI ouvre la messagerie (mailto, bloqué sous webdriver : toast de test) ; la vague part de la lettre cliquée puis revient au repos ;
+        # copier l'adresse passe par le bouton « Copier » (voir P9)
         p9_goto(pg, '#contact')
-        pg.evaluate("navigator.clipboard.writeText('x')")
         box = pg.locator('.mail-txt').bounding_box()
         pg.mouse.click(box['x'] + box['width'] * .3, box['y'] + box['height'] / 2)
         pg.wait_for_timeout(150)
         mid = pg.evaluate("[...document.querySelectorAll('.mail-txt .ch')].some(c => (c.style.getPropertyValue('--w') || '100') !== '100')")
         pg.mouse.move(5, 5); pg.wait_for_timeout(1500)
         end = pg.evaluate("[...document.querySelectorAll('.mail-txt .ch')].every(c => (c.style.getPropertyValue('--w') || '100') === '100')")
-        clip = pg.evaluate("navigator.clipboard.readText()")
-        lab = pg.evaluate("[document.querySelector('.mail').getAttribute('aria-label'), getComputedStyle(document.querySelector('.mail-hint .only-touch')).display]")
-        return mid and end and clip == 'quentinlouis97400@gmail.com' and lab[0].startswith('Écrivez-moi\u202f: copier') and lab[1] == 'none' and not pg.errs, f'ripple={mid} rest={end} clip={clip} label={lab} errs={pg.errs[:2]}'
-    check('P9v desktop: ÉCRIVEZ-MOI click copies and ripples, then rests; fine-pointer label', p9v_ripple)
+        lab = pg.evaluate("[document.querySelector('.mail').getAttribute('aria-label'), document.querySelector('.mail-hint').textContent, document.querySelector('.toast') ? document.querySelector('.toast').textContent : '']")
+        ok = mid and end and lab[0] == 'Écrivez-moi\u202f: écrire à quentinlouis97400@gmail.com' and 'messagerie' in lab[1] and 'mailto' in lab[2] and not pg.errs
+        return ok, f'ripple={mid} rest={end} label/hint/toast={lab} errs={pg.errs[:2]}'
+    check('P9v desktop: ÉCRIVEZ-MOI ripples then rests, opens the mail app (guarded under webdriver), honest label and hint', p9v_ripple)
     ctx.close()
     ctx, pg = ctx_page(b, mobile=True)
     load(pg); pg.wait_for_timeout(2000)
@@ -786,10 +798,9 @@ with sync_playwright() as p:
         p9_goto(pg, '#contact', 60)
         r = pg.evaluate("""(() => { const l = document.querySelector('.links'); const tops = new Set([...l.querySelectorAll('a')].map(a => Math.round(a.getBoundingClientRect().top)));
           return [getComputedStyle(l).display, getComputedStyle(l).gridTemplateColumns.split(' ').length, tops.size, getComputedStyle(document.querySelector('.mail-sub')).flexDirection,
-            getComputedStyle(document.querySelector('.mail-hint .only-fine')).display, document.querySelector('.mail').getAttribute('aria-label').startsWith('Écrivez-moi\u202f: écrire'),
-            document.documentElement.scrollWidth <= innerWidth]; })()""")
-        return r == ['grid', 2, 2, 'column', 'none', True, True] and not pg.errs, f'{r} errs={pg.errs[:2]}'
-    check('P9v 390 touch: links 2x2 grid, stacked address, touch hint and label', p9v_mobile)
+            document.querySelector('.mail').getAttribute('aria-label').startsWith('Écrivez-moi\u202f: écrire'), document.documentElement.scrollWidth <= innerWidth]; })()""")
+        return r == ['grid', 2, 2, 'column', True, True] and not pg.errs, f'{r} errs={pg.errs[:2]}'
+    check('P9v 390 touch: links 2x2 grid, stacked address, honest label, no horizontal scroll', p9v_mobile)
     ctx.close()
 
     # ---------------- P10 (motion language) ----------------
@@ -803,10 +814,10 @@ with sync_playwright() as p:
     load(pg); pg.evaluate(VT_HOOK); pg.wait_for_timeout(2200)
     def p10_btn():
         n = pg.evaluate("document.querySelectorAll('[data-magnetic]').length")
-        js = "(() => { const a = document.querySelector('.hero .btn--accent'), g = document.querySelector('.hero .btn--ghost'); return [a.offsetWidth, g.getBoundingClientRect().x, getComputedStyle(a).transform, getComputedStyle(a.querySelector('.lbl')).getPropertyValue('--bw').trim()]; })()"
+        js = "(() => { const a = document.querySelector('.tools .btn--accent'), g = document.querySelector('.tools .inspect-btn'); return [a.offsetWidth, g.getBoundingClientRect().x, getComputedStyle(a).transform, getComputedStyle(a.querySelector('.lbl')).getPropertyValue('--bw').trim()]; })()"
         pg.mouse.move(5, 400); pg.wait_for_timeout(300)
         b0 = pg.evaluate(js)
-        bx = pg.locator('.hero .btn--accent').bounding_box()
+        bx = pg.locator('.tools .btn--accent').bounding_box()
         pg.mouse.move(bx['x'] + bx['width'] * .8, bx['y'] + bx['height'] * .3, steps=4); pg.wait_for_timeout(550)
         b1 = pg.evaluate(js)
         pg.mouse.move(5, 400)
@@ -828,23 +839,21 @@ with sync_playwright() as p:
         return ok, f'title swd 90%={a} 40%={c}; mail wb entry={e} settled={m[0]} gap={m[1]:.2f}px'
     check('P10 desktop: section title opens on scroll (62 to 86), ÉCRIVEZ-MOI ends flush at --wb 100', p10_scroll)
     def p10_morph():
+        # grille de cartes : pas d'aperçu, donc pas de morphing ; souris et clavier ouvrent la fiche de la même façon, contenu entré, focus sur le titre
         p10_y(pg, p10_top(pg, '#travaux') - 100); pg.wait_for_timeout(700)
-        rb = pg.locator('.work-row').nth(0).bounding_box()
-        pg.mouse.move(rb['x'] + rb['width'] * .3, rb['y'] + rb['height'] / 2, steps=5); pg.wait_for_timeout(900)
-        pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(150)
-        mid = pg.evaluate("document.getAnimations().some(a => a.effect && /view-transition-group\\(case-frame\\)/.test(a.effect.pseudoElement || ''))")
-        pg.wait_for_timeout(1100)
-        end = pg.evaluate("""[window.__vt, location.hash, document.querySelector('.case-body').classList.contains('is-in'), document.activeElement.id,
-          document.querySelector('.peek-in').style.viewTransitionName + (document.querySelector('.case-hero .frame') || {style: {}}).style.viewTransitionName + document.querySelector('.case-sheet').style.viewTransitionName]""")
+        rb = pg.locator('.work-list .work-row').nth(0).bounding_box()
+        pg.mouse.move(rb['x'] + rb['width'] * .3, rb['y'] + rb['height'] / 2, steps=5); pg.wait_for_timeout(600)
+        pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(1250)
+        end = pg.evaluate("[window.__vt, location.hash, document.querySelector('.case-body').classList.contains('is-in'), document.activeElement.id, !!document.querySelector('.peek')]")
         pg.keyboard.press('Escape'); pg.wait_for_timeout(1100)
         p10_y(pg, p10_top(pg, '#travaux') - 100); pg.mouse.move(3, 3); pg.wait_for_timeout(600)
-        pg.evaluate("document.querySelectorAll('.work-row')[1].focus()")
+        pg.evaluate("document.querySelectorAll('.work-list .work-row')[1].focus()")
         pg.keyboard.press('Enter'); pg.wait_for_timeout(1200)
         kb = pg.evaluate("[window.__vt, location.hash, document.querySelector('.case-body').classList.contains('is-in'), document.activeElement.id]")
         pg.keyboard.press('Escape'); pg.wait_for_timeout(1000)
-        ok = mid and end == [1, '#wei', True, 'case-title', ''] and kb == [1, '#quasar', True, 'case-title'] and not pg.errs
-        return ok, f'frame morph running={mid} end={end} keyboard={kb} errs={pg.errs[:2]}'
-    check('P10 desktop: mouse open from the preview morphs (view transition), keyboard open does not', p10_morph)
+        ok = end == [0, '#veto', True, 'case-title', False] and kb == [0, '#doublure', True, 'case-title'] and not pg.errs
+        return ok, f'mouse={end} keyboard={kb} errs={pg.errs[:2]}'
+    check('P10 desktop: cards open the case the same way by mouse and keyboard (no preview, no morph), focus on the title', p10_morph)
     ctx.close()
     ctx, pg = ctx_page(b, mobile=True)
     load(pg); pg.evaluate(VT_HOOK); pg.wait_for_timeout(2000)
@@ -864,7 +873,7 @@ with sync_playwright() as p:
     ctx, pg = ctx_page(b)
     load(pg); pg.wait_for_timeout(2200)
     def p11_enter_select():
-        pg.mouse.move(700, 880)
+        pg.mouse.move(700, 880); pg.wait_for_timeout(1200)   # le nom finit son entrée après le chargement : mesurer une fois posé
         c = "(()=>{const c=[...document.querySelectorAll('.hero .name-line')].pop().querySelectorAll('.ch');return c[c.length-1].getBoundingClientRect().right})()"
         r0 = pg.evaluate(c)
         pg.keyboard.press('i'); pg.wait_for_timeout(650)
@@ -881,7 +890,7 @@ with sync_playwright() as p:
         s = pg.evaluate("[document.querySelector('.case').hidden, document.querySelector('.sel-box').classList.contains('is-on'), !document.querySelector('.inspect-panel').hidden && document.querySelector('.inspect-panel').innerText.includes('Mise en page')]")
         pops = []; ctx.on('page', lambda x: pops.append(x.url))
         pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(600)
-        gb = pg.locator('.hero .cta-row a').nth(1).bounding_box()
+        gb = pg.locator('.feat-link').nth(1).bounding_box()   # tuile Doublure : en Inspecter, un clic sélectionne sans ouvrir
         pg.mouse.click(gb['x'] + gb['width'] / 2, gb['y'] + gb['height'] / 2); pg.wait_for_timeout(900)
         pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
         k1 = pg.evaluate("[document.documentElement.classList.contains('has-sel'), document.documentElement.classList.contains('is-inspect')]")
@@ -891,6 +900,8 @@ with sync_playwright() as p:
         return ok, f'cols/rx/ry/labels/collisions/1400={e} nameShift={r1 - r0:.2f} row(caseHidden,sel,panel)={s} popups={pops} esc1={k1} esc2 on={k2} errs={pg.errs[:2]}'
     check('P11 desktop: I entrance, numbered rulers, labels apart, click selects (no case, no popup), Esc twice', p11_enter_select)
     def p11_panel():
+        # la sonde lit le bouton de démo du playground, qui ne vit plus que dans l'édition Brand
+        load_brand(pg); pg.wait_for_timeout(1500)
         pg.keyboard.press('i'); pg.wait_for_timeout(600)
         pg.evaluate("document.querySelector('.demo-btn').scrollIntoView({block:'center'})"); pg.wait_for_timeout(900)
         bb = pg.locator('.demo-btn').first.bounding_box()
@@ -948,10 +959,10 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
     load(pg); pg.wait_for_timeout(1800)
     def p12_keys():
-        pg.focus('.hero .btn--accent'); pg.keyboard.press('Shift+Slash'); pg.wait_for_timeout(400)
+        pg.focus('.feat-link'); pg.keyboard.press('Shift+Slash'); pg.wait_for_timeout(400)
         rows = pg.evaluate("document.querySelectorAll('.keys-list li').length") if pg.is_visible('.keys') else 0
         pg.keyboard.press('Escape'); pg.wait_for_timeout(400)
-        back = not pg.is_visible('.keys') and pg.evaluate("document.activeElement.matches('.hero .btn--accent')")
+        back = not pg.is_visible('.keys') and pg.evaluate("document.activeElement.matches('.feat-link')")
         pg.keyboard.press('3'); pg.wait_for_timeout(2000)
         sec = pg.evaluate("[Math.round(document.querySelector('#parcours').getBoundingClientRect().top), document.activeElement.id]")
         img = pg.evaluate("document.querySelector('.name-photo img').currentSrc.split('/').pop()")
@@ -1022,7 +1033,7 @@ with sync_playwright() as p:
             c2 = b.new_context(viewport={'width': w, 'height': h}, is_mobile=True, has_touch=True)
             m = c2.new_page(); load(m); m.wait_for_timeout(1800)
             r = m.evaluate("""(() => { const d = document.querySelector('.dock');
-              const cta = Math.max(...[...document.querySelectorAll('.cta-row .btn')].map(e => e.getBoundingClientRect().bottom));
+              const cta = Math.max(...[...document.querySelectorAll('.feat-link')].map(e => e.getBoundingClientRect().bottom));
               return [Math.round(cta), innerHeight, d.classList.contains('dock-hidden')]; })()""")
             m.evaluate("window.scrollTo(0, document.querySelector('.hero .live').getBoundingClientRect().top + scrollY - 300)"); m.wait_for_timeout(700)
             live = m.evaluate("""[...document.querySelectorAll('.hero .live a')].map(a => { const r = a.getBoundingClientRect();
@@ -1031,7 +1042,7 @@ with sync_playwright() as p:
             ok = ok and r[0] <= r[1] and r[2] and all(live)
             c2.close()
         return ok, f'[cta bottom, vh, dock away, live links own their taps] = {out}'
-    check('Fix A1/A5: small phones show both hero CTAs, dock away, live links keep their taps', fa_small_phones)
+    check('Fix A1/A5: small phones show both hero tiles, dock away, live links keep their taps', fa_small_phones)
     def fa_topbar_fine():
         # A3: at 320 CSS px with a mouse (400% zoom) the theme button is on screen and works; A13: aria-current follows the section
         c2 = b.new_context(viewport={'width': 320, 'height': 640})
@@ -1073,31 +1084,30 @@ with sync_playwright() as p:
         return ok, f'[after close, next Tab, methode] = {out}'
     check('Fix B2: focus returns to the opener after a section jump (1440 + 390)', fb_focus_return)
     def fb_list_case():
-        # B1/B15: the hero is captioned with the capture's real domain (label hidden from AT, the image has its alt); B3: hover never reflows the list;
-        # B5: Escape dismisses the peek; B6: bar arrows announce the new project
+        # B1/B15 : la fiche montre la vraie adresse de la capture (barre masquée aux lecteurs d'écran, l'image a son alt) ;
+        # B3 : le survol ne fait jamais bouger la grille ; B6 : les flèches de la barre annoncent le projet suivant
         c2 = b.new_context(viewport={'width': 1440, 'height': 900})
         m = c2.new_page(); load(m); m.wait_for_timeout(1500)
         m.evaluate("document.querySelector('.nav a[href=\"#travaux\"]').click()"); m.wait_for_timeout(1700)
-        H = "[...document.querySelectorAll('.work-row')].map(r => Math.round(r.getBoundingClientRect().height))"
+        # mise en page seule (offsetTop/offsetHeight ignorent les transformations) : l'entrée au défilement des cartes n'est pas un reflow
+        H = "[...document.querySelectorAll('.work-list .work-row, .more-row')].map(r => [r.offsetTop + r.offsetParent.offsetTop, r.offsetHeight, r.offsetWidth])"
         m.mouse.move(5, 5); base = m.evaluate(H); moved = []
-        for n in (2, 6):   # the two longest titles, each scrolled to mid-screen first
+        n_rows = m.evaluate("document.querySelectorAll('.work-list .work-row, .more-row').length")
+        for n in range(n_rows):
             m.mouse.move(5, 5)
-            m.evaluate(f"(() => {{ const y = document.querySelectorAll('.work-row')[{n}].getBoundingClientRect().top + scrollY - innerHeight / 2; window.__lenis ? __lenis.scrollTo(y, {{immediate: true, force: true}}) : scrollTo(0, y); }})()"); m.wait_for_timeout(400)
-            c = m.evaluate(f"(() => {{ const r = document.querySelectorAll('.work-row')[{n}].getBoundingClientRect(); return [r.left + 150, r.top + r.height / 2]; }})()")
-            m.mouse.move(c[0], c[1] - 3); m.mouse.move(*c); m.wait_for_timeout(900)
+            m.evaluate(f"document.querySelectorAll('.work-list .work-row, .more-row')[{n}].scrollIntoView({{block: 'center'}})"); m.wait_for_timeout(300)
+            c = m.evaluate(f"(() => {{ const r = document.querySelectorAll('.work-list .work-row, .more-row')[{n}].getBoundingClientRect(); return [r.left + 150, r.top + r.height / 2]; }})()")
+            m.mouse.move(c[0], c[1] - 3); m.mouse.move(*c); m.wait_for_timeout(500)
             if m.evaluate(H) != base: moved.append(n)
-        on = m.evaluate("document.querySelector('.peek').classList.contains('is-on')")
-        m.keyboard.press('Escape'); m.wait_for_timeout(600)
-        off = m.evaluate("[document.querySelector('.peek').classList.contains('is-on'), getComputedStyle(document.querySelectorAll('.work-row')[6].querySelector('.kind')).opacity]")
         m.mouse.move(5, 5)
-        m.evaluate("document.querySelectorAll('.work-row')[0].click()"); m.wait_for_timeout(1300)
-        cap = m.evaluate("[document.querySelector('.frame-label span').textContent, document.querySelector('.case-hero .frame').getAttribute('role'), document.querySelector('.frame-label').getAttribute('aria-hidden')]")
+        m.evaluate("document.querySelectorAll('.work-list .work-row')[2].click()"); m.wait_for_timeout(1300)
+        cap = m.evaluate("[document.querySelector('.case-hero .browser-url').textContent, document.querySelector('.case-hero .browser-bar').getAttribute('aria-hidden'), !!document.querySelector('.case-hero .browser img').alt]")
         m.evaluate("document.querySelector('.case-bar [data-step=\"1\"]').focus()"); m.keyboard.press('Enter'); m.wait_for_timeout(900)
         ann = m.evaluate("document.querySelector('.case-announce').textContent")
         c2.close()
-        ok = not moved and on and off[0] is False and float(off[1]) > .95 and cap == ['wei-go.fr', None, 'true'] and ann == 'Projet 2 sur 6\u202f: QUASAR'
-        return ok, f'rows reflowed on hover={moved} peek on/after Esc={on}/{off} caption/role/cover hidden={cap} announce={ann!r}'
-    check('Fix B1/B3/B5/B6/B15: honest caption, no hover reflow, Esc closes the peek, arrows announced', fb_list_case)
+        ok = not moved and n_rows == 8 and cap == ['wei-go.fr', 'true', True] and ann == 'Projet 4 sur 8\u202f: QUASAR'
+        return ok, f'rows moved on hover={moved} of {n_rows} caption/bar hidden/alt={cap} announce={ann!r}'
+    check('Fix B1/B3/B6/B15: true address on the capture, no hover reflow in the grid, arrows announced', fb_list_case)
     def fb_bar_fit():
         # B4/B17: the sheet bar stays on one row with Fermer inside the sheet, touch and mouse, 320 to 559 px
         bad = []
@@ -1111,7 +1121,7 @@ with sync_playwright() as p:
                       return [Math.round(document.querySelector('.case-bar').getBoundingClientRect().height), Math.round(c.right - sh.getBoundingClientRect().left - sh.clientWidth)]; })()""")
                     if r[0] > 61 or r[1] > 0: bad.append([mob, w, pid, r])
                 c2.close()
-        kbd = open('C:/Users/quent/Projects/portfolio-quentin/index.html', encoding='utf-8').read().count('<kbd class="only-fine">\u00c9chap</kbd>')
+        kbd = open(REPO + 'index.html', encoding='utf-8').read().count('<kbd class="only-fine">\u00c9chap</kbd>')
         return not bad and kbd == 1, f'bars over one row or Fermer clipped={bad} Echap kbd={kbd}'
     check('Fix B4/B17: case bar on one row, Fermer visible, 320-520 px touch and mouse; Echap label', fb_bar_fit)
 
@@ -1123,14 +1133,14 @@ with sync_playwright() as p:
         c2 = b.new_context(viewport={'width': 1440, 'height': 900}); m = c2.new_page()
         m.add_init_script("delete window.ResizeObserver;")
         m.goto(BASE + Q + '&e1', wait_until='load'); m.wait_for_timeout(1200)
-        out.append(m.evaluate("[document.documentElement.classList.contains('js'), getComputedStyle(document.querySelector('.hero .name')).visibility, getComputedStyle(document.querySelector('.work-row')).opacity, document.querySelectorAll('.work-row').length]"))
+        out.append(m.evaluate("[document.documentElement.classList.contains('js'), getComputedStyle(document.querySelector('.hero .name')).visibility, getComputedStyle(document.querySelector('.work-row')).opacity, document.querySelectorAll('.work-row, .more-row').length]"))
         c2.close()
         c2 = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True); m = c2.new_page()
         m.route('**/main.js*', lambda route: route.abort())
         m.goto(BASE + Q + '&e4', wait_until='load'); m.wait_for_timeout(300)
-        out.append(m.evaluate("['.lede', '.brief-cell', '.cta-row', '.hero .name'].map(s => { const e = document.querySelector(s), c = getComputedStyle(e); return c.visibility + '/' + c.opacity; })"))
+        out.append(m.evaluate("['.lede', '.brief-cell', '.feat', '.hero .name'].map(s => { const e = document.querySelector(s), c = getComputedStyle(e); return c.visibility + '/' + c.opacity; })"))
         c2.close()
-        ok = out[0] == [False, 'visible', '1', 6] and out[1] == ['visible/1', 'visible/1', 'visible/1', 'hidden/1']
+        ok = out[0] == [False, 'visible', '1', 8] and out[1] == ['visible/1', 'visible/1', 'visible/1', 'hidden/1']
         return ok, f'no RO -> js/name/row opacity/rows={out[0]} ; main.js held: lede/brief/cta/name={out[1]}'
     check('Fix E1/E4: error before the entrance shows the page; hero text paints before main.js', fe_error_fallback)
     def fe_idle_loop():
@@ -1145,9 +1155,10 @@ with sync_playwright() as p:
         ys = m.evaluate('window.__ys'); n1 = m.evaluate('window.__rafN'); m.wait_for_timeout(1000); after = m.evaluate('window.__rafN') - n1
         lenis = m.evaluate('!!window.__lenis')
         c2.close()
-        ok = lenis and idle <= 3 and after <= 3 and len(set(ys)) > 30 and ys[-1] >= 780   # 780 : la fin du défilement doux varie de quelques px
+        # molette native par choix (Lenis en smoothWheel: false, seulement pour les sauts d'ancre) : elle défile d'un coup et ne relance aucune boucle
+        ok = lenis and idle <= 3 and after <= 3 and ys[-1] >= 780
         return ok, f'lenis={lenis} rAF idle 1.5s={idle} distinct wheel positions={len(set(ys))} end={ys[-1]} rAF 1s after={after}'
-    check('Fix E2: idle page requests no frames, wheel scroll still smooth', fe_idle_loop)
+    check('Fix E2: idle page requests no frames, native wheel scroll starts no loop', fe_idle_loop)
     def fe_reduce_lock():
         # E3: reduced motion (no Lenis): with a case open, a wheel over the scrim strip does not scroll the page
         c2 = b.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce'); m = c2.new_page()
@@ -1158,15 +1169,22 @@ with sync_playwright() as p:
         return r == [0, 'hidden', False, True], f'scrollY/html overflow/lenis/case open={r}'
     check('Fix E3: reduced motion, open case locks the page scroll', fe_reduce_lock)
     def fe_thumbs():
-        # E9: 390 DPR3 list thumbnails load the 200 px covers (56 px x 3), never the 400/800 files
+        # E9 : à 390 px DPR 3, une seule image par carte (la couverture à la bonne largeur), les tuiles du hero en 144 px,
+        # et rien pour la liste « Autres travaux », qui n'a pas d'image
         c2 = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=3, is_mobile=True, has_touch=True); m = c2.new_page()
         got = []
         m.on('requestfinished', lambda r: '/assets/projects/' in r.url and got.append('/'.join(r.url.split('?')[0].split('/')[-2:])))
         m.goto(BASE + Q + '&e9', wait_until='load'); m.wait_for_timeout(1500)
-        m.evaluate("document.querySelector('#travaux').scrollIntoView()"); m.wait_for_timeout(2000)
+        m.evaluate("document.querySelector('#travaux').scrollIntoView()"); m.wait_for_timeout(1200)
+        m.evaluate("document.querySelector('.more').scrollIntoView()"); m.wait_for_timeout(1200)
         c2.close()
-        return len(got) > 0 and all(g.endswith('/cover-200.webp') for g in got), f'requests={sorted(set(got))}'
-    check('Fix E9: mobile thumbnails use their own small image files', fe_thumbs)
+        g = sorted(set(got)); per = {}
+        for x in g:
+            if '/feat-' not in x and '/lecture-' not in x: per.setdefault(x.split('/')[0], []).append(x)
+        ok = (sorted(per) == ['doublure', 'quasar', 'veto', 'wei'] and all(len(v) == 1 for v in per.values())
+              and all(x.endswith('/feat-144.webp') for x in g if '/feat-' in x) and len([x for x in g if '/feat-' in x]) == 2)
+        return ok, f'requests={g}'
+    check('Fix E9: phone loads one cover per card, small hero tiles, nothing for the text list', fe_thumbs)
     b.close()
 
 n_fail = results.count(False)

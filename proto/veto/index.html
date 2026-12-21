@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veto, prototype, Quentin Louis</title>
+<meta name="description" content="Prototype interactif : cinq agents IA fabriquent une vidéo, Veto les arrête trois fois et attend ta décision.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd21a">
+<link rel="icon" href="brand/Veto-icone.svg">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+<div class="app" id="app" data-mode="work">
+  <header class="top">
+    <h1 class="logo"><img src="brand/Veto-encre.svg" alt="Veto" width="324" height="111"></h1>
+    <p class="proj">Chaîne GinzBlox<span>Un épisode rejoué</span></p>
+    <nav class="track" id="track" aria-label="Les trois décisions"></nav>
+    <nav class="tabs" aria-label="Pages"><button data-page="now" aria-current="page">En cours</button><button data-page="stats">Vidéos publiées</button><button data-page="rules">Règles</button></nav>
+  </header>
+  <aside class="rail" aria-label="La production">
+    <div class="stage"><div class="pile" id="pile" aria-hidden="true"></div></div>
+    <ol class="steps" id="steps"></ol>
+    <p class="fine">Un vrai épisode de ma chaîne GinzBlox, rejoué. Les agents sont simulés ici.</p>
+  </aside>
+  <main class="desk" id="desk">
+    <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Ce qu’il faut examiner"><div class="view" id="view"></div></div>
+  </main>
+  <section class="panel" id="panel" aria-labelledby="pq"></section>
+</div>
+<dialog id="zoom" aria-label="Image en grand"><img src="img/s24.webp" alt="" loading="lazy"><button class="btn" autofocus>Fermer</button></dialog>
+<div class="sr" id="say" role="status" aria-live="polite"></div>
+<script type="module" src="app.js?v=15"></script>
+</body>
+</html>

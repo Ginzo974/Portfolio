@@ -28,7 +28,6 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
      Seuls les sites en ligne portent une mention. Au doigt (pas de survol),
      chaque ligne montre sa vignette et une ligne « type · année ». */
   const list = $('.work-list');
-  const peekIn = $('.peek-in');
   const touchList = noHover.matches;
   // titres affichés : « WEI & GO » et « e-sport » ne se coupent pas (espaces
   // insécables, gluon après le trait d'union). Pas dans les noms lus ni partagés
@@ -36,7 +35,6 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   // grille de cartes (classe posée dans le HTML) : ni aperçu au
   // curseur, ni vignettes au doigt, ni ajustement des titres
   const gridList = list.classList.contains('work-list--grid');
-  list.classList.toggle('work-list--thumbs', touchList && !gridList);
 
   /* Images des projets (projects.js) : WebP dans assets/projects/<id>/, un
      fichier par largeur (« <nom>-<largeur>.webp »). width et height donnent le
@@ -74,21 +72,20 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       <span class="sr-only"> Ouvrir la fiche</span>
     </button></li>`;
   // nom de la ligne : son texte visible, puis « Ouvrir la fiche » (WCAG 2.5.3)
-  if (PROJECTS.length && gridList) list.innerHTML = PROJECTS.map(card).join('');
-  else if (PROJECTS.length) list.innerHTML = PROJECTS.map((p, i) => `
-    <li><button class="work-row" type="button" data-i="${i}" style="--d:${(i % 4) * 70}ms">
-      <span class="n mono" aria-hidden="true">${pad(i + 1)}</span>
-      <span class="ttl">${glue(p.title)}${liveTag(p)}</span>
-      ${touchList
-        ? `<span class="meta mono"><span>${p.kind}</span><span class="sep"> · </span><span class="meta-yr">${p.year}</span></span>
-      <span class="thumb" aria-hidden="true">${coverImg(p, '(max-width: 760px) 56px, 96px', ' loading="lazy"')}</span>`
-        : `<span class="sr-only">Type : </span><span class="kind mono">${p.kind}</span>
-      <span class="sr-only">, rôle : </span><span class="role mono">${p.role}</span>
-      <span class="sr-only">, année </span><span class="yr mono">${p.year}${ARROW}</span>`}
-      <span class="sr-only"> Ouvrir la fiche</span>
-    </button></li>`).join('');
+  // data-featured : les N premiers en cartes, les suivants en liste courte (« Autres travaux »)
+  const FEAT = +list.dataset.featured || PROJECTS.length;
+  if (PROJECTS.length && gridList) list.innerHTML = PROJECTS.slice(0, FEAT).map(card).join('');
   // projects.js absent ou en erreur : la liste statique (noscript) prend la place
   else { const ns = $('#travaux noscript'); if (ns && !$('.work-list--static')) ns.insertAdjacentHTML('afterend', ns.textContent); }
+  const moreList = $('.more-list');
+  if (moreList && PROJECTS.length > FEAT) {
+    moreList.innerHTML = PROJECTS.slice(FEAT).map((p, k) => `
+    <li><button class="more-row" type="button" data-i="${FEAT + k}">
+      <span class="more-ttl">${glue(p.title)}</span><span class="more-kind mono">${p.kind}${p.tag === 'Live' && !/en ligne/.test(p.kind) ? ', en ligne' : ''}</span><span class="more-yr mono">${p.year}</span>${ARROW}
+      <span class="sr-only"> Ouvrir la fiche</span>
+    </button></li>`).join('');
+    moreList.parentElement.hidden = false;
+  }
 
   /* ---------- Lenis ----------
      Créé après la première image : le défilement doux n'est pas nécessaire
@@ -137,7 +134,8 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     history.replaceState(null, '', id === '#top' ? location.pathname + location.search : id);
     return true;
   }
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  // [data-case] : lien vers une fiche (le href ne sert que sans JS)
+  $$('a[href^="#"]:not([data-case])').forEach(a => a.addEventListener('click', e => {
     if (goTo(a.getAttribute('href'))) e.preventDefault();
   }));
 
@@ -398,141 +396,9 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     });
   }
 
-  /* ---------- Aperçu calé sur la grille (souris) ----------
-     Colonnes 9 à 11, face à la ligne survolée ou atteinte au clavier : seule
-     la position verticale glisse, et la boucle s'arrête à l'arrivée. Les
-     visuels, en bande verticale, ne sont injectés qu'au premier survol de la
-     liste : rien n'est téléchargé sur mobile ni avant d'en avoir besoin. */
-  const peek = $('.peek');
+  // colonnes de la grille (mode Inspecter : cascade d'entrée)
   const cols = $$('.grid-overlay .grid12 > span');
-  let track = null, peekRow = null, peekX = 0, peekMin = 0, peekMax = 0;
-  let py = 0, ty = 0, px = 0, tx = 0, peekRaf = 0;
-  let peekMuted = null;   // ligne dont l'aperçu a été fermé par Échap, jusqu'à ce que le pointeur ou le focus change de ligne
-  let peekKbd = false;    // aperçu ouvert par le focus clavier : posé hors de la ligne (aimPeek)
-  const placePeek = () => { peek.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`; };
-  // la bande des huit couvertures : posée dès que la souris entre dans la section
-  // (images prêtes quand l'aperçu s'ouvre), jamais au doigt
-  function buildTrack() {
-    if (track || !PROJECTS.length) return;
-    peekIn.innerHTML = `<div class="peek-track">${PROJECTS.map(p => coverImg(p, 'min(23vw, 390px)', ' fetchpriority="low"')).join('')}</div>`;
-    track = peekIn.firstElementChild;
-  }
-  const peekLoop = () => {
-    py += (ty - py) * .15; px += (tx - px) * .15;
-    if (Math.abs(ty - py) < .3 && Math.abs(tx - px) < .3) { py = ty; px = tx; peekRaf = 0; } else peekRaf = requestAnimationFrame(peekLoop);
-    placePeek();
-  };
-  // largeur : 3 colonnes et 2 gouttières ; hauteur en 4:5, plafonnée par la fenêtre
-  function measurePeek() {
-    if (!fine) return;
-    const a = cols[8].getBoundingClientRect(), b = cols[10].getBoundingClientRect();
-    const top = parseFloat(getComputedStyle(root).getPropertyValue('--topbar')) || 60;
-    const h = Math.min((b.right - a.left) * 5 / 4, innerHeight - top - 48);
-    peekX = a.left;
-    peek.style.width = h * 4 / 5 + 'px';
-    peekMin = top + 24 + h / 2;
-    peekMax = innerHeight - 24 - h / 2;
-    if (peekRow) aimPeek(peekRow, true);
-  }
-  // centre de la ligne, gardé dans la fenêtre sous la barre du haut, et sous
-  // l'en-tête de la liste (la note de la section reste lisible) ; si les deux
-  // se contredisent, la fenêtre l'emporte. Mouvement réduit : saut direct.
-  // Au clavier, l'aperçu ne couvre pas la ligne focalisée (titre, type et rôle
-  // restent lisibles) : mêmes colonnes, 12 px au-dessus d'elle, sinon au-dessous ;
-  // sinon face à elle, entre la fin du titre et la colonne Type si la place y
-  // est ; en dernier recours, du côté où il y a le plus de place.
-  const workHead = $('.work-head');
-  const ttlRange = document.createRange();
-  function aimPeek(row, jump) {
-    const r = row.getBoundingClientRect();
-    const w = parseFloat(peek.style.width) || 0, half = w * 5 / 8;
-    const minC = Math.max(peekMin, workHead.getBoundingClientRect().bottom + 8 + half);
-    const mid = Math.min(Math.max(r.top + r.height / 2, minC), peekMax);
-    ty = mid; tx = peekX;
-    if (peekKbd) {
-      const above = r.top - 12 - half, below = r.bottom + 12 + half;
-      ttlRange.selectNodeContents($('.ttl', row));
-      const from = ttlRange.getBoundingClientRect().right + 24, to = $('.kind', row).getBoundingClientRect().left - 24;
-      if (above >= minC) ty = above;
-      else if (below <= peekMax) ty = below;
-      else if (to - from >= w) tx = (from + to - w) / 2;
-      else ty = r.top - minC > peekMax - r.bottom ? minC : peekMax;
-    }
-    if (jump || reduce) { cancelAnimationFrame(peekRaf); peekRaf = 0; py = ty; px = tx; placePeek(); }
-    else if (!peekRaf) peekRaf = requestAnimationFrame(peekLoop);
-  }
-  function showPeek(row, kbd = false) {
-    if (kbd !== peekKbd && row === peekRow && row !== peekMuted) {
-      // même ligne, autre source (souris qui part, clavier qui reste) : l'aperçu glisse à sa place
-      peekKbd = kbd;
-      row.classList.toggle('is-peeked', !kbd);
-      return aimPeek(row);
-    }
-    if (row === peekRow || row === peekMuted || root.classList.contains('is-inspect')) return;
-    peekKbd = kbd;
-    buildTrack();
-    const first = !peekRow;
-    // à l'ouverture, la bande est déjà sur le bon visuel : pas de défilement
-    if (first) track.style.transition = 'none';
-    track.style.setProperty('--pi', row.dataset.i);
-    if (first) { void track.offsetHeight; track.style.transition = ''; }
-    if (peekRow) peekRow.classList.remove('is-peeked');
-    peekRow = row;
-    row.classList.toggle('is-peeked', !kbd);   // souris : type et rôle s'effacent sous l'aperçu (style.css)
-    aimPeek(row, first);
-    rowRO.disconnect();
-    rowRO.observe(row);
-    peek.classList.add('is-on');
-  }
-  function hidePeek() {
-    if (peekRow) peekRow.classList.remove('is-peeked');
-    peekRow = null;
-    rowRO.disconnect();
-    peek.classList.remove('is-on');
-  }
-  /* Titres de la liste (souris) : au survol, la chasse monte vers 118 sans
-     jamais faire passer le titre sur deux lignes (la liste ne bouge pas). Pour
-     chaque ligne, la plus grande chasse où le titre, sa mention et le décalage
-     du survol tiennent dans sa colonne devient --tw-max (entier, 90 à 118 ;
-     style.css). Un titre trop long même au repos garde le retour à la ligne. */
-  function fitTitles() {
-    if (touchList || gridList) return;
-    $$('.work-row .ttl', list).forEach(t => {
-      t.style.removeProperty('--tw-max');
-      t.style.whiteSpace = 'nowrap';
-      t.style.transition = 'none';
-      const avail = t.clientWidth, fs = parseFloat(getComputedStyle(t).fontSize);
-      const r = document.createRange();
-      r.selectNodeContents(t);
-      const fits = w => {
-        t.style.fontVariationSettings = `"wdth" ${w}`;
-        return r.getBoundingClientRect().width + fs * .12 <= avail;
-      };
-      // trop long même au repos (fenêtre étroite) : retour à la ligne permis
-      const wrap = !fits(90);
-      let max = 118;
-      if (!wrap && !fits(118)) {
-        let lo = 90, hi = 118;   // lo tient, hi déborde : recherche par moitiés
-        while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (fits(mid)) lo = mid; else hi = mid; }
-        max = lo;
-      }
-      if (wrap) t.dataset.wrap = ''; else delete t.dataset.wrap;
-      t.style.setProperty('--tw-max', max);
-      t.style.fontVariationSettings = t.style.whiteSpace = '';
-      void t.offsetWidth;
-      t.style.transition = '';
-    });
-  }
-  // la ligne bouge sans scroll (entrée qui se termine, largeur de la fenêtre) :
-  // l'aperçu la rejoint
-  const rowRO = new ResizeObserver(() => { if (peekRow) aimPeek(peekRow); });
-  // ligne tenue par le clavier, que l'aperçu retrouve quand la souris s'en va
-  const keyRow = () => {
-    const a = document.activeElement;
-    return a && a.classList.contains('work-row') && a.matches(':focus-visible') ? a : null;
-  };
   if (fine) {
-    if (!gridList) $('#travaux').addEventListener('pointerenter', buildTrack, { once: true });
     // 150 ms sur une ligne (ou le focus) : le visuel du haut de sa fiche se charge, l'ouverture est immédiate
     let heroT = 0;
     list.addEventListener('pointerover', e => {
@@ -541,66 +407,6 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       if (row) heroT = setTimeout(() => preloadHero(+row.dataset.i), 150);
     });
     list.addEventListener('focusin', e => { const row = e.target.closest('.work-row'); if (row) preloadHero(+row.dataset.i); });
-  }
-  // aperçu au curseur : liste seulement (la grille montre déjà ses couvertures)
-  if (fine && !gridList) {
-    list.addEventListener('pointerover', e => {
-      const row = e.target.closest('.work-row');
-      if (row && row !== peekMuted) peekMuted = null;
-      if (row) showPeek(row);
-    });
-    list.addEventListener('pointerleave', () => { const k = keyRow(); hidePeek(); if (k !== peekMuted) peekMuted = null; if (k) showPeek(k, true); });
-    list.addEventListener('focusin', () => { const k = keyRow(); if (k !== peekMuted) peekMuted = null; if (k) showPeek(k, true); });
-    list.addEventListener('focusout', e => {
-      if (list.contains(e.relatedTarget)) return;
-      peekMuted = null;
-      if (!list.matches(':hover')) hidePeek();
-    });
-    list.addEventListener('transitionend', e => { if (e.target === peekRow && e.propertyName === 'transform') aimPeek(peekRow); });
-    // la bande pleine largeur entre et sort par le bord que la souris a franchi
-    const side = (row, e) => {
-      const r = row.getBoundingClientRect();
-      row.dataset.from = e.clientY < r.top + r.height / 2 ? 'top' : 'bottom';
-    };
-    $$('.work-row', list).forEach(row => {
-      row.addEventListener('pointerenter', e => side(row, e));
-      row.addEventListener('pointerleave', e => side(row, e));
-    });
-    // au scroll, l'aperçu suit sa ligne ; il se ferme quand la liste n'est plus sous
-    // la souris, ou quand sa ligne passe sous l'en-tête de la liste ou sort de l'écran
-    window.addEventListener('scroll', () => {
-      if (!peekRow) return;
-      const r = peekRow.getBoundingClientRect();
-      const inView = r.bottom > Math.max(workHead.getBoundingClientRect().bottom, 0) && r.top < innerHeight;
-      if (inView && (list.matches(':hover') || peekRow === keyRow())) aimPeek(peekRow);
-      else hidePeek();
-    }, { passive: true });
-  }
-
-  /* ---------- Au doigt : la ligne au centre de l'écran ----------
-     La ligne qui traverse la bande centrale (8 % de la hauteur) depuis
-     120 ms est mise en avant, une seule à la fois. */
-  if (touchList && !gridList) {
-    const band = new Set();
-    let focusRow = null, dwell = 0;
-    const pick = () => {
-      const mid = innerHeight / 2;
-      let best = null, gap = Infinity;
-      band.forEach(row => {
-        const r = row.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
-        if (d < gap) { gap = d; best = row; }
-      });
-      if (best === focusRow) return;
-      focusRow && focusRow.classList.remove('is-focus');
-      focusRow = best;
-      best && best.classList.add('is-focus');
-    };
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => band[e.isIntersecting ? 'add' : 'delete'](e.target));
-      clearTimeout(dwell);
-      dwell = setTimeout(pick, 120);
-    }, { rootMargin: '-46% 0px -46% 0px' });
-    $$('.work-row', list).forEach(row => io.observe(row));
   }
 
   /* ---------- Fiche projet (avec lien direct #id) ----------
@@ -623,7 +429,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
      fenêtre de navigateur, sur le canevas à points ; au téléphone, sa version
      mobile dans un téléphone. Sinon l'image elle-même, à son ratio : rien n'est
      rogné. C'est la seule image chargée tout de suite (fetchpriority high). */
-  const linkName = p => p.link.includes('behance.net') ? 'Behance' : new URL(p.link).host;
+  const linkName = p => p.link.includes('behance.net') ? 'Behance' : new URL(p.link, location.href).host;
   const phoneQ = matchMedia('(max-width: 760px)');
   const rmQ = matchMedia('(prefers-reduced-motion: reduce)');   // relue à chaque changement (animations de la galerie)
   const SIZES = {
@@ -636,6 +442,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     aside: '(max-width: 1100px) calc(100vw - 48px), min(calc(58vw - 30px), 930px)',
     browser: '(max-width: 760px) calc(100vw - 64px), min(calc(100vw - 224px), 1100px)',
     'browser-pair': '(max-width: 760px) calc(100vw - 64px), min(calc(50vw - 56px), 800px)',
+    steps: '(max-width: 760px) calc(100vw - 48px), (max-width: 1100px) calc(50vw - 40px), 24vw',
     phones: '(max-width: 760px) 62vw, clamp(160px, 20vw, 300px)'
   };
   // fenêtre de navigateur et téléphone : cadres en CSS, sans faux contenu d'interface
@@ -668,10 +475,14 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   function gallery(p) {
     return p.gallery.map(g => {
       if (g.head) return `<h4 class="g-head">${g.head}</h4>`;
+      if (g.say) return `<p class="g-say">${g.say}</p>`;
+      if (g.brief) return `<dl class="g-brief">${g.brief.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
+      if (g.steps) return `<ol class="g-steps">${g.steps.map(([t, d, m]) => `<li>${pic(p, m, SIZES.steps)}<h5>${t}</h5><p>${d}</p></li>`).join('')}</ol>`;
+      if (g.text && !g.layout) return `<div class="g-text">${g.text.map(t => `<p>${t}</p>`).join('')}</div>`;
       const L = g.layout, it = g.items;
       let body;
       if (L === 'browser' || L === 'browser-pair') body = `<div class="g-canvas">${it.map(m => browserWin(p, m, SIZES[L])).join('')}</div>`;
-      else if (L === 'phones') body = `<div class="g-canvas g-phone-row" role="region" aria-label="Captures sur téléphone" data-scroll-x>${it.map(m => phoneEl(p, m, SIZES.phones)).join('')}</div>`;
+      else if (L === 'phones') body = `<div class="g-canvas g-phone-row" role="region" aria-label="Captures sur téléphone : ${attr(plain(g.caption))}" data-scroll-x>${it.map(m => phoneEl(p, m, SIZES.phones)).join('')}</div>`;
       else body = `<div class="g-row">${it.map(m => media(p, m, SIZES[L])).join('')}</div>`;
       const cap = L === 'aside'
         ? `<figcaption><span class="g-cap mono">${g.caption}</span>${g.text ? `<span class="g-txt">${g.text}</span>` : ''}</figcaption>`
@@ -680,6 +491,13 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       return `<figure class="g-item g-${L}" role="figure" aria-label="${attr(plain(g.caption))}">${body}${cap}${details}</figure>`;
     }).join('');
   }
+  /* Vidéo du prototype : muette, en boucle, avec un bouton Pause / Lecture (WCAG 2.2.2),
+     posé dans un coin : les commandes du navigateur cacheraient les légendes de la vidéo.
+     Rien n'est chargé avant qu'elle approche ; lecture seule si elle est à l'écran
+     et sans mouvement réduit. Le texte est dans l'image : la légende le résume. */
+  const videoHTML = p => { const v = p.video; return `<figure class="case-video" role="figure" aria-label="${attr(plain(v.caption))}">
+      <div class="vid"><video src="${dirOf(p)}${v.src}" poster="${dirOf(p)}${v.poster}" width="${v.w}" height="${v.h}" style="--ar: ${v.w} / ${v.h}" muted loop playsinline preload="none" aria-describedby="vid-desc"></video><button type="button" class="g-play vid-play is-paused">${PLAY_IC}<span class="g-play-lbl">Lecture</span><span class="sr-only"> de la vidéo du prototype</span></button></div>
+      <figcaption class="mono">${v.caption}</figcaption><p class="sr-only" id="vid-desc">${v.desc}</p></figure>`; };
   // visuel du haut d'une fiche, chargé d'avance (survol ou focus d'une ligne, bloc « Projet suivant » en vue)
   const preloaded = new Set();
   function preloadHero(i) {
@@ -719,6 +537,12 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       img.src = el._poster.src;
     }
   }
+  // vidéo : lecture automatique une seule fois par ouverture ; une pause choisie reste une pause
+  function vidSet(v) {
+    if (v._vis && v._auto) { v._auto = false; v.play().catch(() => {}); }
+    else if (!v._vis && !v.paused) { v._hid = true; v.pause(); }
+    else if (v._vis && v._hid) { v._hid = false; v.play().catch(() => {}); }
+  }
   rmQ.addEventListener('change', () => $$('[data-anim]', caseBody).forEach(el => { el._play = undefined; animSet(el); }));
   // rangée de téléphones : dans la tabulation seulement quand elle défile (axe scrollable-region-focusable)
   const scrollRO = new ResizeObserver(es => es.forEach(({ target: el }) => {
@@ -732,9 +556,15 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     unwatchCase();
     animIO = new IntersectionObserver(es => es.forEach(e => {
       e.target._vis = e.isIntersecting && e.intersectionRatio >= .35;
+      if (e.target.tagName === 'VIDEO') { vidSet(e.target); return; }
       animSet(e.target);
     }), { root: sheet, threshold: [0, .35] });
     $$('[data-anim]', caseBody).forEach(el => { animSet(el); animIO.observe(el); });
+    $$('.case-video video', caseBody).forEach(el => {
+      el._auto = !rmQ.matches; animIO.observe(el);
+      const btn = el.nextElementSibling, sync = () => { btn.classList.toggle('is-paused', el.paused); $('.g-play-lbl', btn).textContent = el.paused ? 'Lecture' : 'Pause'; };
+      el.addEventListener('play', sync); el.addEventListener('pause', sync);
+    });
     // entrée des images de la galerie, une fois, en arrivant dans la vue
     revealIO = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); }
@@ -758,23 +588,27 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     // nom lu : libellé visible, puis le domaine (le nom de Behance suffit) et « nouvel onglet »
     if (p.link) shareBtn.insertAdjacentHTML('beforebegin', `<a class="case-site" href="${p.link}" target="_blank" rel="noopener">${p.link.includes('behance.net')
       ? '<span class="case-site-lg">Behance</span><span class="case-site-sm"><span aria-hidden="true">Bē</span><span class="sr-only">Behance</span></span>'
-      : `<span class="case-site-lg">Voir le site</span><span class="case-site-sm">Site</span><span class="sr-only"> ${linkName(p)}</span>`}${icon('out')}<span class="sr-only"> (nouvel onglet)</span></a>`);
+      : `<span class="case-site-lg">${p.proto ? 'Essayer le prototype' : 'Voir le site'}</span><span class="case-site-sm">${p.proto ? 'Démo' : 'Site'}</span><span class="sr-only"> ${linkName(p)}</span>`}${icon('out')}<span class="sr-only"> (nouvel onglet)</span></a>`);
     // fiche technique : les faits du projet, puis les outils, l'année (sauf date précise) et le lien
     const has = k => p.facts.some(([f]) => f === k);
     const meta = [
       ...p.facts,
       ...(p.tools && !has('Outils') ? [['Outils', p.tools]] : []),
       ...(has('Date') ? [] : [['Année', p.year]]),
-      ...(p.link ? [['Lien', `<a href="${p.link}" target="_blank" rel="noopener">${linkName(p)}<span class="sr-only"> (nouvel onglet)</span></a>`]] : [])
+      ...(p.link ? [['Lien', `<a href="${p.link}" target="_blank" rel="noopener">${p.proto ? 'Prototype interactif' : linkName(p)}<span class="sr-only"> (nouvel onglet)</span></a>`]] : [])
     ];
+    // fiche racontée : la phrase qui dit ce que c’est passe avant les faits et l’image
+    const intro = `<div class="case-intro grid12${p.story ? ' is-first' : ''}"><p class="pitch">${p.pitch}</p></div>`;
     caseBody.innerHTML = `
       <h2 class="case-title" id="case-title" tabindex="-1">${glue(p.title)}</h2>
       ${p.subtitle ? `<p class="case-sub mono">${p.subtitle}</p>` : ''}
+      ${p.story ? intro : ''}
       <dl class="case-meta mono" style="--mc: ${meta.length % 3 === 0 && meta.length < 8 ? 3 : 4}">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${heroHTML(p)}
-      <div class="case-intro grid12"><p class="pitch">${p.pitch}</p></div>
-      <div class="case-cols grid12 case-cols--${p.cols.length}">${p.cols.map(([h, t]) => `<section><h3>${h}</h3><p>${t}</p></section>`).join('')}</div>
-      ${p.gallery && p.gallery.length ? `<section class="case-gallery" aria-labelledby="case-gallery-h"><h3 id="case-gallery-h" class="mono">Le projet en images</h3><div class="g-grid">${gallery(p)}</div></section>` : ''}
+      ${p.video ? videoHTML(p) : ''}
+      ${p.story ? '' : intro}
+      ${p.cols ? `<div class="case-cols grid12 case-cols--${p.cols.length}">${p.cols.map(([h, t]) => `<section><h3>${h}</h3><p>${t}</p></section>`).join('')}</div>` : ''}
+      ${p.gallery && p.gallery.length ? `<section class="case-gallery${p.story ? ' is-story' : ''}" aria-labelledby="case-gallery-h"><h3 id="case-gallery-h" class="${p.story ? 'sr-only' : 'mono'}">${p.story ? 'L’histoire du projet' : 'Le projet en images'}</h3><div class="g-grid">${gallery(p)}</div></section>` : ''}
       ${p.link
         ? `<div class="case-actions"><a class="btn btn--accent" href="${p.link}" target="_blank" rel="noopener"><span class="lbl">${p.linkLabel || 'Voir le projet sur Behance'}</span><span class="sr-only"> (nouvel onglet)</span> ${ARROW}</a></div>`
         : `<div class="case-ask"><a class="btn btn--ghost" href="mailto:${MAIL}?subject=${encodeURIComponent('Écrans du projet ' + p.title)}"><span class="lbl">Demander les écrans</span></a></div>`}
@@ -832,8 +666,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     }
     else history.replaceState({ case: id }, '', '#' + id);
   };
-  // morph : ouverture depuis l'aperçu, fiche posée directement ouverte (voir morphOpen)
-  function openCase(i, { push = true, morph = false } = {}) {
+  function openCase(i, { push = true } = {}) {
     // déjà ouverte : changement de projet
     if (current >= 0) return swapTo(i, i < current ? -1 : 1);
     // fermée, ou en train de se fermer : ouverture complète (hors du mode Inspecter)
@@ -848,8 +681,6 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     document.body.classList.add('no-scroll');
     behind.forEach(el => { el.inert = true; });
     lenis && lenis.stop();
-    hidePeek();
-    if (morph) { caseEl.classList.add('is-open'); return; }
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (current >= 0) { caseEl.classList.add('is-open'); caseBody.classList.add('is-in'); }
     }));
@@ -1085,58 +916,19 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     shareMsg.textContent = '';
   }
 
-  /* Ouverture à la souris depuis l'aperçu : le cadre de l'aperçu devient celui
-     de la fiche (View Transitions, là où elles existent). Le 4:5 de l'aperçu
-     s'ouvre vers le cadre de la fiche, rogné (style.css). La fiche monte dessous, puis le
-     titre et le contenu entrent comme d'habitude. Clavier, lien direct, doigt,
-     flèches et fermeture gardent l'ouverture habituelle. */
-  const canMorph = !!document.startViewTransition && fine && !reduce;
-  let morphing = false;
-  function morphOpen(i) {
-    let frame = null, vt;
-    peekIn.style.viewTransitionName = 'case-frame';
-    try {
-      vt = document.startViewTransition(() => {
-        peekIn.style.viewTransitionName = '';
-        root.classList.add('vt');
-        openCase(i, { morph: true });
-        frame = $('.case-hero .frame', caseBody);
-        frame.parentNode.classList.add('is-shared');
-        frame.style.viewTransitionName = 'case-frame';
-        sheet.style.viewTransitionName = 'case-sheet';
-      });
-    } catch (e) {
-      peekIn.style.viewTransitionName = '';
-      return openCase(i);
-    }
-    morphing = true;
-    vt.ready.catch(() => {});   // transition sautée : la fiche s'ouvre quand même
-    // le contenu entre pendant le morphing (dès que la page est à jour), pas
-    // après : la fiche ne paraît jamais vide. Sans ce signal, après 350 ms
-    const updated = vt.updateCallbackDone || new Promise(res => setTimeout(res, 350));
-    updated.catch(() => {}).then(() => {
-      // fermée entre-temps (Échap) : rien à faire entrer
-      if (current >= 0) caseBody.classList.add('is-in');
-    });
-    vt.finished.catch(() => {}).then(() => {
-      morphing = false;
-      root.classList.remove('vt');
-      peekIn.style.viewTransitionName = sheet.style.viewTransitionName = '';
-      if (frame) frame.style.viewTransitionName = '';
-      if (current < 0) return;
-      caseBody.classList.add('is-in');
-      $('#case-title').focus({ preventScroll: true });
-    });
-  }
   list.addEventListener('click', e => {
     const row = e.target.closest('.work-row');
-    if (!row || morphing) return;
-    // clic de souris (detail > 0) sur la ligne dont l'aperçu est affiché, fiche fermée
-    if (canMorph && e.detail > 0 && row === peekRow && peek.classList.contains('is-on') && caseEl.hidden) morphOpen(+row.dataset.i);
-    else openCase(+row.dataset.i);
+    if (row) openCase(+row.dataset.i);
+  });
+  const moreEl = $('.more-list');
+  if (moreEl) moreEl.addEventListener('click', e => {
+    const row = e.target.closest('.more-row');
+    if (row) { row.focus({ preventScroll: true }); openCase(+row.dataset.i); }
   });
   caseEl.addEventListener('click', e => {
     if (e.target.closest('[data-close]')) return requestClose();
+    const vp = e.target.closest('.vid-play');
+    if (vp) { const v = vp.previousElementSibling; v._auto = false; if (v.paused) v.play().catch(() => {}); else v.pause(); return; }
     const play = e.target.closest('.g-play');
     if (play) { const el = play.closest('[data-anim]'); el._play = play.classList.contains('is-paused'); return animSet(el); }
     const go = e.target.closest('[data-go]');
@@ -1805,7 +1597,6 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     inspectBtn.setAttribute('aria-pressed', on);
     inspectTouch.setAttribute('aria-pressed', on);
     if (on) {
-      hidePeek();
       // calques remplis avant la classe : les noms des blocs partent bien de 0
       measureView(); buildRulers(); fillLabels();
       root.classList.add('is-inspect');
@@ -1848,8 +1639,28 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   /* ---------- Playground composant ----------
      Un seul état ({ radius, padx, weight, wdth, fill, state }) : le bouton, son
      contraste et le code généré (CSS, tokens DTCG en JSON, Tailwind) en découlent. */
-  const demo = $('.demo-btn');
+  // couleur CSS -> [r, g, b, a] : sert au playground (édition Brand) et au mode Inspecter (partout)
+  const dot = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  // rgb() et rgba() lus tels quels ; le reste peint opaque, l'opacité reprise de
+  // la chaîne : le canevas prémultiplie, une couleur à 12 % reviendrait faussée
+  const toRgba = css => {
+    const m = css.match(/^rgba?\(([^)]+)\)$/);
+    if (m) {
+      const v = m[1].split(/[\s,\/]+/).map(parseFloat);
+      return [v[0], v[1], v[2]].map(Math.round).concat(Math.round((v.length > 3 ? v[3] : 1) * 255));
+    }
+    const am = css.match(/\/\s*([\d.]+)(%?)\s*\)$/);
+    const a = am ? parseFloat(am[1]) / (am[2] ? 100 : 1) : 1;
+    dot.clearRect(0, 0, 1, 1);
+    dot.fillStyle = 'transparent'; dot.fillStyle = am ? css.replace(/\s*\/\s*[\d.]+%?\s*\)$/, ')') : css;
+    dot.fillRect(0, 0, 1, 1);
+    const [r, g, b, a0] = dot.getImageData(0, 0, 1, 1).data;
+    return [r, g, b, a0 ? Math.round(a * 255) : 0];
+  };
   const labOut = $('#lab-out');
+  let labOn = false, labUpdate = null;   // lus par le changement de thème
+  if (labOut) {
+  const demo = $('.demo-btn');
   const ranges = $$('[data-token]');
   const lab = { radius: 10, padx: 26, weight: 650, wdth: 100, fill: 'ink', state: 'default' };
   let fmt = 'css';
@@ -1879,23 +1690,6 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   const twin = demo.cloneNode(false);
   twin.style.display = 'none';
   demo.after(twin);
-  const dot = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  // rgb() et rgba() lus tels quels ; le reste peint opaque, l'opacité reprise de
-  // la chaîne : le canevas prémultiplie, une couleur à 12 % reviendrait faussée
-  const toRgba = css => {
-    const m = css.match(/^rgba?\(([^)]+)\)$/);
-    if (m) {
-      const v = m[1].split(/[\s,\/]+/).map(parseFloat);
-      return [v[0], v[1], v[2]].map(Math.round).concat(Math.round((v.length > 3 ? v[3] : 1) * 255));
-    }
-    const am = css.match(/\/\s*([\d.]+)(%?)\s*\)$/);
-    const a = am ? parseFloat(am[1]) / (am[2] ? 100 : 1) : 1;
-    dot.clearRect(0, 0, 1, 1);
-    dot.fillStyle = 'transparent'; dot.fillStyle = am ? css.replace(/\s*\/\s*[\d.]+%?\s*\)$/, ')') : css;
-    dot.fillRect(0, 0, 1, 1);
-    const [r, g, b, a0] = dot.getImageData(0, 0, 1, 1).data;
-    return [r, g, b, a0 ? Math.round(a * 255) : 0];
-  };
   // gardées par thème : une seule lecture par couleur et par thème (pastilles, texte du bouton)
   const resolved = {};
   const resolve = v => {
@@ -2185,7 +1979,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   /* premier calcul (couleurs lues, pastilles en double masquées, texte du bouton,
      contraste) hors de la tâche de démarrage : quand Méthode arrive à moins d'un
      écran, ou au premier moment libre (2 s au plus) */
-  let labOn = false;
+  labUpdate = update;
   function labInit() {
     if (labOn) return;
     labOn = true;
@@ -2196,11 +1990,15 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   labIO.observe($('#methode'));
   if (window.requestIdleCallback) requestIdleCallback(labInit, { timeout: 2000 });
   else setTimeout(labInit, 2000);
+  }
 
-  // contextes d'usage : chaque exemple ouvre sa fiche ; à la fermeture, le focus revient au bouton
-  $$('.contexts [data-case]').forEach(b => b.addEventListener('click', () => {
+  // liens vers une fiche (hero, Méthode) : à la fermeture, le focus revient au lien
+  $$('[data-case]').forEach(b => b.addEventListener('click', e => {
+    const i = PROJECTS.findIndex(p => p.id === b.dataset.case);
+    if (i < 0) return;
+    e.preventDefault();
     b.focus({ preventScroll: true });   // Safari ne donne pas le focus au clic
-    openCase(PROJECTS.findIndex(p => p.id === b.dataset.case));
+    openCase(i);
   }));
 
   /* ---------- Horloges ---------- */
@@ -2313,7 +2111,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   }
   // boutons du hero et sites en ligne visibles (sous la barre du haut) : suivis par un
   // IntersectionObserver ; état de départ lu tout de suite, sans attendre son premier rappel
-  const heroCta = $$('.hero .cta-row, .hero .live');
+  const heroCta = $$('.hero .cta-row, .hero .feat, .hero .live');
   const heroSeen = new Set();
   // 24 px sous la barre du haut : une frange qui dépasse encore (après un saut vers les Travaux) ne compte pas
   const topH = () => $('.topbar').offsetHeight;
@@ -2401,13 +2199,12 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     // élément encore en transition aurait donné sa couleur intermédiaire
     clearTimeout(themeT);
     themeT = setTimeout(() => { if (sel) { tokens = null; renderPanel(); } }, 450);
-    if (labOn) update(['theme']);   // sinon, labInit() lira le thème en place
+    if (labOn) labUpdate(['theme']);   // sinon, labInit() lira le thème en place
   }
   function toggleTheme() {
-    // fondu enchaîné de toute la page (View Transitions, .3 s dans style.css). Pas pendant
-    // le passage aperçu vers fiche (.vt) : une seconde transition couperait la première.
+    // fondu enchaîné de toute la page (View Transitions, .3 s dans style.css).
     // Sans View Transitions ou en mouvement réduit : bascule directe
-    if (document.startViewTransition && !reduce && !root.classList.contains('vt')) {
+    if (document.startViewTransition && !reduce) {
       document.startViewTransition(switchTheme).ready.catch(() => {});
     } else switchTheme();
   }
@@ -2447,7 +2244,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
 
   const mailBtn = $('.mail');
   // nom accessible et nom du bloc en mode Inspecter : ce que fait vraiment le clic ou le toucher
-  mailBtn.setAttribute('aria-label', `Écrivez-moi : écrire à ${MAIL}`);
+  mailBtn.setAttribute('aria-label', `Écrivez-moi : écrire à ${MAIL}`);
   mailBtn.dataset.spec = 'CTA · ouvre la messagerie';
 
   // lettre la plus proche du clic ; au clavier (detail 0), le milieu du mot
@@ -2600,8 +2397,6 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       if (keysOpen()) showKeys(false);
       else if (open) requestClose();
       else if (inspecting) { if (sel) deselect(); else setInspect(false); }
-      // aperçu de la liste : fermé, et tenu fermé tant qu'on reste sur la ligne (WCAG 1.4.13)
-      else if (peek.classList.contains('is-on')) { peekMuted = peekRow; hidePeek(); }
       return;
     }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') press(e.key.toLowerCase());
@@ -2630,7 +2425,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   const NAME_FONT = '850 100px Anybody';
   // ajustement du texte et mesures ; relancé à chaque police chargée, sans garde
   function refit() {
-    measureCap(); fitAll(); fitTitles(); lockWidths(); measureLayout(); navs.forEach(placeInd);
+    measureCap(); fitAll(); lockWidths(); measureLayout(); navs.forEach(placeInd);
     if (current >= 0) fitCaseTitle();
     if (inspecting) inspectMeasure();
   }
@@ -2651,7 +2446,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       setTimeout(() => {
         if (!mailIn) fitMail();
         lockWidths(); navs.forEach(placeInd);
-        setTimeout(() => { fitTitles(); measureLayout(); measurePeek(); onScroll(); }, 0);
+        setTimeout(() => { measureLayout(); onScroll(); }, 0);
       }, 0);
     });
     // ancre inconnue (lien partagé vers un projet retiré du portfolio) : l’adresse revient à la page, sans erreur
@@ -2742,7 +2537,6 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       resizeRaf = 0;
       if (innerWidth !== lastW) { lastW = innerWidth; refit(); }
       else if (inspecting) inspectMeasure();   // hauteur seule : règle verticale
-      measurePeek();   // la hauteur de la fenêtre plafonne aussi l'aperçu
       queueScroll();
     });
   });

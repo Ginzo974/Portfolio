@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quentin Louis, Product Designer</title>
-<meta name="description" content="Quentin Louis, Product Designer basé à Bordeaux. Conception d’interfaces, design systems et intégration web. À la recherche d’un CDI en product design.">
+<meta name="description" content="Quentin Louis, Product Designer basé à Bordeaux. Des produits où l’IA fait le travail et où l’humain garde la décision, prototypés dans le code. À la recherche d’un CDI en product design.">
 <meta name="theme-color" content="#09090b">
 <meta property="og:title" content="Quentin Louis, Product Designer">
-<meta property="og:description" content="Conception d’interfaces, design systems et intégration web. À la recherche d’un CDI en product design. Basé à Bordeaux.">
+<meta property="og:description" content="Des produits où l’IA fait le travail et où l’humain garde la décision, prototypés dans le code. À la recherche d’un CDI en product design. Basé à Bordeaux.">
 <meta property="og:type" content="profile">
 <meta property="profile:first_name" content="Quentin">
 <meta property="profile:last_name" content="Louis">
@@ -40,7 +40,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/martian-mono-latin.woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="assets/quentin-band-1400.webp" imagesrcset="assets/quentin-band-800.webp 800w, assets/quentin-band-1400.webp 1400w" imagesizes="(max-width: 760px) 45vw, 48vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/vendor/lenis.css">
-<link rel="stylesheet" href="style.css?v=20261216e">
+<link rel="stylesheet" href="style.css?v=20261221t">
 <script>
 // JS actif : les états de départ des animations s'appliquent. Si main.js n'a pas fini de s'initialiser en 4 s,
 // ou si une erreur survient avant l'entrée du nom (is-named), tout s'affiche dans son état final,
@@ -90,8 +90,8 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
     </nav>
     <div class="tools">
       <a class="btn btn--accent btn--sm" href="assets/CV_Quentin_LOUIS.pdf?v=20261215-cv" download><span class="lbl">CV</span><span class="sr-only"> (télécharger le PDF)</span> <svg class="down" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0v11M1.5 7 6 11.5 10.5 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      <button class="inspect-btn" type="button" aria-pressed="false" title="Afficher la grille et les specs (touche I)">
-        <span class="dot"></span><span class="lbl">Inspecter</span><kbd>I</kbd>
+      <button class="inspect-btn" type="button" aria-pressed="false" data-tip="Affiche la grille et les mesures de la page">
+        <span class="dot"></span><span class="lbl">Inspecter</span><kbd>I</kbd><span class="sr-only">, affiche la grille et les mesures de la page</span>
       </button>
       <!-- au doigt (pas de touche I) : un carré à poignées, comme une sélection Figma -->
       <button class="inspect-touch only-touch" type="button" aria-pressed="false" aria-label="Mode Inspecter"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2.5" width="9" height="9"/><path d="M1 1h3v3H1zM10 1h3v3h-3zM10 10h3v3h-3zM1 10h3v3H1z"/></svg></button>
@@ -119,7 +119,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
     <div class="wrap">
       <div class="hero-meta mono">
         <span class="status"><span aria-hidden="true"></span><span class="status-lead">Recherche </span>CDI · Bordeaux, mobilité Paris</span>
-        <span class="meta-clocks"><span class="sr-only">Heure locale à </span>Bordeaux <b data-clock="Europe/Paris">--:--</b><span class="meta-sep" aria-hidden="true">·</span><span class="sr-only">Heure locale à </span>La Réunion <b data-clock="Indian/Reunion">--:--</b></span>
+        <span class="meta-clocks"><span class="sr-only">Heure locale : </span><span><b data-clock="Europe/Paris">--:--</b> à Bordeaux</span><span class="meta-sep" aria-hidden="true">·</span><span><b data-clock="Indian/Reunion">--:--</b> à La Réunion<span class="meta-why">, d’où je viens</span></span></span>
       </div>
 
       <h1 class="name" data-spec="H1 · Anybody 850 · largeur ajustée au conteneur" data-spec-short="H1 · Anybody 850">
@@ -151,13 +151,14 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
 
       <div class="hero-foot grid12">
         <p class="lede" data-spec="Lede · clamp(20px, 1.667vw, 24px) / 1.25">
-          Product designer à Bordeaux, bientôt à Paris. Je conçois des parcours web et mobiles et je les intègre moi-même, accessibilité (RGAA, WCAG) comprise. Je cherche un CDI en équipe produit.
+          Product designer à Bordeaux, bientôt à Paris. Je conçois des produits où l’IA fait le travail et où l’humain garde la décision. Je les prototype moi-même dans le code, accessibilité comprise (RGAA, WCAG). Je cherche un CDI en équipe produit.
         </p>
         <div class="hero-side">
-          <div class="cta-row">
-            <a class="btn btn--accent" href="#travaux"><span class="lbl">Voir les projets</span> <svg class="down" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0v12M1.5 7.5 6 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-            <a class="btn btn--ghost" href="assets/CV_Quentin_LOUIS.pdf?v=20261215-cv" target="_blank" rel="noopener"><span class="lbl">Voir le CV</span><span class="sr-only"> (PDF, nouvel onglet)</span> <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          </div>
+          <!-- les deux projets phares, visibles dès l'arrivée : sans JS, le lien mène à la liste des travaux -->
+          <ul class="feat" role="list">
+            <li><a class="feat-link" href="#travaux" data-case="veto"><img src="assets/projects/veto/feat-96.webp" srcset="assets/projects/veto/feat-96.webp 96w, assets/projects/veto/feat-144.webp 144w" sizes="48px" width="96" height="96" alt="" decoding="async"><span class="feat-txt"><b>Veto</b><span class="feat-kind mono">Agents IA</span></span><svg class="ic out" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 11 11 3M5 3h6v6"/></svg><span class="sr-only">, ouvrir la fiche</span></a></li>
+            <li><a class="feat-link" href="#travaux" data-case="doublure"><img src="assets/projects/doublure/feat-96.webp" srcset="assets/projects/doublure/feat-96.webp 96w, assets/projects/doublure/feat-144.webp 144w" sizes="48px" width="96" height="96" alt="" decoding="async"><span class="feat-txt"><b>Doublure</b><span class="feat-kind mono">App mobile, IA</span></span><svg class="ic out" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 11 11 3M5 3h6v6"/></svg><span class="sr-only">, ouvrir la fiche</span></a></li>
+          </ul>
           <!-- libellé puis liste : même rendu en ligne (flex), lu comme une liste de trois sites -->
           <div class="live mono"><p class="live-label">En ligne</p><ul class="live-list" role="list"><li><a href="https://wei-go.fr" target="_blank" rel="noopener">wei-go.fr<svg class="ic out" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 11 11 3M5 3h6v6"/></svg><span class="sr-only"> (nouvel onglet)</span></a></li><li><a href="https://lez-go.fr" target="_blank" rel="noopener">lez-go.fr<svg class="ic out" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 11 11 3M5 3h6v6"/></svg><span class="sr-only"> (nouvel onglet)</span></a></li><li><a href="https://du-logo-a-la-scene.vercel.app" target="_blank" rel="noopener">Livre blanc<span class="sr-only"> : du-logo-a-la-scene.vercel.app</span><svg class="ic out" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 11 11 3M5 3h6v6"/></svg><span class="sr-only"> (nouvel onglet)</span></a></li></ul></div>
         </div>
@@ -170,26 +171,28 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
     <div class="wrap">
       <header class="sec-head grid12">
         <p class="eyebrow mono reveal"><b>01</b> Travaux</p>
-        <h2 class="sec-title" data-spec="H2 · clamp(44px, 6.6vw, 112px) / .9">Six projets</h2>
-        <p class="sec-note reveal">WEI &amp; GO, QUASAR et LEZGO ouvrent cette sélection : parcours web, interfaces mobiles et intégration. Trois autres projets complètent mon univers.<span class="no-print"> Ouvrez une fiche pour découvrir le contexte, mes choix et les réalisations.</span></p>
+        <h2 class="sec-title" data-spec="H2 · clamp(44px, 6.6vw, 112px) / .9">Quatre projets</h2>
+        <p class="sec-note reveal">On commence par deux prototypes d’IA : Veto, pour garder la main sur une équipe d’agents, et Doublure, pour vendre ses vêtements sans remplir de formulaire. Viennent ensuite un site livré pour un client et une application éducative.<span class="no-print"> Dans chaque fiche, je raconte le contexte, mes choix, et ce que j’ai abandonné en route.</span></p>
       </header>
 
       <div class="work-head mono" aria-hidden="true">
         <span>N°</span><span>Projet</span><span>Type</span><span>Rôle</span><span>Année</span>
       </div>
-      <ol class="work-list work-list--grid work-list--ux" data-spec="Sélection · six projets · cartes avec aperçu"></ol>
+      <ol class="work-list work-list--grid work-list--ux" data-featured="4" data-spec="Sélection · quatre projets · avec aperçu"></ol>
+      <div class="more" hidden><h3 class="more-title">Autres travaux</h3><ol class="more-list" start="5"></ol></div>
       <noscript>
         <ol class="work-list work-list--static">
-          <li class="work-row"><span class="n mono">01</span><span class="ttl"><a href="https://wei-go.fr" target="_blank" rel="noopener">WEI &amp; GO<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Refonte de site</span><span class="yr mono">2026</span></li>
-          <li class="work-row"><span class="n mono">02</span><span class="ttl"><a href="https://www.behance.net/gallery/227402211/QUASAR-Application-ducative" target="_blank" rel="noopener">QUASAR<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Application éducative</span><span class="yr mono">2025</span></li>
-          <li class="work-row"><span class="n mono">03</span><span class="ttl"><a href="https://lez-go.fr" target="_blank" rel="noopener">LEZGO<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Site vitrine et logo</span><span class="yr mono">2025</span></li>
-          <li class="work-row"><span class="n mono">04</span><span class="ttl"><a href="https://www.behance.net/gallery/242417537/DIGITAL-CAMPAIGN-ONE-PIECE-S2" target="_blank" rel="noopener">ONE PIECE S2<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Campagne digitale</span><span class="yr mono">2026</span></li>
-          <li class="work-row"><span class="n mono">05</span><span class="ttl"><a href="https://du-logo-a-la-scene.vercel.app" target="_blank" rel="noopener">Du logo à la scène<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Livre blanc en ligne</span><span class="yr mono">2026</span></li>
-          <li class="work-row"><span class="n mono">06</span><span class="ttl"><a href="https://www.behance.net/gallery/226161957/LCO-League-of-Legends-Championship-Overseas" target="_blank" rel="noopener">LCO<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Identité visuelle esport</span><span class="yr mono">2025</span></li>
+          <li class="work-row"><span class="n mono">01</span><span class="ttl"><a href="/proto/veto/" target="_blank" rel="noopener">Veto<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Outil web, agents IA</span><span class="yr mono">2026</span></li>
+          <li class="work-row"><span class="n mono">02</span><span class="ttl"><a href="/proto/doublure/" target="_blank" rel="noopener">Doublure<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">App mobile, IA</span><span class="yr mono">2026</span></li>
+          <li class="work-row"><span class="n mono">03</span><span class="ttl"><a href="https://wei-go.fr" target="_blank" rel="noopener">WEI &amp; GO<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Refonte de site</span><span class="yr mono">2026</span></li>
+          <li class="work-row"><span class="n mono">04</span><span class="ttl"><a href="https://www.behance.net/gallery/227402211/QUASAR-Application-ducative" target="_blank" rel="noopener">QUASAR<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Application éducative</span><span class="yr mono">2025</span></li>
+          <li class="work-row"><span class="n mono">05</span><span class="ttl"><a href="https://lez-go.fr" target="_blank" rel="noopener">LEZGO<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Site vitrine et logo</span><span class="yr mono">2025</span></li>
+          <li class="work-row"><span class="n mono">06</span><span class="ttl"><a href="https://www.behance.net/gallery/242417537/DIGITAL-CAMPAIGN-ONE-PIECE-S2" target="_blank" rel="noopener">ONE PIECE S2<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Campagne digitale</span><span class="yr mono">2026</span></li>
+          <li class="work-row"><span class="n mono">07</span><span class="ttl"><a href="https://du-logo-a-la-scene.vercel.app" target="_blank" rel="noopener">Du logo à la scène<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Livre blanc en ligne</span><span class="yr mono">2026</span></li>
+          <li class="work-row"><span class="n mono">08</span><span class="ttl"><a href="https://www.behance.net/gallery/226161957/LCO-League-of-Legends-Championship-Overseas" target="_blank" rel="noopener">LCO<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind mono">Identité visuelle esport</span><span class="yr mono">2025</span></li>
         </ol>
       </noscript>
     </div>
-    <div class="peek" aria-hidden="true"><div class="peek-in"></div></div>
   </section>
 
   <!-- MÉTHODE -->
@@ -197,89 +200,14 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
     <div class="wrap">
       <header class="sec-head grid12">
         <p class="eyebrow mono reveal"><b>02</b> Méthode</p>
-        <h2 class="sec-title">Un composant,<br>deux langues</h2>
-        <p class="sec-note reveal">Mon expérience en développement nourrit ma façon de concevoir dans Figma : composants réutilisables, états et passage à l’intégration. Cette démonstration interactive illustre ce lien avec un bouton de réservation, en écho aux parcours de voyage de WEI &amp; GO.<span class="no-print"> Essayez :</span></p>
+        <h2 class="sec-title">Essayer avant<br>de dessiner</h2>
+        <p class="sec-note reveal">Une IA ne se maquette pas tout à fait : si on lui pose deux fois la même question, elle ne répondra pas de la même façon. Alors je la fais d’abord travailler sur de vraies données, je dessine ensuite, et je code ce qu’une maquette ne sait pas montrer.</p>
       </header>
 
-      <div class="lab reveal" data-spec="Playground · 3 panneaux · gap 1px">
-        <div class="lab-panel lab-props">
-          <div class="lab-head">
-            <h3 class="lab-label mono">Propriétés</h3>
-            <button class="lab-reset mono" type="button">Réinitialiser</button>
-          </div>
-          <!-- un libellé par curseur ; la valeur visible est doublée par aria-valuetext (main.js) -->
-          <div class="field"><label for="lab-radius">Rayon</label><input id="lab-radius" type="range" min="0" max="32" value="10" data-token="radius"><output for="lab-radius" aria-hidden="true">10</output></div>
-          <div class="field"><label for="lab-padx">Padding X</label><input id="lab-padx" type="range" min="12" max="48" value="26" data-token="padx"><output for="lab-padx" aria-hidden="true">26</output></div>
-          <div class="field"><label for="lab-weight">Graisse</label><input id="lab-weight" type="range" min="300" max="900" step="50" value="650" data-token="weight"><output for="lab-weight" aria-hidden="true">650</output></div>
-          <div class="field"><label for="lab-wdth">Chasse</label><input id="lab-wdth" type="range" min="75" max="140" value="100" data-token="wdth"><output for="lab-wdth" aria-hidden="true">100</output></div>
-          <div class="field field--seg">
-            <span id="lab-fill">Fond</span>
-            <div class="swatches" role="radiogroup" aria-labelledby="lab-fill">
-              <span class="sw-ring" aria-hidden="true"></span>
-              <button type="button" role="radio" aria-checked="true" tabindex="0" aria-label="Encre" data-fill="ink"></button>
-              <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="Bleu" data-fill="accent"></button>
-              <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="Marine" data-fill="navy"></button>
-              <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="Contour" data-fill="outline"></button>
-              <span class="sw-name" aria-hidden="true">Encre</span>
-            </div>
-          </div>
-          <div class="field field--seg">
-            <span>État</span>
-            <div class="seg" role="radiogroup" aria-label="État du bouton" style="--n:4">
-              <span class="seg-ind" aria-hidden="true"></span>
-              <button type="button" role="radio" aria-checked="true" tabindex="0" data-state="default">Défaut</button>
-              <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="hover">Survol</button>
-              <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="focus">Focus</button>
-              <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="disabled">Inactif</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="lab-panel lab-stage">
-          <h3 class="lab-label mono"><span class="sr-only">Aperçu : </span>Canvas · 100%</h3>
-          <div class="stage">
-            <span class="stage-frame mono" id="demo-frame">Button/Primary</span><span class="sr-only" id="demo-note">Aperçu du composant, sans action</span>
-            <button class="demo-btn" type="button" aria-describedby="demo-frame demo-note">Réserver le séjour <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-            <p class="contrast mono" aria-live="polite"></p>
-          </div>
-        </div>
-
-        <!-- code généré en trois formats ; replié sous 760 px (main.js) -->
-        <div class="lab-panel lab-code">
-          <details class="lab-details" open>
-            <summary class="mono">Voir le code généré</summary>
-            <div class="lab-head">
-              <div class="seg seg--tabs mono" role="tablist" aria-label="Format du code" style="--n:3">
-                <span class="seg-ind" aria-hidden="true"></span>
-                <button type="button" role="tab" id="tab-css" aria-selected="true" aria-controls="lab-out" tabindex="0" data-fmt="css">CSS</button>
-                <button type="button" role="tab" id="tab-json" aria-selected="false" aria-controls="lab-out" tabindex="-1" data-fmt="json">JSON</button>
-                <button type="button" role="tab" id="tab-tw" aria-selected="false" aria-controls="lab-out" tabindex="-1" data-fmt="tw">Tailwind</button>
-              </div>
-              <button class="lab-copy mono" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-copy" d="M9 9h11v11H9zM5 15H4V4h11v1"/><path class="i-check" pathLength="1" d="M4 12.5 9.5 18 20 6.5"/></svg><span class="lab-copy-lbl">Copier</span><span class="sr-only"> le code</span></button>
-              <span class="sr-only" aria-live="polite"></span>
-            </div>
-<pre class="mono" id="lab-out" role="tabpanel" aria-labelledby="tab-css" tabindex="0" data-lenis-prevent><code><span class="c">/* généré depuis les propriétés */</span>
-.btn-primary {
-  --radius: <b>10px</b>;
-  --pad-x: <b>26px</b>;
-  font-weight: <b>650</b>;
-  font-stretch: <b>100%</b>;
-  border-radius: var(--radius);
-  padding: 0 var(--pad-x);
-  background: <b>var(--ink)</b>;
-  color: <b>var(--paper)</b>;
-}</code></pre>
-          </details>
-        </div>
-      </div>
-
-      <div class="method-intro grid12">
-        <p class="method-note reveal">Je prototype dans Figma, puis dans le code dès qu’une interaction doit être éprouvée en conditions réelles. L’intégration, je la fais moi-même, sur WordPress, Lovable ou Next.js, pour que le produit livré reste fidèle à ce qui a été conçu. Avant le style, c’est l’usage qui décide. Où, quand et dans quel état d’esprit on utilise l’interface fixe sa densité, la taille des cibles et le nombre d’étapes. Trois cas tirés des projets :</p>
-      </div>
       <ol class="contexts">
-        <li class="grid12 reveal"><span class="mono">Mobile</span><p>Un BDE demande un devis entre deux cours, depuis son téléphone. Deux actions dès l’accueil, un formulaire direct, et la suite annoncée avant qu’on se la demande.</p><button type="button" data-case="wei" aria-label="WEI &amp; GO, ouvrir la fiche">WEI &amp; GO <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
-        <li class="grid12 reveal" style="--d:80ms"><span class="mono">Lecture</span><p>Vingt-cinq minutes de lecture au scroll. Le rythme et la hiérarchie font le travail, pour qu’on ne perde jamais le fil.</p><button type="button" data-case="livre-blanc" aria-label="Du logo à la scène, ouvrir la fiche">Du logo à la scène <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
-        <li class="grid12 reveal" style="--d:160ms"><span class="mono">Jeu</span><p>Des mini-jeux, de l’accueil à l’écran de fin. Chaque écran doit se comprendre d’un coup d’œil et donner envie de passer au suivant, pour faire avancer tout un équipage.</p><button type="button" data-case="one-piece" aria-label="ONE PIECE S2, ouvrir la fiche">ONE PIECE S2 <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
+        <li class="grid12 reveal"><span class="mono">Vraies données</span><p>J’ai testé le modèle sur 11 de mes propres annonces. Il lit très bien les marques et les tailles, mais il se trompe 4 fois sur 11 sur l’état du vêtement. Doublure ne devine donc pas l’état : elle pose la question au vendeur.</p><button type="button" data-case="doublure" aria-label="Doublure, ouvrir la fiche">Doublure <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
+        <li class="grid12 reveal" style="--d:70ms"><span class="mono">Prototype en code</span><p>Veto n’est pas resté une maquette : son premier arrêt fonctionne sur mon ordinateur, avec ma vraie chaîne de vidéos. Il lit ce que les agents écrivent et leur transmet mon choix. Un outil qui fonctionne soulève des questions qu’une maquette laisse de côté.</p><button type="button" data-case="veto" aria-label="Veto, ouvrir la fiche">Veto <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
+        <li class="grid12 reveal" style="--d:120ms"><span class="mono">Site livré</span><p>J’ai prototypé ce site dans Lovable, puis je l’ai intégré avec Claude Code, et il est en ligne aujourd’hui. J’intègre moi-même, accessibilité comprise : comme ça, le site livré reste fidèle à ce que j’ai dessiné.</p><button type="button" data-case="wei" aria-label="WEI &amp; GO, ouvrir la fiche">WEI &amp; GO <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
       </ol>
     </div>
   </section>
@@ -290,7 +218,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
       <header class="sec-head grid12">
         <p class="eyebrow mono reveal"><b>03</b> Parcours</p>
         <h2 class="sec-title">De La Réunion<br>à Bordeaux</h2>
-        <p class="sec-note reveal">De La Réunion à Bordeaux, mon parcours m’a mené de la communication au design d’interfaces. Mes expériences en entreprise m’ont permis de concevoir des parcours, de créer des design systems et d’intégrer des sites web. Aujourd’hui, je souhaite mettre ces compétences au service d’une équipe en CDI.</p>
+        <p class="sec-note reveal">J’ai commencé à La Réunion, par les jeux vidéo, le code et la communication. Puis j’ai fait 9 250 km pour apprendre le design d’interfaces à Bordeaux. En entreprise, j’ai conçu des parcours, monté des design systems et intégré des sites. Pour la suite, je cherche un CDI.</p>
       </header>
 
       <div class="path-grid grid12">
@@ -304,10 +232,10 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
         <div class="timeline">
           <span class="rail" aria-hidden="true"><span></span></span>
           <ol>
-          <li class="reveal"><time class="mono" datetime="2021"><span>2021</span></time><div><h3>Préparation aux métiers du digital</h3><p>Mission Locale, La Réunion. Le point de départ : les nouvelles technos et les jeux vidéo.</p></div><span class="tag mono">Formation</span></li>
-          <li class="reveal"><time class="mono" datetime="2022"><span>2022</span></time><div><h3>BTS développement web</h3><p>Simplon, pour apprendre les langages du code.</p></div><span class="tag mono">Formation</span></li>
+          <li class="reveal"><time class="mono" datetime="2021"><span>2021</span></time><div><h3>Préparation aux métiers du digital</h3><p>Mission Locale, La Réunion. C’est là que tout a commencé, avec les nouvelles technologies et les jeux vidéo.</p></div><span class="tag mono">Formation</span></li>
+          <li class="reveal"><time class="mono" datetime="2022"><span>2022</span></time><div><h3>BTS développement web</h3><p>Chez Simplon, pour apprendre à coder.</p></div><span class="tag mono">Formation</span></li>
           <li class="reveal"><time class="mono" datetime="2022-12"><span>déc. 2022</span><span class="sr-only"> à </span><span>sept. 2023</span></time><div><h3>Chargé de communication, Kalico System</h3><p>Maquettes Figma et intégration WordPress, contenus <span lang="en">social media</span>, reels et publicités print. En parallèle du bachelor chef de projet digital (Digital Campus).</p></div><span class="tag mono">Alternance</span></li>
-          <li class="reveal"><time class="mono" datetime="2023-09"><span>sept. 2023</span><span class="sr-only"> à </span><span>juil. 2024</span></time><div><h3>Master 1 direction artistique</h3><p>Crealise Réunion, Digital College. Encore trop tourné marketing pour ce que je voulais faire.</p></div><span class="tag mono">Formation</span></li>
+          <li class="reveal"><time class="mono" datetime="2023-09"><span>sept. 2023</span><span class="sr-only"> à </span><span>juil. 2024</span></time><div><h3>Master 1 direction artistique</h3><p>Crealise Réunion, Digital College. Une formation surtout tournée vers le marketing, qui m’a donné envie d’aller vers le design d’interfaces.</p></div><span class="tag mono">Formation</span></li>
           <li class="reveal"><time class="mono" datetime="2024-01"><span>janv. 2024</span><span class="sr-only"> à </span><span>août 2024</span></time><div><h3>Assistant en direction artistique, Livingstone</h3><p>Campagne réseaux sociaux des écoles de la CCI Réunion. Visuels Photoshop, templates vidéo et montages Premiere Pro.</p></div><span class="tag mono">Alternance</span></li>
           <li class="reveal is-move"><time class="mono" datetime="2024-09"><span>sept. 2024</span></time><div><h3>Départ pour Bordeaux</h3><p>Mastère Digital Design &amp; Creative Technologies à l’ESD Bordeaux, de 2024 à 2026.</p></div><span class="tag mono">9 250 km</span></li>
           <li class="reveal"><time class="mono" datetime="2024-11"><span>nov. 2024</span><span class="sr-only"> à </span><span>sept. 2025</span></time><div><h3>UI/UX designer &amp; intégrateur web, Startec Energy</h3><p>Refonte du site Neogy et création d’un design system, maquettes de <span lang="en">landing pages</span>, intégration et gestion des sites sur WordPress.</p></div><span class="tag mono">Alternance</span></li>
@@ -322,8 +250,8 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
         <dl class="kit-table">
           <div class="reveal" style="--d:0ms"><dt class="mono">Compétences</dt><dd>UI/UX web et responsive, design systems et composants réutilisables, accessibilité web (WCAG, RGAA), maquettes et prototypes, agents IA et automatisation, identité visuelle et branding</dd></div>
           <div class="reveal" style="--d:60ms"><dt class="mono">Design</dt><dd>Figma, Photoshop, Illustrator, InDesign, Premiere Pro</dd></div>
-          <div class="reveal" style="--d:120ms"><dt class="mono">Prototypage et web</dt><dd>Figma (prototypes interactifs), Lovable, Cursor, Windsurf, VS Code, WordPress</dd></div>
-          <div class="reveal" style="--d:180ms"><dt class="mono">IA et automatisation</dt><dd>Claude Code, Muse, ChatGPT, n8n</dd></div>
+          <div class="reveal" style="--d:120ms"><dt class="mono">Prototypage et web</dt><dd>Figma (prototypes interactifs), Lovable, HTML, CSS, JavaScript, React, WordPress</dd></div>
+          <div class="reveal" style="--d:180ms"><dt class="mono">IA et automatisation</dt><dd>Claude Code, n8n</dd></div>
           <div class="reveal" style="--d:240ms"><dt class="mono">Langues</dt><dd>Français natif, anglais B2</dd></div>
         </dl>
       </div>
@@ -334,7 +262,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
   <section class="contact" id="contact">
     <div class="wrap">
       <p class="eyebrow mono reveal"><b>04</b> Contact</p>
-      <h2 class="contact-kicker reveal">Basé à Bordeaux, je recherche un CDI en product design. Je souhaite m’installer à Paris par la suite.</h2>
+      <h2 class="contact-kicker reveal">Je cherche un CDI en product design, à Bordeaux pour l’instant, puis à Paris.</h2>
       <p class="contact-avail mono reveal">Disponibilité : <span>À la recherche d’un CDI</span></p>
       <!-- Contact direct ; le bouton Copier reste disponible à côté de l’adresse. -->
       <button class="mail" type="button" data-mail="quentinlouis97400@gmail.com" data-spec="CTA · ouvre la messagerie" aria-label="Écrivez-moi : écrire à quentinlouis97400@gmail.com">
@@ -358,7 +286,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
 
 <footer class="foot">
   <div class="wrap foot-in mono">
-    <span>Composé en Anybody et Martian Mono. HTML, CSS et JavaScript, sans framework. Bordeaux, 2026.</span>
+    <span>Composé en Anybody et Martian Mono, codé en HTML, CSS et JavaScript, sans framework. Bordeaux, 2026.</span>
     <button class="foot-keys only-fine" type="button" aria-haspopup="dialog" aria-controls="keys" aria-expanded="false">Raccourcis clavier <kbd>?</kbd></button>
     <!-- Raccourcis clavier (touche ? ou bouton du pied de page, souris seulement) :
          seulement ceux qui marchent. L’interrupteur coupe les raccourcis à une touche
@@ -422,7 +350,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
 <span class="sr-only ip-live" aria-live="polite"></span>
 
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="projects.js?v=20261216e"></script>
-<script src="main.js?v=20261216e"></script>
+<script src="projects.js?v=20261221t"></script>
+<script src="main.js?v=20261221t"></script>
 </body>
 </html>
