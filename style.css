@@ -302,6 +302,7 @@ html:not(.js) .topbar::before { opacity: 1; }
   display: inline-grid; place-items: center;
   border-radius: var(--r-xs); background: var(--paper-2); color: var(--ink-2);
 }
+.inspect-btn kbd { border-radius: 50%; }   /* ronde, même centre que le bout de la pilule : un carré en dépassait la courbe */
 .inspect-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .inspect-btn[aria-pressed="true"] .dot { background: #fff; border-color: #fff; }
 .inspect-btn[aria-pressed="true"] kbd { background: rgba(255,255,255,.18); color: #fff; }   /* 4,88:1, même voile que la pastille au doigt */
