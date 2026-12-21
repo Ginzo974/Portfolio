@@ -74,7 +74,7 @@ with sync_playwright() as p:
                   q('meta[property="og:image"]').content, ld.jobTitle, ld.url, q('.status').textContent.trim(), q('.sec-title').textContent.trim()]; })()""")
         want = ['brand', 'Quentin Louis, UI/UX & Brand Designer', 'https://portfolio-quentin-louis.vercel.app/brand/', 'https://portfolio-quentin-louis.vercel.app/brand/',
                 'https://portfolio-quentin-louis.vercel.app/assets/og-brand.jpg', 'UI/UX & Brand Designer', 'https://portfolio-quentin-louis.vercel.app/brand/',
-                'Recherche CDI · Bordeaux, mobilité Paris']
+                'Disponible en CDI · Bordeaux ou Paris']
         return r[:8] == want and 'Neuf projets' in r[8], r
     check('brand: edition, title, canonical, og, JSON-LD and hero status', head)
 

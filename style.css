@@ -5,6 +5,9 @@
 @font-face { font-family: "Anybody"; src: url("assets/fonts/anybody-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Martian Mono"; src: url("assets/fonts/martian-mono-latin.woff2") format("woff2"); font-weight: 300 700; font-stretch: 75% 112.5%; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Martian Mono"; src: url("assets/fonts/martian-mono-latin-ext.woff2") format("woff2"); font-weight: 300 700; font-stretch: 75% 112.5%; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* Texte de lecture : Archivo. Les accents d’Anybody ne font qu’un pixel à 19 px sur un écran classique ;
+   Anybody reste pour le nom, les titres et les boutons. size-adjust 102 % : un peu plus grande, sans allonger le premier écran */
+@font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; size-adjust: 102%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* ============ Tokens ============ */
 /* « × » (1080 × 1920) : celui d'Anybody est un petit carré à mi-hauteur qui se
@@ -114,6 +117,7 @@
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);
 
   --f-sans: "Anybody", ui-sans-serif, system-ui, sans-serif;
+  --f-text: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --f-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   color-scheme: dark;
 }
@@ -142,7 +146,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--f-sans);
+  font-family: var(--f-text);
   font-size: var(--t-body);
   line-height: 1.5;
   font-variation-settings: "wdth" 100;
@@ -155,6 +159,10 @@ img { display: block; max-width: 100%; height: auto; }
 picture { display: contents; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+/* Anybody pour ce qui se voit de loin (nom, titres, boutons) ; le texte de lecture garde Archivo, hérité du body */
+h1, h2, h3, h4, h5, h6, dt, button { font-family: var(--f-sans); }
+.brand, .btn, .ttl, .more-ttl, .g-say, .g-head { font-family: var(--f-sans); }
+.card-summary { font-family: var(--f-text); }
 /* code : la police mono du site (sinon la monospace du système, et sa taille réduite) */
 code { font: inherit; }
 pre, kbd, samp { font-family: inherit; font-size: inherit; }
@@ -264,7 +272,18 @@ html:not(.js) .topbar::before { opacity: 1; }
 .is-scrolled .progress { opacity: 1; }
 .topbar-in { position: relative; height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
 .brand { justify-self: start; display: inline-flex; align-items: center; gap: var(--s-2); white-space: nowrap; font-weight: 780; font-size: var(--t-ui); letter-spacing: -.01em; font-variation-settings: "wdth" 112; }
-.brand-mark { width: 22px; height: 22px; border-radius: calc(var(--r-sm) - 2px); background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 780; font-variation-settings: "wdth" 120; transition: transform var(--dur-3) var(--ease); }
+.brand-logo { display: block; height: 22px; width: auto; color: var(--ink); }   /* le logotype : « quentinlouis », 22 px de haut */
+.brand-cursor { fill: var(--accent); }
+/* avant l’entrée du nom, le logotype attend d’être tapé (is-named arrive aussi en mouvement réduit et en secours) */
+html.js:not(.is-named) .brand-logo path { opacity: 0; }
+/* survol : le curseur clignote deux fois, comme un champ qui attend qu’on écrive */
+@keyframes caret-blink { 0%, 50%, 100% { opacity: 1; } 25%, 75% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .brand:focus-visible .brand-cursor { animation: caret-blink 1.1s steps(1, end); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brand:hover .brand-cursor { animation: caret-blink 1.1s steps(1, end); }
+}
 
 .nav { position: relative; display: flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); }
 /* liens en liste (RGAA 9.3) : la liste reprend la rangée et l'écart de la barre */
@@ -321,7 +340,6 @@ html:not(.js) .topbar::before { opacity: 1; }
 .theme-btn { width: var(--h-s); height: var(--h-s); border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: border-color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
 .theme-btn span { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); border: 1.5px solid var(--ink); transition: transform var(--dur-3) var(--ease-in-out); }
 @media (hover: hover) {
-  .brand:hover .brand-mark { transform: rotate(-90deg); }
   .nav a:hover { color: var(--ink); }
   .inspect-btn:hover, .theme-btn:hover { border-color: var(--ink-4); }
   .theme-btn:hover span { transform: rotate(180deg); }
@@ -435,18 +453,6 @@ html:not(.js) .topbar::before { opacity: 1; }
 }
 .js .name-photo img { --ps: 1.12; }
 .is-named .name-photo img { --ps: 1; transition: transform 1.6s var(--ease) var(--dur-2); }
-.name-photo-tag {
-  position: absolute; left: .7rem; bottom: .6rem;
-  display: inline-flex; align-items: center; height: var(--h-xs);
-  font-size: var(--mono-xs); line-height: 1; color: #14244d; letter-spacing: -.01em; text-transform: none; font-weight: 500;
-  padding: 0 var(--s-2); border-radius: var(--r-pill); background: rgba(255,255,255,.72);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-}
-
-/* bandeau bas (téléphone à l'horizontale) : l'étiquette cacherait le visage */
-@container (max-height: 80px) {
-  .name-photo-tag { display: none; }
-}
 
 .meta-clocks { display: inline-flex; gap: var(--s-2); align-items: baseline; }
 .meta-clocks b { font-weight: 500; color: var(--ink); }
@@ -467,7 +473,7 @@ html:not(.js) .topbar::before { opacity: 1; }
   line-height: 1.25;
   letter-spacing: 0;
   font-weight: 400;
-  font-variation-settings: "wdth" 96;
+  font-variation-settings: "wdth" 100;   /* Archivo : pleine largeur, déjà plus étroite qu’Anybody */
   max-width: 31em;   /* 7 colonnes, 70 signes par ligne au plus (1440 px et plus larges) */
   text-wrap: pretty;
 }
@@ -521,7 +527,7 @@ main > section { position: relative; }
 }
 .sec-note {
   grid-column: 9 / -1; padding-bottom: .5em;   /* .5em : ligne de base côte à côte avec le titre */
-  font-family: var(--f-sans); font-size: var(--t-intro); line-height: 1.45; font-weight: 400;
+  font-family: var(--f-text); font-size: var(--t-intro); line-height: 1.45; font-weight: 400;
   font-variation-settings: "wdth" 100; letter-spacing: 0;
   color: var(--ink-2); max-width: none;
   text-wrap: balance;   /* calée sur la grille : des lignes de longueur égale, jamais un mot seul */
@@ -806,7 +812,7 @@ html:has(> body.no-scroll) { background-color: color-mix(in srgb, var(--paper) 4
 .frame-size { right: 0; top: 100%; margin-top: var(--s-2); }
 /* pitch sur les colonnes 4 à 11 : l'alignement éditorial ne bouge pas d'une fiche à l'autre */
 .case-intro { margin-top: var(--block); }
-.case-intro .pitch { grid-column: 4 / span 8; font-size: var(--t-lead); line-height: 1.25; letter-spacing: -.015em; text-wrap: pretty; }
+.case-intro .pitch { grid-column: 4 / span 8; font-size: var(--t-lead); line-height: 1.25; letter-spacing: -.005em; text-wrap: pretty; }
 .case-cols { margin-top: var(--block); row-gap: var(--gap-group); }
 .case-cols section { grid-column: span 4; padding-top: var(--gap-row); border-top: 1px solid var(--line); }
 .case-cols--2 section, .case-cols--4 section { grid-column: span 6; }
@@ -829,7 +835,7 @@ html:has(> body.no-scroll) { background-color: color-mix(in srgb, var(--paper) 4
 .g-aside .g-row { grid-column: 1 / span 7; }
 .g-aside figcaption { grid-column: 9 / span 4; margin: 0; }
 .g-aside .g-cap { display: block; color: var(--ink-3); }
-.g-aside .g-txt { display: block; margin-top: var(--s-3); font-family: var(--f-sans); font-size: var(--t-intro); line-height: 1.45; letter-spacing: 0; color: var(--ink-2); text-wrap: pretty; }
+.g-aside .g-txt { display: block; margin-top: var(--s-3); font-family: var(--f-text); font-size: var(--t-intro); line-height: 1.45; letter-spacing: 0; color: var(--ink-2); text-wrap: pretty; }
 /* titres de chapitre : taille de la liste, chasse liée au scroll comme les titres de section */
 .g-head {
   grid-column: 1 / -1; margin: var(--gap-group) 0 calc(var(--s-5) - var(--gap-group));   /* 24 px jusqu'à la figure qui suit */
@@ -1196,7 +1202,7 @@ html:not(.js):not(.booted) .mail { cursor: default; }
   right: calc((100% - min(100%, var(--max))) / 2 + var(--pad-r));
   width: min(320px, calc(100% - 32px));
   padding: var(--s-3) var(--s-4) var(--s-2);
-  font-family: var(--f-sans); font-size: var(--t-body); line-height: 1.5; letter-spacing: normal; font-variation-settings: "wdth" 100; color: var(--ink);
+  font-family: var(--f-text); font-size: var(--t-body); line-height: 1.5; letter-spacing: normal; font-variation-settings: "wdth" 100; color: var(--ink);
   background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--r-md);
   box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .45);
   transform-origin: top right;
@@ -1529,13 +1535,12 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
   .hero .live { position: relative; z-index: 1; }
   /* infos du recruteur lisibles au doigt : statut 13 px, adresse 14 px, réponses 16 px */
   .status { font-size: 13px; }
-  .status-lead { display: none; }   /* « CDI · Bordeaux, mobilité Paris » tient sur une ligne */
+  .status-lead { display: none; }   /* « CDI · Bordeaux ou Paris » tient sur une ligne */
   .mail-addr { font-size: 14px; }
   /* l'adresse garde sa ligne ; « Copier » passe dessous s'il manque de place (320 px),
      24 px plus bas : les zones de 44 px de l'adresse et du bouton ne se touchent pas */
   .mail-line { flex-wrap: wrap; row-gap: var(--s-5); }
   .hero-meta { flex-direction: column; gap: var(--s-1); }
-  .name-photo-tag { display: none; }
   .brief { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--col-gap); }
   .brief-cell { grid-column: auto; }
   .brief-cell:first-child { grid-column: 1 / -1; }
@@ -1801,7 +1806,7 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
    le nom reste sur une ligne, un peu plus étroit ; zones de 40 × 44 px pour
    que deux voisines ne se chevauchent pas avec un écart de 8 px */
 @media (max-width: 359px) {
-  .brand { font-size: 14px; font-variation-settings: "wdth" 96; }   /* aussi à la souris (zoom à 400 %) */
+  .brand-logo { height: 20px; }   /* aussi à la souris (zoom à 400 %) */
 }
 @media (max-width: 359px) and (hover: none) {
   .tools { gap: var(--s-2); }
@@ -1894,7 +1899,7 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
   .topbar, .dock, .grid-overlay, .ruler, .probe, .spec-layer, .sel-box,
   .inspect-panel, .inspect-chip, .toast, .skip, .theme-btn, .inspect-btn, .keys,
   .case, .lab-props, .lab-stage, .cameo, .contexts button svg, .cta-row, .meta-clocks, .no-print,
-  .name-photo-tag, .work-row::before, .work-row .yr svg, .lab-code .lab-head,
+  .work-row::before, .work-row .yr svg, .lab-code .lab-head,
   .lab-details > summary, .cv-card, .rail, .timeline li::before, .mail, .mail-copy,
   .mail-hint, .foot, .live a > span, .links a > span, .live a > .ic, .links a > .ic,
   .links li:has(a[href^="mailto:"]), .links li:has(a[href$=".pdf"]) { display: none !important; }

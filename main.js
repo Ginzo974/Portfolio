@@ -2462,6 +2462,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     if (!fontIn) refit();
     root.classList.add('is-named');
     if (reduce || deepLink) { quietUntil = 0; return; }
+    typeLogo();
     // entrée en largeur, seulement si la vraie police est affichée. Téléphone modeste
     // (au doigt, 4 cœurs ou moins) : plus courte, toutes les lettres ensemble
     if (fontIn) {
@@ -2474,6 +2475,31 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     // tactile : un balayage pour montrer que le nom réagit au doigt
     if (!fine) setTimeout(sweep, 1500);
     setTimeout(cameo, 1500);
+  }
+
+  /* logotype tapé à la machine, avec l’entrée du nom : les lettres arrivent une à une, à un rythme
+     irrégulier (pause entre « quentin » et « louis »), le curseur bleu saute derrière chacune,
+     puis clignote deux fois et reste. Lien cliquable tout du long ; rien en mouvement réduit */
+  function typeLogo() {
+    const svg = $('.brand-logo');
+    if (!svg || !svg.animate) return;
+    const letters = [...svg.querySelectorAll('g path')], caret = $('.brand-cursor', svg);
+    if (!letters.length || !caret) return;
+    const right = l => { const b = l.getBBox(); return +(l.getAttribute('transform') || '').replace(/[^\d.]/g, '') + b.x + b.width; };
+    const cx = caret.getBBox().x, gap = cx - right(letters[letters.length - 1]);
+    const beats = [70, 62, 48, 66, 52, 40, 58, 150, 64, 46, 60, 54];   // écart avant chaque lettre (ms)
+    const t0 = 300;
+    let t = t0;
+    const times = letters.map((l, i) => (t += i ? beats[i % beats.length] : 0));
+    const end = times[times.length - 1], T = end + 1;
+    letters.forEach((l, i) => l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: 80 + times[i], fill: 'backwards' }));
+    const frames = [{ transform: `translateX(${-cx}px)`, offset: 0, easing: 'steps(1, end)' }];
+    letters.forEach((l, i) => frames.push({ transform: `translateX(${right(l) + gap - cx}px)`, offset: times[i] / T, easing: 'steps(1, end)' }));
+    frames.push({ transform: 'translateX(0px)', offset: 1 });
+    caret.animate(frames, { duration: T, delay: 80, fill: 'backwards' });
+    // deux clignotements, comme un curseur qui attend
+    caret.animate([{ opacity: 1, easing: 'steps(1, end)' }, { opacity: 0, easing: 'steps(1, end)' }, { opacity: 1, easing: 'steps(1, end)' }, { opacity: 0, easing: 'steps(1, end)' }, { opacity: 1 }],
+      { duration: 1100, delay: 80 + end + 260 });
   }
 
   // aperçu du mode Inspecter : une fois par session, page en haut, sans fiche ouverte

@@ -323,7 +323,7 @@ with sync_playwright() as p:
         d = m.evaluate("(() => { const s = getComputedStyle(document.activeElement); return [document.activeElement.className, s.outlineWidth, s.outlineColor]; })()")
         vt = m.evaluate("[...document.querySelectorAll('[data-token]')].map(i => i.getAttribute('aria-valuetext'))")
         c2.close()
-        ok = (not r['bad'] and r['rad'] == ['12px'] * 3 and r['sheet'] == '16px' and r['note'][0] == 'Anybody' and r['note'][1] >= 16
+        ok = (not r['bad'] and r['rad'] == ['12px'] * 3 and r['sheet'] == '16px' and r['note'][0] == 'Archivo' and r['note'][1] >= 16
               and 'demo-btn' in d[0] and d[1] == '2px' and not d[2].endswith(', 0)') and vt == ['10 px', '26 px', '650', '100 %'])
         return ok, f"text under 11px={r['bad'][:3]} radii={r['rad']} sheet={r['sheet']} note={r['note']} demo focus={d} valuetext={vt}"
     check('P3: tokens (radii, mono sizes, reading notes), brand demo-btn focus ring, slider valuetext', p3_tokens_focus)
@@ -436,7 +436,7 @@ with sync_playwright() as p:
         bad += [] if len(set(seen)) == 8 else ['case sheets opened: ' + str(seen)]
         ld = pg.evaluate("JSON.parse(document.querySelector('script[type=\"application/ld+json\"]').textContent)['@type']")
         meta = pg.evaluate("[document.querySelector('meta[property=\"og:image:width\"]')?.content, document.querySelector('meta[name=\"twitter:card\"]')?.content, document.querySelector('link[rel=icon]')?.getAttribute('href')]")
-        ok = not bad and ld == 'Person' and meta == ['1200', 'summary_large_image', 'assets/favicon-32.png'] and not pg.errs
+        ok = not bad and ld == 'Person' and meta == ['1200', 'summary_large_image', 'assets/favicon.svg'] and not pg.errs
         return ok, f'bad text={bad[:4]} ld={ld} meta={meta} errs={pg.errs[:2]}'
     check('P5: typography over page and case sheets, JSON-LD and share metadata', p5_text)
     ctx.close()
