@@ -42,7 +42,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="assets/quentin-band-1400.webp" imagesrcset="assets/quentin-band-800.webp 800w, assets/quentin-band-1400.webp 1400w" imagesizes="(max-width: 760px) 45vw, 48vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/vendor/lenis.css">
-<link rel="stylesheet" href="style.css?v=20261222g">
+<link rel="stylesheet" href="style.css?v=20261222l">
 <script>
 // JS actif : les états de départ des animations s'appliquent. Si main.js n'a pas fini de s'initialiser en 4 s,
 // ou si une erreur survient avant l'entrée du nom (is-named), tout s'affiche dans son état final,
@@ -173,7 +173,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
       <header class="sec-head grid12">
         <p class="eyebrow mono reveal"><b>01</b> Travaux</p>
         <h2 class="sec-title" data-spec="H2 · clamp(44px, 6.6vw, 112px) / .9">Quatre projets</h2>
-        <p class="sec-note reveal">On commence par deux prototypes d’IA : Veto, pour garder la main sur une équipe d’agents, et Doublure, pour vendre ses vêtements sans remplir de formulaire. Viennent ensuite un site livré pour un client et une application éducative.<span class="no-print"> Dans chaque fiche, je raconte le contexte, mes choix, et ce que j’ai abandonné en route.</span></p>
+        <p class="sec-note reveal">On commence par deux prototypes d’IA : Veto, où cinq agents m’aident à créer mes vidéos, et Doublure, pour vendre ses vêtements sans remplir de formulaire. Viennent ensuite un site livré pour un client et une application éducative.<span class="no-print"> Dans chaque fiche, je raconte le contexte, mes choix, et ce que j’ai abandonné en route.</span></p>
       </header>
 
       <div class="work-head mono" aria-hidden="true">
@@ -206,8 +206,8 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
       </header>
 
       <ol class="contexts">
-        <li class="grid12 reveal"><span class="mono">Vraies données</span><p>J’ai testé le modèle sur 11 de mes propres annonces. Il lit très bien les marques et les tailles, mais il se trompe 4 fois sur 11 sur l’état du vêtement. Doublure ne devine donc pas l’état : elle pose la question au vendeur.</p><button type="button" data-case="doublure" aria-label="Doublure, ouvrir la fiche">Doublure <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
-        <li class="grid12 reveal" style="--d:70ms"><span class="mono">Prototype en code</span><p>Veto n’est pas resté une maquette : son premier arrêt fonctionne sur mon ordinateur, avec ma vraie chaîne de vidéos. Il lit ce que les agents écrivent et leur transmet mon choix. Un outil qui fonctionne soulève des questions qu’une maquette laisse de côté.</p><button type="button" data-case="veto" aria-label="Veto, ouvrir la fiche">Veto <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
+        <li class="grid12 reveal"><span class="mono">Vraies données</span><p>J’ai testé le modèle sur 11 de mes propres annonces. Il lit très bien les marques et les tailles, et il a vu juste 7 fois sur 11 pour l’état du vêtement. Doublure remplit donc ce qui se lit sur les photos, et elle demande l’état au vendeur.</p><button type="button" data-case="doublure" aria-label="Doublure, ouvrir la fiche">Doublure <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
+        <li class="grid12 reveal" style="--d:70ms"><span class="mono">Prototype en code</span><p>Veto n’est pas resté une maquette : le choix des idées fonctionne déjà sur mon ordinateur, avec ma vraie chaîne de vidéos. Il lit ce que les agents écrivent et leur transmet ma réponse. Un outil qui fonctionne soulève des questions qu’une maquette laisse de côté.</p><button type="button" data-case="veto" aria-label="Veto, ouvrir la fiche">Veto <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
         <li class="grid12 reveal" style="--d:120ms"><span class="mono">Site livré</span><p>J’ai prototypé ce site dans Lovable, puis je l’ai intégré avec Claude Code, et il est en ligne aujourd’hui. J’intègre moi-même, accessibilité comprise : comme ça, le site livré reste fidèle à ce que j’ai dessiné.</p><button type="button" data-case="wei" aria-label="WEI &amp; GO, ouvrir la fiche">WEI &amp; GO <svg class="out" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
       </ol>
     </div>
@@ -351,7 +351,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
 <span class="sr-only ip-live" aria-live="polite"></span>
 
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="projects.js?v=20261222g"></script>
-<script src="main.js?v=20261222g"></script>
+<script src="projects.js?v=20261222l"></script>
+<script src="main.js?v=20261222l"></script>
 </body>
 </html>

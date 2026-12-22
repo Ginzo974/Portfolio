@@ -44,7 +44,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   const dirOf = p => `${ROOT}assets/projects/${p.id}/`;
   const srcsetOf = (p, m) => m.file ? `${dirOf(p)}${m.file} ${m.w}w` : m.widths.map(w => `${dirOf(p)}${m.src}-${w}.webp ${w}w`).join(', ');
   const srcOf = (p, m) => `${dirOf(p)}${m.file || m.src + '-' + m.widths[0] + '.webp'}`;
-  const fullSrc = (p, m) => `${dirOf(p)}${m.file || m.src + '-' + Math.max(...m.widths) + '.webp'}`;
+  const fullSrc = (p, m) => `${dirOf(p)}${m.video || m.file || m.src + '-' + Math.max(...m.widths) + '.webp'}`;
   // eager : le visuel du haut de la fiche, seul chargé tout de suite ; tout le reste attend le défilement
   const pic = (p, m, sizes, eager = false) => `<img src="${srcOf(p, m)}" srcset="${srcsetOf(p, m)}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${attr(m.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   // Une seule couverture par projet, réutilisée partout : grille, aperçu et suite.
@@ -443,6 +443,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     browser: '(max-width: 760px) calc(100vw - 64px), min(calc(100vw - 224px), 1100px)',
     'browser-pair': '(max-width: 760px) calc(100vw - 64px), min(calc(50vw - 56px), 800px)',
     steps: '(max-width: 760px) calc(100vw - 48px), (max-width: 1100px) calc(50vw - 40px), 24vw',
+    team: '(max-width: 1100px) 112px, 19vw',
     phones: '(max-width: 760px) 62vw, clamp(160px, 20vw, 300px)'
   };
   // fenêtre de navigateur et téléphone : cadres en CSS, sans faux contenu d'interface
@@ -457,7 +458,9 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     : `<div class="phone"><div class="phone-screen" style="--sb: ${m.sb || '#000'}; --sbt: ${sbInk(m.sb || '#000000')}">${PHONE_SB}${pic(p, m, sizes, eager)}</div></div>`;
   // image animée : son image fixe d'abord, l'animation seulement quand elle est à l'écran (animSet)
   const PLAY_IC = '<svg class="g-play-ic" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path class="i-pause" d="M2 1h2v8H2zM6 1h2v8H6z"/><path class="i-play" d="M2.5 1 9 5l-6.5 4z"/></svg>';
-  const media = (p, m, sizes, eager) => m.anim
+  // boucle vidéo muette, avec son bouton Pause / Lecture (WCAG 2.2.2) : fiche et galerie
+  const vidEl = (p, src, m, label, desc) => `<div class="vid${m.h > m.w ? ' vid--tall' : ''}${m.h > m.w * 1.4 ? ' vid--slim' : ''}"><video src="${dirOf(p)}${src}" poster="${dirOf(p)}${m.poster}" width="${m.w}" height="${m.h}" style="--ar: ${m.w} / ${m.h}" muted loop playsinline preload="none" ${desc}></video><button type="button" class="g-play vid-play is-paused">${PLAY_IC}<span class="g-play-lbl">Lecture</span><span class="sr-only"> : ${attr(label)}</span></button></div>`;
+  const media = (p, m, sizes, eager) => m.video ? vidEl(p, m.video, m, m.label, `aria-label="${attr(m.alt)}"`) : m.anim
     ? `<div class="g-anim" data-anim="${dirOf(p)}${m.anim}">${pic(p, m, sizes, eager)}<button type="button" class="g-play">${PLAY_IC}<span class="g-play-lbl">Pause</span><span class="sr-only"> : ${attr(m.label)}</span></button></div>`
     : pic(p, m, sizes, eager);
   function heroHTML(p) {
@@ -478,6 +481,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       if (g.say) return `<p class="g-say">${g.say}</p>`;
       if (g.brief) return `<dl class="g-brief">${g.brief.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
       if (g.steps) return `<ol class="g-steps">${g.steps.map(([t, d, m]) => `<li>${pic(p, m, SIZES.steps)}<h5>${t}</h5><p>${d}</p></li>`).join('')}</ol>`;
+      if (g.team) return `<ul class="g-team">${g.team.map(([t, d, m]) => `<li>${pic(p, m, SIZES.team)}<h5>${t}</h5><p>${d}</p></li>`).join('')}</ul>`;
       if (g.text && !g.layout) return `<div class="g-text">${g.text.map(t => `<p>${t}</p>`).join('')}</div>`;
       const L = g.layout, it = g.items;
       let body;
@@ -496,7 +500,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
      Rien n'est chargé avant qu'elle approche ; lecture seule si elle est à l'écran
      et sans mouvement réduit. Le texte est dans l'image : la légende le résume. */
   const videoHTML = p => { const v = p.video; return `<figure class="case-video" role="figure" aria-label="${attr(plain(v.caption))}">
-      <div class="vid"><video src="${dirOf(p)}${v.src}" poster="${dirOf(p)}${v.poster}" width="${v.w}" height="${v.h}" style="--ar: ${v.w} / ${v.h}" muted loop playsinline preload="none" aria-describedby="vid-desc"></video><button type="button" class="g-play vid-play is-paused">${PLAY_IC}<span class="g-play-lbl">Lecture</span><span class="sr-only"> de la vidéo du prototype</span></button></div>
+      ${vidEl(p, v.src, v, 'vidéo du prototype', 'aria-describedby="vid-desc"')}
       <figcaption class="mono">${v.caption}</figcaption><p class="sr-only" id="vid-desc">${v.desc}</p></figure>`; };
   // visuel du haut d'une fiche, chargé d'avance (survol ou focus d'une ligne, bloc « Projet suivant » en vue)
   const preloaded = new Set();
@@ -560,7 +564,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       animSet(e.target);
     }), { root: sheet, threshold: [0, .35] });
     $$('[data-anim]', caseBody).forEach(el => { animSet(el); animIO.observe(el); });
-    $$('.case-video video', caseBody).forEach(el => {
+    $$('.vid video', caseBody).forEach(el => {
       el._auto = !rmQ.matches; animIO.observe(el);
       const btn = el.nextElementSibling, sync = () => { btn.classList.toggle('is-paused', el.paused); $('.g-play-lbl', btn).textContent = el.paused ? 'Lecture' : 'Pause'; };
       el.addEventListener('play', sync); el.addEventListener('pause', sync);

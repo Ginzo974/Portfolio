@@ -6,69 +6,82 @@
 <title>Doublure, prototype, Quentin Louis</title>
 <meta name="description" content="Prototype interactif d’une app mobile : tes photos de vêtements deviennent des annonces Vinted, que tu vérifies avant de publier.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#fbfaf8">
+<meta name="theme-color" content="#d1121b">
 <link rel="icon" href="brand/Doublure-A-16px.svg">
 <link rel="apple-touch-icon" href="brand/Doublure-A-icone.svg">
 <link rel="preload" href="fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <main class="stage">
   <section class="notes" aria-label="À propos du prototype">
     <img class="brand-big" id="logo-notes" src="brand/Doublure-A-clair.svg" alt="Doublure" width="735" height="126">
-    <h1>Vends tes vêtements sur Vinted sans remplir un seul formulaire.</h1>
-    <p class="lead">Doublure est une app mobile. Tu lui donnes tes photos, elle écrit les annonces, tu les vérifies, et elle les publie sur ton compte Vinted.</p>
+    <h1>Vends tes vêtements sur Vinted sans remplir de formulaire.</h1>
+    <p class="lead">Tu donnes tes photos à Doublure. Elle écrit les annonces, te demande ce qu’elle ne peut pas savoir, et les publie sur ton compte Vinted.</p>
     <nav class="steps" aria-label="Aller à une étape">
-      <button data-step="start">Accueil</button><button data-step="drop">Les photos</button><button data-step="ask">Répondre</button><button data-step="sheet">Vérifier</button><button data-step="home">Publier</button>
+      <button data-step="start">Accueil</button><button data-step="pick">Photos</button><button data-step="check">Vérifier</button><button data-step="lot">Publier</button>
     </nav>
     <p class="fine">Concept personnel, non affilié à Vinted. Photos, textes et prix viennent de mes vraies annonces d’octobre 2026. La lecture des photos et la connexion à Vinted sont simulées.</p>
   </section>
   <div class="half"><div class="device"><div class="screen" id="screen">
     <div class="sb" aria-hidden="true"><svg viewBox="0 0 390 54"><text x="72" y="37" text-anchor="middle">9:41</text><rect class="isl" x="133" y="11" width="124" height="36" rx="18"/><rect x="290" y="32" width="3" height="4" rx=".8"/><rect x="294.6" y="30" width="3" height="6" rx=".8"/><rect x="299.2" y="27.500" width="3" height="8.500" rx=".8"/><rect x="303.8" y="25" width="3" height="11" rx=".8"/><path d="M322 36.400l-2.400-2.500a3.400 3.400 0 0 1 4.800 0z"/><path class="s" d="M317.300 31a6.700 6.700 0 0 1 9.400 0M314.500 28.100a10.700 10.700 0 0 1 15 0"/><rect class="b" x="336.500" y="25.500" width="24" height="12" rx="3.800"/><rect x="338.500" y="27.500" width="20" height="8" rx="2.200"/><rect class="c" x="362" y="29.500" width="1.600" height="4" rx=".8"/></svg></div>
 
+    <div class="views" id="views">
     <section class="view" id="v-start" aria-labelledby="t-start">
-      <div class="start-in">
-        <img class="logo" id="logo-app" src="brand/Doublure-A-clair.svg" alt="Doublure" width="735" height="126">
-        <h2 id="t-start"></h2><p class="lede" id="s-start"></p>
-        <div class="start-body" id="start-body"></div>
+      <img class="logo" id="logo-app" src="brand/Doublure-A-mono.svg" alt="Doublure" width="735" height="126">
+      <div class="pile" id="pile" aria-hidden="true"></div>
+      <div class="hello">
+        <h2 id="t-start">Tes photos deviennent des annonces Vinted.</h2>
+        <button class="btn white" id="b-add">Choisir mes photos</button>
+        <button class="btn-2" id="b-resume" hidden>Reprendre mes annonces</button>
+        <p class="fine" id="legal">Concept non affilié à Vinted. Lecture et connexion simulées.</p>
       </div>
-      <footer id="f-start"></footer>
     </section>
 
-    <section class="view" id="v-drop" aria-labelledby="t-drop">
-      <div class="top"><button class="back" id="b-drop-back" aria-label="Revenir à l’accueil"></button></div>
-      <header><h2 id="t-drop">13 photos choisies</h2><p id="s-drop">La première sert de repère. Doublure range les autres par vêtement.</p></header>
-      <div class="gal" id="gal" tabindex="0" role="group" aria-label="Les 13 photos choisies"></div>
-      <footer><button class="btn" id="b-sort">Écrire les annonces</button></footer>
+    <section class="view" id="v-lot" aria-labelledby="t-lot">
+      <div class="scroll" id="lot-scroll">
+        <div class="top"><button class="round" id="b-lot-back" aria-label="Revenir à l’accueil"></button><button class="txt" id="b-unpub" hidden>Retirer de Vinted</button></div>
+        <header><h2 id="t-lot"></h2><p id="s-lot" role="status"></p></header>
+        <ul class="grid" id="grid"></ul>
+      </div>
+      <footer id="f-lot"></footer>
     </section>
 
-    <section class="view" id="v-home" aria-labelledby="t-home">
-      <div class="top"><button class="back" id="b-home-back" aria-label="Revenir à l’accueil"></button></div>
-      <header><h2 id="t-home"></h2><p id="s-home" role="status"></p></header>
-      <div class="shelf" id="shelf"></div>
-      <footer id="f-home"></footer>
+    <section class="view" id="v-check" aria-labelledby="t-check">
+      <h2 class="sr" id="t-check">Vérifier les annonces</h2>
+      <div class="top"><button class="round" id="b-check-back" aria-label="Revenir aux annonces"></button><div class="seg" id="seg" role="group" aria-label="Choisir une annonce"></div><span class="nb" id="nb"></span></div>
+      <div class="pager" id="pager"></div>
+      <footer><button class="btn" id="b-ok"></button></footer>
     </section>
+    </div>
 
-    <section class="view" id="v-ask" aria-labelledby="t-ask">
-      <div class="proof" id="ask-proof"></div>
-      <button class="back on-photo" id="b-quit" aria-label="Revenir aux annonces"></button>
-      <div class="panel"><p class="who" id="ask-who"></p><h2 id="t-ask"></h2><p class="why" id="ask-why" role="status"></p><div class="opts" id="ask-opts" role="group" aria-labelledby="t-ask"></div><button class="btn" id="b-next" disabled></button></div>
+    <div class="scrim" id="scrim"></div>
+    <section class="sheet tall" id="sh-pick" role="dialog" aria-modal="true" aria-labelledby="t-pick" hidden>
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sh-top"><button class="txt" data-close>Annuler</button><h2 id="t-pick">Tes photos</h2><button class="txt" id="b-all"></button></div>
+      <p class="sh-lede" id="s-pick">Même en vrac, Doublure les range par vêtement.</p>
+      <div class="gal" id="gal" role="group" aria-label="Photos récentes"></div>
+      <footer><button class="btn" id="b-write"></button></footer>
     </section>
-
-    <section class="view" id="v-sheet" aria-labelledby="t-sheet">
-      <div class="top bar"><button class="back" id="b-back" aria-label="Revenir aux annonces"></button>
-        <div class="tabs" role="group" aria-label="Face de l’annonce"><button data-side="0">L’annonce</button><button data-side="1">La doublure</button></div></div>
-      <header><h2 id="t-sheet">Tout est bon&#8239;?</h2><p class="says" id="says" role="status"></p></header>
-      <div class="cloth" id="cloth"><div class="face out" id="out" data-cut></div><div class="face in" id="in" data-cut></div></div>
-      <footer><button class="btn" id="b-read"></button></footer>
+    <section class="sheet" id="sh-link" role="dialog" aria-modal="true" aria-labelledby="t-link" hidden>
+      <div class="grab" aria-hidden="true"></div>
+      <h2 id="t-link">Relie ton compte Vinted</h2>
+      <p class="sh-lede">Une seule fois. Doublure y publie les annonces que tu as validées, et rien d’autre.</p>
+      <ul class="sum" id="sum"></ul>
+      <footer><button class="btn" id="b-link">Relier et publier</button><button class="btn-2" data-close>Pas maintenant</button></footer>
     </section>
-
-    <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo en entier" hidden><img alt=""><button class="back close" id="b-viewer" aria-label="Fermer la photo"></button></div>
-    <canvas class="gl" id="flip-gl" aria-hidden="true"></canvas>
+    <section class="sheet" id="sh-off" role="alertdialog" aria-modal="true" aria-labelledby="t-off" hidden>
+      <div class="grab" aria-hidden="true"></div>
+      <h2 id="t-off"></h2>
+      <p class="sh-lede">Elles restent dans Doublure, avec tes corrections. Tu pourras les publier à nouveau.</p>
+      <footer><button class="btn red" id="b-off">Retirer de Vinted</button><button class="btn-2" data-close>Les laisser en ligne</button></footer>
+    </section>
+    <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo en entier" hidden><img alt=""><button class="round" id="b-viewer" aria-label="Fermer la photo"></button></div>
+    <div class="fly" id="fly" aria-hidden="true"></div>
     <div class="bar-home" aria-hidden="true"></div>
   </div></div></div>
 </main>
 <noscript><p style="padding:24px">Ce prototype a besoin de JavaScript.</p></noscript>
-<script type="module" src="app.js?v=12"></script>
+<script type="module" src="app.js?v=23"></script>
 </body>
 </html>

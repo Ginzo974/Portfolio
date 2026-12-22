@@ -2044,6 +2044,12 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
 .g-steps h5 { margin: 18px 0 0; font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
 .g-steps h5::before { content: counter(etape) ". "; }
 .g-steps p { margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: var(--ink-2); max-width: 30ch; text-wrap: pretty; }
+/* l’équipe : une pièce, un nom, un métier */
+.g-team { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-5) clamp(12px, 1.4vw, 24px); }
+.g-team img { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+.g-team h5 { margin: 18px 0 0; font-family: var(--f-sans); font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.g-team p { margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+@media (max-width: 1100px) { .g-team { grid-template-columns: 1fr; gap: var(--s-4); } .g-team li { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 20px; align-content: center; } .g-team img { grid-row: 1 / span 2; } .g-team h5 { margin: 0; align-self: end; } .g-team p { margin-top: 4px; max-width: 56ch; } }
 @media (max-width: 1100px) { .g-brief { grid-template-columns: 1fr; } .g-brief dd { max-width: 62ch; } .g-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .g-steps { grid-template-columns: 1fr; } }
 .g-details { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: var(--mono-xs); }
@@ -2128,7 +2134,12 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
   display: block; max-width: 100%; max-height: min(82vh, 900px); width: auto; height: auto; aspect-ratio: var(--ar);
   border-radius: var(--r-md); background: var(--paper-2);
 }
-.case-video .vid { position: relative; max-width: 100%; }
+.vid { position: relative; max-width: 100%; }
 .case-video .vid video { max-width: 100%; }
+.g-row .vid video { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); border-radius: var(--r-md); background: var(--paper-2); }
+/* le bouton passe sous la vidéo : posé dessus, il cacherait la légende */
+.vid .g-play { position: relative; inset: auto; margin-top: 12px; }
+.g-row .vid--tall { max-width: 540px; margin-inline: auto; }
+.g-row .vid--slim { max-width: 380px; }
 .case-video figcaption { margin-top: var(--s-2); font-size: var(--mono-xs); color: var(--ink-3); letter-spacing: -.01em; }
 @media print { .feat, .case-video, .more-row .ic { display: none; } }

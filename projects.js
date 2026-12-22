@@ -5,10 +5,11 @@
    Galerie : groupes { layout, head?, caption?, items } ; layout vaut full, pair,
    inset, aside, browser, browser-pair ou phones (main.js, gallery()) ;
    { text: [paragraphes] }, { say } (une phrase en grand), { brief: [[titre, texte]] }
-   (l’essentiel, en tête) et { steps: [[titre, texte, image]] } racontent entre les
+   (l’essentiel, en tête), { steps: [[titre, texte, image]] } et { team: [[nom, rôle, image]] } racontent entre les
    images, avec story: true à la place de cols. Une image
    animée (anim) a son image fixe (poster) : c’est elle qu’on voit d’abord, et
    la seule en mouvement réduit.
+   Une boucle vidéo : { video, poster, w, h, label, alt } à la place d’une image.
    À tenir à jour avec index.html, section Travaux : le titre (« Huit projets »),
    la note et la liste de secours du noscript ; de même pour
    brand/index.html (« Neuf projets »). only : projet réservé à une édition. */
@@ -19,96 +20,87 @@
 window.PROJECTS = [
   {
     id: "veto",
-    summary: "Un outil pour garder la main sur les cinq agents IA qui fabriquent mes vidéos.",
+    summary: "L’espace de travail des cinq agents IA qui m’aident à créer mes vidéos.",
     title: "Veto",
     kind: "Outil web, agents IA",
     role: "Product design · Identité · Prototype",
-    year: "déc. 2026",
+    year: "déc. 2026",
     tools: "Claude Code, Blender, HTML, CSS, JavaScript",
     link: "/proto/veto/",
     linkLabel: "Essayer le prototype",
-    video: { src: 'demo.mp4', poster: 'demo-poster.webp', w: 1440, h: 810, caption: 'Visite guidée du prototype, en une minute', desc: "La vidéo présente d’abord les trois zones de l’écran : la pile des agents, ce qu’ils ont produit et la question posée. Puis elle suit les trois arrêts. Je garde trois idées sur cinq. Je refuse un texte en donnant ma raison : la pièce du Créateur sort de la pile, puis revient. Enfin, je décide quoi faire des trois images douteuses avant les 3 h 40 de calcul." },
+    video: { src: 'demo.mp4', poster: 'demo-poster.webp', w: 1440, h: 810, caption: 'Un épisode du début à la fin, en une minute', desc: "La vidéo suit un épisode dans le prototype. L’Éclaireur cherche des idées, Viralité les note, le Maître en écarte une. Je coche trois idées et je clique sur Oui. Le Créateur écrit le script, le Maître le renvoie parce que la fin se devine, puis la nouvelle version passe et je la valide. Le Producteur fabrique les 62 plans, le Maître en signale trois. J’en garde deux, j’en fais refaire un et je lance la vidéo. À la fin, la vidéo est prête et c’est moi qui la publie." },
     proto: true,
     cover: { w: 1616, tint: '#ffd21a', card: true },
-    hero: im('accueil', 2880, 1620, [1440, 2880], "Affiche de Veto sur fond jaune : le logo noir, l’écran « Trois images à trancher avant le calcul » avec son panneau de décision, et à droite une haute pile de pièces de couleur séparées par des dalles noires, qui dépasse du cadre."),
-    pitch: "Veto, c’est l’outil que j’ai conçu pour garder la main sur cinq agents IA qui fabriquent mes vidéos. Ces agents travaillent seuls. Veto les arrête aux trois moments où une erreur coûte cher, me montre ce que je dois regarder, puis attend que je dise oui ou non.",
-    facts: [["Contexte", "Projet personnel"], ["Statut", "Prototype, dont le premier arrêt fonctionne en local"], ["Rôle", "Système d’agents, identité, interface, prototype"], ["Point de départ", "Ma chaîne YouTube et ses 17 vidéos"]],
+    hero: im('accueil', 2880, 1620, [1440, 2880], "Affiche de Veto sur fond jaune : le logo noir, l’écran « Ta vidéo est prête à publier » avec une image de la vidéo terminée et ce que chaque agent a fait, et à droite une haute pile de pièces de couleur."),
+    pitch: "Cinq agents IA m’aident à créer mes vidéos YouTube. Ils trouvent les idées, estiment lesquelles peuvent marcher, écrivent le script, fabriquent les images et montent la vidéo. Veto est l’espace où je les vois travailler, et où je prends les trois décisions qui comptent.",
+    facts: [["Contexte", "Projet personnel"], ["Statut", "Équipe d’agents en service, interface en prototype"], ["Rôle", "Système d’agents, identité, interface, prototype"], ["Point de départ", "GinzBlox, ma chaîne YouTube"]],
     story: true,
     gallery: [
-      { brief: [
-        ["À quoi ça sert", "À confier un long travail à plusieurs agents IA sans découvrir les erreurs à la fin. Veto montre où ils en sont et bloque la suite tant qu’on n’a pas décidé."],
-        ["Pour qui", "Les personnes qui confient du travail à des agents, mais qui restent responsables du résultat. Le premier utilisateur, c’est moi."],
-        ["Le lien avec ma chaîne", "GinzBlox est ma chaîne YouTube de courtes vidéos en 3D. Cinq agents y cherchent les idées, les notent, écrivent le texte, fabriquent les images et contrôlent le résultat. Veto est leur poste de commande."]] },
+      { head: "L’équipe" },
+      { team: [
+        ["Éclaireur", "Il cherche les idées. Il regarde les courtes vidéos qui viennent de dépasser le million de vues, et il en tire des idées pour ma chaîne.", im('eclaireur', 960, 960, [480, 960], "")],
+        ["Viralité", "Il analyse si une vidéo peut devenir virale. Il note les idées, puis le script, et dit quoi changer pour faire mieux.", im('viralite', 960, 960, [480, 960], "")],
+        ["Créateur", "Il écrit le script, plan par plan, avec plusieurs débuts et plusieurs fins au choix.", im('createur', 960, 960, [480, 960], "")],
+        ["Producteur", "Il fabrique la vidéo : la voix, les personnages, les décors, les images en 3D, les bruitages et le montage.", im('producteur', 960, 960, [480, 960], "")],
+        ["Maître", "Il contrôle le travail des quatre autres. Quand il trouve une erreur, il renvoie le travail avec la correction à faire.", im('maitre', 960, 960, [480, 960], "")]] },
       { text: [
-        "<b>Est-ce branché aujourd’hui ?</b> En partie. La chaîne tourne pour de vrai dans Claude Code. Sur mon ordinateur, Veto lit déjà les fichiers des agents et leur transmet mon choix d’idées. Les deux autres arrêts passent encore par la conversation. La version en ligne rejoue un épisode réel, avec des agents simulés."] },
+        "J’ai créé cette équipe en décembre 2026 pour ma chaîne GinzBlox, qui publie de courtes histoires en 3D. Une vidéo demande de chercher, d’écrire, d’animer et de monter. J’ai donné chacun de ces métiers à un agent, avec ses consignes et ses limites.",
+        "Il me manquait un endroit pour les suivre. Tout passait par une longue conversation, où leurs comptes rendus et leurs questions se mélangeaient. J’ai conçu Veto pour voir d’un coup d’œil qui travaille, ce qui est prêt et ce qu’on attend de moi."] },
 
-      { head: "Comment ça marche" },
-      { steps: [
-        ["Choisir les idées", "L’Éclaireur en trouve cinq, Viralité les note. J’en garde trois.", im('etape-1', 1000, 1120, [500, 1000], "Pile courte sur fond jaune : la pièce violette de l’Éclaireur, l’étoile orange de Viralité, et une dalle noire posée au sommet.")],
-        ["Valider le texte", "Le Créateur écrit le texte. Je lis ce qui a changé, puis je dis oui ou non.", im('etape-2', 1000, 1120, [500, 1000], "La pile monte : les plaques roses du Créateur, puis une deuxième dalle noire au sommet.")],
-        ["Trancher les images", "Le Producteur fabrique les images et le Maître les contrôle. Je décide pour les plans douteux.", im('etape-3', 1000, 1120, [500, 1000], "La pile monte encore : le bloc bleu du Producteur, le bloc vert du Maître, et une troisième dalle noire.")],
-        ["Lancer le calcul", "Le calcul de la vidéo dure plusieurs heures. Il ne démarre pas sans mes trois accords.", im('etape-4', 1000, 1120, [500, 1000], "La pile complète, et à côté une image de la vidéo terminée.")]] },
-
-      { head: "D’où vient l’idée" },
+      { head: "Le Maître bloque les erreurs" },
+      { layout: 'browser', caption: "Le Maître renvoie le script : deux lecteurs sur trois ont deviné la fin", items: [
+        im('controle', 2368, 1362, [1184, 2368], "Écran « Le Maître renvoie le script » : le lecteur de 10 ans ne devine pas la fin, ceux de 14 et 18 ans la devinent. À gauche, la pile et la liste de l’équipe, où la ligne du Maître est active.")] },
       { text: [
-        "En décembre 2026, j’ai monté cette équipe d’agents pour publier jusqu’à trois vidéos par jour. Ils se relisaient et se notaient entre eux, et tout leur suivi s’écrivait dans un simple journal."] },
-      { layout: 'full', caption: "Le journal des agents le 5 décembre, réduit à sa forme : chaque bloc gris est un compte rendu. Mes deux décisions sont en jaune, perdues au milieu.", items: [
-        im('avant', 2200, 1238, [1100, 2200], "Schéma du journal des agents du 5 décembre 2026 : dix-sept comptes rendus dessinés en lignes grises sur trois colonnes, avec deux petites marques jaunes là où une décision m’attendait. À gauche, le titre « 17 comptes rendus. 2 décisions pour moi. »")] },
-      { text: [
-        "Et leurs notes ne suffisaient pas à prévoir le résultat. Une vidéo notée 7 sur 10, dont ils attendaient quelques milliers de vues, en a fait 31 685 : c’est le record de la chaîne. Une autre, notée 9, est sortie alors que je n’en avais pas compris l’histoire : elle en est à 4 431."] },
-      { say: "Cinq agents d’accord entre eux, ce n’est pas une preuve." },
-      { text: ["Si je relis tout, les agents ne servent plus à grand-chose. Si je ne relis rien, je les laisse se tromper ensemble. Le travail de design consiste à trouver les rares moments où un regard humain change le résultat, et à les rendre impossibles à rater."] },
+        "Rien n’arrive jusqu’à moi sans être passé par le Maître. Je ne perds donc pas de temps à relire un travail qui n’est pas prêt. Voici ce que les contrôles ont arrêté sur l’épisode montré ici :",
+        "<b>Les idées.</b> Une idée sur six est écartée, parce que son histoire n’avait pas de ruse.",
+        "<b>Le script.</b> Deux versions sont recalées au test de lecture : la fin se devinait. Le Créateur a trouvé une autre ruse.",
+        "<b>Les images.</b> Les 62 plans sont vérifiés. Aucun personnage n’en traverse un autre, et trois plans avec un petit défaut me sont signalés."] },
 
-      { head: "Ce que font déjà les outils d’agents" },
-      { text: [
-        "Arrêter un agent avant qu’il agisse est déjà courant. <a href=\"https://docs.langchain.com/oss/python/langchain/human-in-the-loop\" target=\"_blank\" rel=\"noopener\">LangChain<span class=\"sr-only\"> (nouvel onglet)</span></a> permet d’approuver, de modifier ou de refuser chaque action. <a href=\"https://github.com/langchain-ai/agent-inbox\" target=\"_blank\" rel=\"noopener\">Agent Inbox<span class=\"sr-only\"> (nouvel onglet)</span></a>, archivé en septembre 2026, rassemblait ces demandes dans une boîte de réception. Mais ces outils montrent une action à la fois. Veto montre tout le travail en cours : ce qui est fait, ce qui attend, et ce que bloque ma réponse."] },
+      { head: "Mes trois décisions" },
+      { layout: 'aside', caption: "Choisir les idées", text: "Je reçois cinq idées déjà notées et contrôlées. Je coche les trois que je préfère, je clique sur « Oui », et le Créateur se met à écrire. À droite de l’écran, Veto dit toujours ce qui se passera si je réponds oui ou non.", items: [
+        { video: 'choix-1.mp4', poster: 'choix-1-poster.webp', w: 1080, h: 800, label: "Choisir les idées", alt: "Le curseur coche trois idées, puis clique sur « Oui, faire écrire ces idées ». Le Créateur commence à écrire le script." }] },
+      { layout: 'aside', caption: "Valider le script", text: "Veto montre d’abord les phrases qui ont changé depuis ma dernière lecture. Si je refuse, je choisis une raison, et le Créateur recommence en la connaissant. Une raison qui vaut pour tous les épisodes peut devenir une règle, que toute l’équipe suivra.", items: [
+        { video: 'choix-2.mp4', poster: 'choix-2-poster.webp', w: 1080, h: 800, label: "Valider le script", alt: "Le curseur clique sur « Non, faire réécrire », puis choisit la raison « Pas clair ». Le Créateur recommence, et le script revient avec la raison notée en haut." }] },
+      { layout: 'aside', caption: "Trancher les images", text: "Calculer la vidéo prend 3 h 40, donc je vérifie avant de lancer. Je ne regarde que les trois images signalées par le Maître : je garde chacune, ou je la fais refaire. Puis je lance la vidéo.", items: [
+        { video: 'choix-3.mp4', poster: 'choix-3-poster.webp', w: 1080, h: 800, label: "Trancher les images", alt: "Le curseur choisit « Garder » ou « Refaire » pour chacune des trois images, puis clique sur « Oui, lancer la vidéo ». Le Producteur termine la vidéo." }] },
 
-      { head: "Les trois arrêts" },
-      { layout: 'aside', caption: "Trois arrêts, pas un de plus", text: "Chaque agent pose sa pièce sur la pile. À chaque arrêt, une dalle noire se pose au sommet et attend ma réponse. Rien ne se pose au-dessus tant que je n’ai pas tranché. Les arrêts sont placés avant l’écriture, avant les images, et avant un calcul de deux à presque quatre heures.<br><b>Écarté :</b> une validation à chaque étape. On finit par cliquer sans lire.", items: [
-        im('arret', 1056, 1280, [800, 1056], "À gauche, la pile sur fond jaune, une dalle noire au sommet. À droite, le panneau « À toi de décider » : « Ce texte peut-il passer aux images ? », avec ce qui se passe si je dis oui ou non.", { anim: 'arret-anim.webp', label: 'la pile qui s’arrête' })] },
-      { layout: 'aside', caption: "Ce qui a changé passe en premier", text: "Pour l’épisode montré ici, j’avais validé un texte, puis deux phrases ont été modifiées. Veto les met en haut, l’ancienne barrée et la nouvelle dessous. Le texte complet vient après.<br><b>Écarté :</b> les notes des agents à côté du texte. Une note sous les yeux oriente la lecture avant même qu’elle commence.", items: [
-        im('change', 1056, 1280, [800, 1056], "Écran du texte : deux encadrés montrent la phrase 1 et la phrase 18, l’ancienne version barrée au-dessus de la nouvelle.")] },
-      { layout: 'aside', caption: "Un refus sert aussi la fois d’après", text: "Pour refuser, il faut donner une raison, ce qui se fait en un clic. L’agent la reçoit et recommence. Si elle vaut pour tous les épisodes, « En faire une règle » l’ajoute à la page que lisent les cinq agents.<br><b>Écarté :</b> des consignes données agent par agent. C’est ce que je faisais, et elles ont fini par se contredire.", items: [
-        im('refus', 1056, 1280, [800, 1056], "Le panneau demande « Pourquoi ce refus ? » et propose trois raisons, chacune avec la règle qu’elle pourrait devenir. À gauche, la pile.", { anim: 'refus-anim.webp', label: 'le refus et la pièce qui sort' })] },
+      { head: "La vidéo terminée" },
+      { layout: 'aside', caption: "« Les jeux de la cour sont pour de vrai »", text: "Voici un extrait, sans le son, de la vidéo que l’équipe a produite. Milo reçoit le ballon en pleine tête, puis se rappelle la règle : la tête, ça ne compte pas. C’est la ruse trouvée après les deux versions recalées.<br><b>L’épisode complet :</b> 79 secondes, 62 plans, 78 bruitages.<br><b>La chaîne :</b> 17 vidéos et 229 905 vues au 18 décembre 2026.", items: [
+        { video: 'e32.mp4', poster: 'e32-poster.webp', w: 540, h: 960, label: "Extrait de la vidéo terminée", alt: "Extrait de la vidéo en 3D : dans une cour d’école, Milo reçoit un ballon en pleine tête, sourit, puis renvoie le ballon de la tête sur Bazooka." }] },
 
-      { head: "Quand les agents se trompent" },
-      { layout: 'browser', caption: "Les deux plus gros écarts entre la note et les vues sont en tête de page", items: [
-        im('publiees', 2368, 1362, [1184, 2368], "Écran « Vidéos publiées » : « La note des agents s’est trompée deux fois », avec 31 685 vues pour une note de 7 et 4 431 vues pour une note de 9, puis la liste des vidéos.")] },
+      { head: "L’équipe apprend" },
+      { layout: 'browser', caption: "Les résultats de la chaîne servent à choisir les prochaines idées", items: [
+        im('publiees', 2368, 1362, [1184, 2368], "Écran « Vidéos publiées » : 17 vidéos et 229 905 vues, le record à 31 685 vues, la leçon apprise sur une histoire trop compliquée, puis la liste des vidéos.")] },
       { text: [
-        "Veto montre les erreurs des agents au lieu de les cacher dans un tableau. Chacune a changé ma façon de travailler.",
-        "<b>4 décembre.</b> J’allège les contrôles pour aller plus vite. Le lendemain, les histoires n’ont plus de sens et des personnages se traversent. Je reviens aux images en pleine taille.",
-        "<b>8 décembre.</b> Les règles se contredisent. Je les réunis sur une seule page, où une règle nouvelle remplace l’ancienne.",
-        "<b>13 décembre.</b> Une histoire confuse passe malgré sa note. J’ajoute un test : un agent qui n’a rien lu doit comprendre le texte du premier coup."] },
-      { layout: 'phones', caption: "Sur téléphone, on retrouve les trois mêmes écrans pour répondre", items: [
-        im('t-idees', 1170, 2370, [390, 780, 1170], "Veto sur téléphone : le repère des trois décisions, la pile sur fond jaune, puis la liste des idées. Les deux boutons restent en bas de l’écran.", { sb: '#faf8ef' }),
-        im('t-texte', 1170, 2370, [390, 780, 1170], "Le texte sur téléphone : les deux phrases modifiées, et en bas « Oui, valider le texte » et « Non, faire réécrire ».", { sb: '#faf8ef' }),
-        im('t-images', 1170, 2370, [390, 780, 1170], "Les images sur téléphone : le mur trop sombre, marqué « Refaire », et les autres plans à faire défiler.", { sb: '#faf8ef' })] },
+        "Après chaque publication, Viralité regarde les vues et met à jour ses critères. La vidéo la plus vue repose sur une règle qui se comprend en une phrase : c’est devenu le modèle des idées suivantes. Une autre avait une histoire trop compliquée : depuis, chaque script passe un test de lecture.",
+        "Toutes ces règles tiennent sur une seule page, que les cinq agents lisent avant de travailler. Quand une règle change, la nouvelle remplace l’ancienne, et personne ne suit deux consignes contraires."] },
 
       { head: "Quatre versions" },
       { layout: 'browser-pair', caption: "La version 1 était une console grise, la version 2 remplissait l’écran de couleur à chaque étape.", items: [
         im('v1-grise', 2368, 1362, [1184, 2368], "Première version : menu gris à gauche, dix vignettes d’images de même importance, pastilles et étiquettes."),
         im('v2-orange', 2368, 1362, [1184, 2368], "Deuxième version : la tour sur fond lavande, et un grand panneau rouge orangé au titre énorme, « Cinq idées. Trois passent. ».")] },
-      { layout: 'browser-pair', caption: "La version 3 empilait des blocs en 3D. La version 4, celle-ci, donne à la décision sa propre colonne.", items: [
+      { layout: 'browser-pair', caption: "La version 3 empilait des blocs en 3D. La version 4, celle-ci, montre toute l’équipe et donne à la décision sa propre colonne.", items: [
         im('v3-tour', 2368, 1362, [1184, 2368], "Troisième version : une tour de blocs en 3D sur fond jaune, la liste des idées, et les boutons « Tout refuser » et « Faire écrire ces idées » en bas de l’écran."),
-        im('idees', 2368, 1362, [1184, 2368], "Version actuelle : la pile à gauche, les idées au centre, et à droite le panneau « À toi de décider », avec la question et ce qui se passe si je dis oui ou non.")] },
+        im('idees', 2368, 1362, [1184, 2368], "Version actuelle : la pile et l’équipe à gauche, les idées au centre, et à droite le panneau « À toi de décider », avec la question et ce qui se passe si je dis oui ou non.")] },
       { text: [
-        "<b>Version 1.</b> Une console grise, propre mais anonyme : les images douteuses se perdaient parmi les bonnes.",
-        "<b>Version 2.</b> La tour apparaît, mais la couleur occupe tout l’écran : on voit le décor avant la question.",
-        "<b>Version 3.</b> La tour passe en 3D, mais la question se réduit à une barre de boutons, sans dire ce que chaque réponse déclenche.",
-        "<b>Version 4.</b> Les pièces s’empilent à plat, et la décision a sa propre colonne : la question, ce que déclenche un oui, ce que déclenche un non, puis deux boutons de même taille."] },
+        "J’ai repris l’interface jusqu’à ce qu’on comprenne tout de suite qui travaille et ce qu’on me demande. L’écran suit maintenant toujours le même ordre : l’équipe à gauche, son travail au centre, ma réponse à droite."] },
 
       { head: "L’identité" },
-      { layout: 'full', caption: "Chaque agent a sa forme et sa couleur. La dalle noire est la seule pièce de l’humain : elle ne se pose qu’au moment où je dois répondre, et le losange du « o » de Veto en reprend la face.", items: [
-        im('blocs', 2200, 1238, [1100, 2200], "Six pièces en volume : un cylindre violet pour l’Éclaireur, une étoile crantée orange pour Viralité, trois plaques roses pour le Créateur, un bloc bleu en forme de pellicule pour le Producteur, un bloc vert percé d’une arche pour le Maître, une dalle noire pour l’humain.")] },
-      { text: ["L’interface a deux intensités. Quand les agents travaillent, l’écran passe en jaune plein cadre, avec la pièce de l’agent en grand. Dès qu’il faut lire et décider, le fond redevient ivoire et la couleur se retire. Les couleurs désignent les rôles, rien d’autre : le vert du Maître ne veut pas dire « validé », et chaque état a son propre pictogramme."] },
+      { layout: 'full', caption: "Le losange du « o » reprend la dalle noire, la pièce qui représente ma décision. L’icône de l’app reprend ce « o ».", items: [
+        im('logo', 2200, 1238, [1100, 2200], "Le logo Veto en noir sur jaune, puis en jaune sur noir, et l’icône de l’app, le « o » du logo avec son losange, en noir sur un carré jaune, en trois tailles.")] },
+      { text: ["Chaque agent a sa forme et sa couleur. Quand il a fini, sa pièce se pose sur la pile, et une dalle noire se pose quand c’est à moi de répondre. L’écran devient jaune quand l’équipe travaille, et redevient clair quand il faut lire et choisir."] },
+      { layout: 'phones', caption: "Sur téléphone, je peux répondre aux trois mêmes questions", items: [
+        im('t-idees', 1170, 2370, [390, 780, 1170], "Veto sur téléphone : le repère des trois décisions, la pile sur fond jaune, puis les idées et le contrôle du Maître. Les deux boutons restent en bas de l’écran.", { sb: '#faf8ef' }),
+        im('t-texte', 1170, 2370, [390, 780, 1170], "Le script sur téléphone : le contrôle du Maître, les phrases modifiées, et en bas « Oui, valider le script » et « Non, faire réécrire ».", { sb: '#faf8ef' }),
+        im('t-images', 1170, 2370, [390, 780, 1170], "Les images sur téléphone : le contrôle du Maître, puis les plans signalés à faire défiler.", { sb: '#faf8ef' })] },
 
       { head: "Où en est Veto" },
       { text: [
-        "<b>Ce que je sais.</b> Au 18 décembre 2026, la chaîne a 17 vidéos, 229 905 vues et 432 abonnés. Les trois arrêts existent déjà dans ma façon de travailler. Ces chiffres sont ceux de la chaîne, pas de Veto.",
-        "<b>Ce que je ne sais pas.</b> Je n’ai pas encore produit une vidéo entière avec Veto. Je ne sais donc pas s’il fait gagner du temps, ni s’il laisse passer moins d’erreurs.",
-        "<b>Ce que je ferais ensuite.</b> Je brancherais les deux autres arrêts sur les fichiers que les agents écrivent déjà, puis j’utiliserais Veto pour dix vidéos. Je mesurerais le temps passé à décider, la part de textes refusés, et les défauts vus seulement après le calcul."] },
+        "<b>Ce qui fonctionne.</b> Les cinq agents travaillent pour de vrai, dans Claude Code. Sur mon ordinateur, Veto lit déjà leurs fichiers et leur transmet mon choix d’idées. Pour le script et les images, je réponds encore dans la conversation.",
+        "<b>Ce qu’on peut essayer.</b> Le prototype en ligne rejoue un épisode réel, avec les vraies idées, le vrai script et les vraies images. Les agents y sont simulés.",
+        "<b>La suite.</b> Je veux brancher les deux autres décisions, puis produire dix vidéos entières avec Veto. Je saurai alors combien de temps il me fait gagner."] },
       { head: "Comment c’est fabriqué" },
-      { text: ["J’ai construit le prototype avec Claude Code, en HTML, CSS et JavaScript. Les images de la vidéo sortent de Blender. La pile n’est pas une vidéo : chaque pièce se pose quand un agent finit, et sort si je refuse. Si le mouvement réduit est activé, les pièces apparaissent sans bouger et tout reste utilisable.", "La version locale est un petit programme Python, sur mon ordinateur. Il n’écrit qu’une ligne, mon choix d’idées, et refuse d’écrire si le choix est déjà fait."] }
+      { text: ["J’ai construit le prototype avec Claude Code, en HTML, CSS et JavaScript. Les images des vidéos sortent de Blender. Avant de dessiner Veto, j’ai regardé comment d’autres outils demandent l’accord d’un humain, comme <a href=\"https://docs.langchain.com/oss/python/langchain/human-in-the-loop\" target=\"_blank\" rel=\"noopener\">LangChain<span class=\"sr-only\"> (nouvel onglet)</span></a>. Ils montrent une action à la fois. J’ai voulu montrer toute l’équipe."] }
     ]
   },
   {
@@ -118,89 +110,85 @@ window.PROJECTS = [
     kind: "App mobile, IA",
     role: "Product design · Identité · Prototype",
     year: "déc. 2026",
-    tools: "Claude Code, PhotoCraft, three.js, HTML, CSS, JavaScript",
+    tools: "Claude Code, PhotoCraft, HTML, CSS, JavaScript",
     link: "/proto/doublure/",
     linkLabel: "Essayer le prototype",
-    video: { src: 'demo.mp4', poster: 'demo-poster.webp', w: 864, h: 1080, caption: 'Le prototype en 16 secondes, accéléré', desc: "Doublure écrit quatre annonces à partir des photos. Je retourne l’une d’elles pour lire sa doublure, je réponds à la question sur l’état, puis trois annonces sont publiées. Celle à qui il manque une photo reste en brouillon." },
+    video: { src: 'demo.mp4', poster: 'demo-poster.webp', w: 864, h: 1080, caption: 'Quatre annonces, des photos à la publication', desc: "La vidéo suit une vente dans le prototype. J’ouvre mes photos et je prends les treize, en vrac. Doublure les range par vêtement et écrit quatre annonces. Je réponds à une question sur l’état du hoodie et j’ajoute la photo qui manque aux baskets. Je relis l’annonce du t-shirt, je touche la taille pour voir l’étiquette où elle a été lue, je valide, puis je publie. Doublure met les quatre annonces en ligne, une par une." },
     proto: true,
     cover: { w: 1616, tint: '#d1121b', card: true },
-    hero: im('accueil', 2880, 1620, [1440, 2880], "Affiche de Doublure sur fond rouge : le logo en blanc, la phrase « Tes photos deviennent des annonces Vinted. », et deux téléphones décalés. Devant, l’annonce d’un hoodie gris ; derrière, sa doublure, qui indique d’où vient chaque information."),
-    pitch: "Rédiger une annonce Vinted me prenait une dizaine de minutes. J’ai donc conçu Doublure, une app mobile qui fait ce travail à partir des photos. Elle écrit les annonces, le vendeur les vérifie, puis elle les publie sur son compte Vinted.",
-    facts: [["Contexte", "Projet personnel"], ["Statut", "Concept non affilié à Vinted"], ["Rôle", "Recherche, identité, interface, prototype"], ["Point de départ", "11 de mes vraies annonces"]],
+    hero: im('accueil', 2880, 1620, [1440, 2880], "Affiche de Doublure sur fond rouge : le logo en blanc, la phrase « Tes photos deviennent des annonces Vinted. », et deux téléphones décalés. Devant, l’annonce d’un hoodie avec une question sur son état ; derrière, l’annonce d’un t-shirt prête à être validée."),
+    pitch: "Rédiger une annonce Vinted me prenait une dizaine de minutes. J’ai conçu Doublure, une app mobile qui s’en charge à partir des photos. Elle range les vêtements, écrit les annonces et les publie sur Vinted, une fois que le vendeur les a relues.",
+    facts: [["Contexte", "Projet personnel"], ["Statut", "Prototype, concept non affilié à Vinted"], ["Rôle", "Recherche, identité, interface, prototype"], ["Point de départ", "11 de mes vraies annonces"]],
     story: true,
     gallery: [
       { brief: [
         ["À quoi ça sert", "À mettre en vente une pile de vêtements en une seule fois. Une annonce Vinted compte 11 champs, et l’app les remplit à partir des photos."],
         ["Pour qui", "Les particuliers qui veulent vider leur placard, mais que la saisie des annonces décourage."],
-        ["Le lien avec Vinted", "On relie son compte Vinted une seule fois, puis Doublure y publie les annonces qu’on a validées. Les acheteurs, les messages, le paiement et l’envoi restent sur Vinted."]] },
-
-      { text: [
-        "<b>Est-ce possible aujourd’hui ?</b> Pas pour un particulier. La <a href=\"https://pro-docs.svc.vinted.com/\" target=\"_blank\" rel=\"noopener\">connexion officielle<span class=\"sr-only\"> (nouvel onglet)</span></a> de Vinted, qui permet de publier depuis un autre outil, est réservée à certains vendeurs professionnels, et <a href=\"https://www.vinted.fr/terms_and_conditions\" target=\"_blank\" rel=\"noopener\">ses conditions<span class=\"sr-only\"> (nouvel onglet)</span></a> interdisent les robots non autorisés. Le concept suppose donc que Vinted l’ouvre à tous. Dans le prototype, elle est simulée, comme la lecture des photos."] },
+        ["Le lien avec Vinted", "On relie son compte une seule fois, puis Doublure y publie les annonces validées. Les acheteurs, les messages, le paiement et l’envoi restent sur Vinted."]] },
 
       { head: "Comment ça marche" },
       { steps: [
-        ["Ajouter ses photos", "Toutes d’un coup, même en vrac.", im('etape-1', 1000, 1120, [500, 1000], "Écran d’accueil « On met quoi en vente ? », avec une grande zone pour ajouter les photos de ses vêtements.")],
-        ["Laisser l’app trier", "Doublure range les photos par vêtement et écrit une annonce pour chacun.", im('etape-2', 1000, 1120, [500, 1000], "Écran « 13 photos choisies » : la première photo en grand, qui sert de repère, et les autres en grille.")],
-        ["Répondre et vérifier", "L’app pose une question quand la photo ne suffit pas, puis on relit chaque annonce.", im('etape-3', 1000, 1120, [500, 1000], "Question « Dans quel état est-il ? » avec trois réponses : Très bon état, Bon état, Satisfaisant.")],
-        ["Publier", "Les annonces validées sont publiées sur le profil Vinted du vendeur.", im('etape-4', 1000, 1120, [500, 1000], "Écran « 4 annonces publiées sur Vinted », avec la photo et le prix de chaque article.")]] },
+        ["Choisir ses photos", "On les prend toutes, même en vrac.", im('etape-1', 1000, 1120, [500, 1000], "Grille « Tes photos » : treize photos de vêtements en désordre, toutes cochées.")],
+        ["Laisser l’app écrire", "Doublure range les photos par vêtement, lit les étiquettes et écrit une annonce pour chacun.", im('etape-2', 1000, 1120, [500, 1000], "Écran « Doublure écrit tes annonces » : le hoodie et le pantalon ont déjà leur nom et leur prix, et les deux autres vêtements montrent encore leurs photos.")],
+        ["Vérifier", "On relit chaque annonce une seule fois. Si une photo ne suffit pas, l’app pose sa question au même endroit.", im('etape-3', 1000, 1120, [500, 1000], "Question « Dans quel état est-il ? » sous la photo du hoodie, avec quatre réponses : Neuf, Très bon état, Bon état, Satisfaisant.")],
+        ["Publier", "Les annonces validées partent ensemble sur le profil Vinted du vendeur.", im('etape-4', 1000, 1120, [500, 1000], "Écran « 4 annonces en ligne », avec la photo et le prix de chaque article.")]] },
+
       { head: "D’où vient l’idée" },
       { text: [
-        "En octobre 2026, j’ai mis 11 articles en vente sur Vinted. Pour gagner du temps, j’ai testé ce qu’une IA pouvait préparer à ma place, et j’ai noté chaque endroit où ça ne marchait pas.",
-        "Le formulaire effaçait le titre et la description après l’analyse des photos. Des vêtements d’homme partaient au rayon femme. Le prix suggéré était de 1 ou 2 €, pour des articles que j’affichais entre 5 et 45 €."] },
+        "En octobre 2026, j’ai mis 11 articles en vente sur Vinted, et j’ai noté tout ce qui me faisait perdre du temps. Le formulaire effaçait le titre et la description après l’analyse des photos, des vêtements d’homme partaient au rayon femme, et le prix suggéré était de 1 ou 2 € pour des articles que j’affichais entre 5 et 45 €.",
+        "La plupart des réponses étaient pourtant déjà sur mes photos : la marque, la taille, la couleur, les défauts visibles. J’ai donc imaginé une app qui part des photos, et non d’un formulaire."] },
       { layout: 'full', caption: "Le point de départ du prototype : treize de mes photos, qui montrent quatre vêtements", items: [
         im('tas', 2200, 1238, [1100, 2200], "Treize photos de vêtements en désordre sur fond gris clair : baskets Puma, hoodie, pantalon violet, t-shirt noir et leurs étiquettes.")] },
-      { say: "Une IA sait remplir une annonce. Le vrai risque, c’est qu’on ne la relise plus." },
-      { text: ["Une annonce bien remplie a l’air juste, alors on la valide sans vraiment la lire. Mais si l’état est trop flatteur ou si la taille est fausse, l’acheteur peut demander à être remboursé. Tout le travail de design porte là-dessus : faire relire ce qui en a besoin, et seulement ça."] },
 
-      { head: "Ce qui existe déjà" },
+      { head: "Trois gestes" },
+      { layout: 'aside', caption: "Voir d’où vient une information", text: "Chaque ligne de l’annonce porte un petit morceau de la photo où elle a été lue. On touche la ligne, et sa doublure s’ouvre juste en dessous : l’étiquette en grand, et les choix pour corriger. L’annonce reste sous les yeux, et on n’a pas à rouvrir ses photos.", items: [
+        { video: 'geste-1.mp4', poster: 'geste-1-poster.webp', w: 864, h: 992, label: "Voir d’où vient une information", alt: "Un doigt touche la ligne « Taille » de l’annonce du t-shirt. Un panneau rouge s’ouvre sous la ligne et montre l’étiquette où la taille L a été lue, avec les autres tailles à choisir." }] },
+      { layout: 'aside', caption: "Répondre à une question", text: "Quand une photo ne suffit pas, l’app pose une question. Ici, elle entoure les trois marques claires qu’elle a vues sur le hoodie, puis elle laisse le vendeur choisir l’état. Elle donne son avis après la réponse, pour ne pas l’influencer, et c’est toujours le choix du vendeur qui compte.", items: [
+        { video: 'geste-2.mp4', poster: 'geste-2-poster.webp', w: 864, h: 992, label: "Répondre à une question", alt: "Doublure entoure trois marques sur la photo du hoodie et demande dans quel état il est. Un doigt choisit « Satisfaisant ». L’app répond qu’elle pensait plutôt « Bon état », et que c’est la réponse du vendeur qui compte." }] },
+      { layout: 'aside', caption: "Publier en une fois", text: "Quand toutes les annonces sont relues, un seul bouton les publie. Elles partent une par une, et chacune dit où elle en est. L’app demande de relier son compte Vinted à ce moment-là, et une seule fois. On peut aussi tout retirer depuis le même écran.", items: [
+        { video: 'geste-3.mp4', poster: 'geste-3-poster.webp', w: 864, h: 992, label: "Publier en une fois", alt: "Un doigt appuie sur « Publier les 4 annonces ». Les annonces passent une par une de « Publication » à « En ligne »." }] },
+
+      { head: "Rien ne bloque la vente" },
+      { layout: 'phones', caption: "Une photo qui manque, une étiquette illisible, une connexion qui coupe", items: [
+        im('t-photo', 1170, 2370, [390, 780, 1170], "Annonce des baskets, réponse « Plus tard » : elle attend dans les brouillons, et les autres partent sans elle.", { sb: '#ffffff' }),
+        im('t-doublure', 1170, 2370, [390, 780, 1170], "Ligne « Matière » ouverte sur l’annonce du t-shirt. L’app écrit qu’elle n’a pas pu lire l’étiquette, qu’elle n’a rien inventé, et propose quatre matières.", { sb: '#ffffff' }),
+        im('t-coupure', 1170, 2370, [390, 780, 1170], "Trois annonces sont en ligne. Celle du pantalon n’est pas partie à cause de la connexion, et un bouton propose de réessayer.", { sb: '#ffffff' })] },
+      { text: ["S’il manque une photo, l’annonce attend en brouillon et les autres partent sans elle. Quand une étiquette est illisible, l’app laisse le champ vide plutôt que d’inventer. Et si la connexion coupe, elle dit quelle annonce n’est pas partie et propose de réessayer, sans perdre les corrections."] },
+
+      { head: "Ce que l’IA lit sur mes photos" },
+      { layout: 'full', caption: "Sur 11 de mes articles, la marque est juste 11 fois et la taille 10 fois. L’état se juge mieux avec le vêtement en main, donc l’app le demande.", items: [
+        im('lecture', 2200, 1238, [1100, 2200], "Tableau : pour 11 articles, la marque est juste 11 fois, la taille 10 fois avec une absence de réponse, le prix 10 fois, les couleurs 9 fois et l’état 7 fois.")] },
       { text: [
-        "Une app indépendante, <a href=\"https://apps.apple.com/app/id6761385561\" target=\"_blank\" rel=\"noopener\">VintSnap<span class=\"sr-only\"> (nouvel onglet)</span></a>, écrit déjà l’annonce et propose un prix à partir des photos ; on colle ensuite le texte dans Vinted. Je l’ai découverte après avoir construit le prototype, et je ne la connais que par sa page sur l’App Store. Ce qui distingue Doublure vient juste après l’écriture : montrer d’où vient chaque information, et poser une question quand la photo ne suffit pas."] },
+        "Pour savoir ce que l’app pouvait remplir seule, j’ai donné à Claude les photos de mes 11 articles, sans les annonces, puis j’ai comparé ses réponses avec ce que j’avais publié. Il lit très bien ce qui est écrit sur une étiquette, et il laisse le champ vide quand elle n’est pas en photo.",
+        "Pour l’état, il a vu juste 7 fois sur 11 : une photo ne montre pas toujours si un vêtement a déjà été porté. Ce test a fixé le partage des rôles. L’app remplit ce qui se lit, et elle demande ce que seul le vendeur peut savoir."] },
 
-      { head: "Trois décisions" },
-      { layout: 'aside', caption: "Chaque annonce a une doublure", text: "Côté blanc, l’annonce telle que la verront les acheteurs. On la retourne comme une veste, et l’envers rouge montre d’où vient chaque information : la photo où la taille a été lue, l’étiquette de la marque, le prix minimum fixé par le vendeur.<br><b>Écarté :</b> un pourcentage de confiance pour chaque champ. Un chiffre ne dit pas ce qu’il faut vérifier.", items: [
-        im('retourner', 1056, 1280, [800, 1056], "Téléphone où l’annonce d’un hoodie est en train de se retourner : l’envers rouge montre les morceaux de photo où chaque information a été lue.", { anim: 'retourner-anim.webp', label: 'l’annonce qui se retourne' })] },
-      { layout: 'aside', caption: "L’app demande avant de donner son avis", text: "Ici, elle voit trois marques claires sur le hoodie, mais ne sait pas si elles gênent. Elle les entoure sur la photo et laisse le vendeur choisir. Elle ne donne son propre avis qu’après la réponse, pour ne pas l’influencer.<br><b>Écarté :</b> « Bon état ? Oui ou Changer ». Formulée ainsi, la question poussait à répondre oui.", items: [
-        im('question', 1056, 1280, [800, 1056], "Question « Dans quel état est-il ? » : trois marques du hoodie entourées sur la photo, et trois réponses présentées à égalité.", { anim: 'question-anim.webp', label: 'la question puis la réponse' })] },
-      { layout: 'aside', caption: "On publie ce qu’on a relu", text: "Le bouton de publication n’apparaît qu’une fois chaque annonce validée. Les annonces partent une par une ; si la connexion coupe, l’annonce concernée le dit et propose de réessayer, sans perdre les corrections. « Retirer de Vinted » reste juste en dessous.<br><b>Écarté :</b> une fermeture éclair à tirer pour publier. Elle amusait la première fois, puis obligeait à réapprendre un geste à la place d’un simple bouton.", items: [
-        im('publier', 1056, 1280, [800, 1056], "Publication en cours : deux annonces sur quatre portent déjà la mention « Publiée ».", { anim: 'publier-anim.webp', label: 'la publication' })] },
-
-      { head: "Quand l’app se trompe ou ne sait pas" },
-      { layout: 'phones', caption: "Quand le vendeur n’est pas d’accord, quand une photo manque, quand une étiquette est illisible", items: [
-        im('t-desaccord', 1170, 2370, [390, 780, 1170], "Le vendeur répond « Satisfaisant ». L’app indique qu’elle pensait plutôt « Bon état », et que c’est sa réponse à lui qui compte.", { sb: '#84837f' }),
-        im('t-photo', 1170, 2370, [390, 780, 1170], "Question « Une photo de la semelle ? » : l’annonce des baskets reste en brouillon en attendant la photo, et les autres partent sans elle.", { sb: '#878681' }),
-        im('t-doublure', 1170, 2370, [390, 780, 1170], "Envers rouge de l’annonce du hoodie : la matière est laissée vide, parce que l’étiquette est illisible, et le prix minimum est de 5 €.", { sb: '#fbfaf8' })] },
-      { text: ["Si le vendeur n’est pas d’accord, c’est sa réponse qui l’emporte. S’il manque une photo, l’annonce attend en brouillon sans bloquer les autres. Si une étiquette est illisible, le champ reste vide : je préfère un champ vide à une information inventée."] },
-
-      { head: "Ce que le modèle lit vraiment" },
-      { layout: 'full', caption: "Sur 11 de mes articles, le modèle lit bien la marque et la taille, mais se trompe 4 fois sur l’état. C’est pour ça que l’app ne devine pas l’état : elle le demande au vendeur.", items: [
-        im('lecture', 2200, 1238, [1100, 2200], "Tableau : pour 11 articles, la marque est juste 11 fois, la taille 10 fois avec une absence de réponse, le prix 10 fois, les couleurs 9 fois et l’état 7 fois.")] },
-      { text: [
-        "Pour vérifier qu’une doublure sert à quelque chose, j’ai donné à Claude les photos des 11 articles que j’ai mis en vente, sans les annonces, puis j’ai comparé ses propositions avec ce que j’avais publié. Ce qui est écrit sur une étiquette, il le lit bien. Sans photo d’étiquette, il laisse le champ vide au lieu de deviner.",
-        "C’est sur l’état qu’il se trompe le plus : il a classé trois articles neufs en « Très bon état », parce qu’une photo ne montre pas si un vêtement a déjà été porté. C’est aussi le champ qui peut mener à un litige. D’où le choix expliqué plus haut : l’app ne remplit pas l’état, elle le demande."] },
-
-      { head: "Ce que j’ai jeté" },
-      { layout: 'phones', caption: "La version 1 mettait des coches vertes partout, la version 2 passait tout en orange, la version 3 donnait un motif à chaque vêtement.", items: [
+      { head: "Cinq versions" },
+      { layout: 'phones', caption: "La version 1 avec ses coches vertes, la version 3 avec un motif par vêtement, la version 4 avec l’annonce retournée", items: [
         im('v1-coches', 1170, 2532, [390, 780, 1170], "Première version : un formulaire blanc où chaque information est suivie de sa source et d’une coche verte.", { sb: '#fbfaf8' }),
-        im('v2-orange', 1170, 2532, [390, 780, 1170], "Deuxième version : la fiche retournée, toutes les lignes en orange avec la photo où l’information a été lue.", { sb: '#46513d' }),
-        im('v3-motifs', 1170, 2532, [390, 780, 1170], "Troisième version : quatre annonces sur des fonds à rayures, damier, vagues et pois de couleurs vives.", { sb: '#ffffff' })] },
+        im('v3-motifs', 1170, 2532, [390, 780, 1170], "Troisième version : quatre annonces sur des fonds à rayures, damier, vagues et pois de couleurs vives.", { sb: '#ffffff' }),
+        im('v4-retournee', 1170, 2532, [390, 780, 1170], "Quatrième version : l’envers rouge de l’annonce du hoodie, avec la source de chaque information. L’annonce elle-même n’est plus visible.", { sb: '#fbfaf8' })] },
       { text: [
-        "<b>Version 1.</b> Chaque champ avait sa coche verte. Mais c’est l’IA qui se donnait ces coches, et une colonne de coches pousse à ne rien lire.",
-        "<b>Version 2.</b> L’annonce se retournait déjà. Mais l’orange voulait dire à la fois « voici la preuve » et « je doute », et le seul vrai doute se perdait au milieu.",
-        "<b>Version 3.</b> Chaque vêtement avait son motif et ses deux couleurs : on remarquait les motifs avant les vêtements. J’ai tout retiré, sauf une couleur.",
-        "Une <a href=\"https://arxiv.org/abs/2102.09692\" target=\"_blank\" rel=\"noopener\">étude de 2021<span class=\"sr-only\"> (nouvel onglet)</span></a> auprès de 199 personnes m’a aidé à trancher : expliquer les choix d’une IA ne semble pas réduire la confiance aveugle, alors qu’obliger à réfléchir la réduit. L’app ne demande donc un effort que là où elle doute : trois questions pour quatre annonces."] },
+        "<b>Version 1.</b> Chaque information avait déjà sa source. Je l’ai gardée, et j’ai retiré les coches vertes, qui donnaient envie de tout valider sans lire.",
+        "<b>Versions 2 et 3.</b> L’annonce se retournait pour montrer ses sources, d’abord en orange, puis avec un motif par vêtement. J’en ai gardé les vêtements en grand, et j’ai réduit les couleurs à une seule.",
+        "<b>Version 4.</b> L’annonce se retournait comme une veste, sur un envers rouge. Le geste me plaisait, mais il cachait l’annonce au moment où on la vérifiait, et il fallait passer deux fois sur chaque vêtement : une fois pour les questions, une fois pour la relecture.",
+        "<b>Version actuelle.</b> La doublure s’ouvre sous la ligne qu’on touche, et les questions se posent au même endroit. On passe donc une seule fois sur chaque annonce, et on peut tout corriger sans changer d’écran.",
+        "Une <a href=\"https://arxiv.org/abs/2102.09692\" target=\"_blank\" rel=\"noopener\">étude de 2021<span class=\"sr-only\"> (nouvel onglet)</span></a> auprès de 199 personnes m’a aidé à trancher un autre point : faire réfléchir la personne avant de lui donner l’avis de l’IA l’aide à garder un regard critique. L’app pose donc trois questions pour quatre annonces, et elle donne son avis après la réponse."] },
 
       { head: "L’identité" },
-      { layout: 'full', caption: "Le logo empile deux étiquettes : devant, l’annonce que voient les acheteurs ; derrière, sa doublure, que seul le vendeur voit. L’app reprend ces deux faces.", items: [
-        im('faces', 2200, 1238, [1100, 2200], "Deux téléphones côte à côte : l’annonce du hoodie avec ses photos et ses champs modifiables, puis son envers rouge, qui donne la source de chaque information.")] },
-      { text: ["Le rouge vient du logo. Dans l’app, il ne sert qu’à deux choses : l’envers de l’annonce, et le geste à faire ensuite, comme « Valider cette annonce ». Tout le reste est en noir et en blanc chaud, pour que les vêtements ressortent. Les gestes restent ceux d’une app de téléphone ordinaire."] },
+      { layout: 'full', caption: "Le logo empile deux étiquettes : l’annonce devant, sa doublure derrière. Le même dessin sert d’icône à l’app.", items: [
+        im('logo', 2200, 1238, [1100, 2200], "Le logo Doublure, deux étiquettes rouges l’une sur l’autre suivies du nom en noir, sur fond clair. À droite, sur fond noir, le logo en blanc et l’icône de l’app, les deux étiquettes blanches sur un carré rouge, en trois tailles.")] },
+      { layout: 'full', caption: "L’app reprend ces deux faces : le blanc pour l’annonce, le rouge pour sa doublure", items: [
+        im('faces', 2200, 1238, [1100, 2200], "Deux téléphones côte à côte : l’annonce du t-shirt, blanche, avec ses photos et ses lignes, puis la même annonce avec la ligne « Taille » ouverte sur un panneau rouge qui montre l’étiquette.")] },
+      { text: ["Dans l’app, le rouge est la voix de Doublure : ce qu’elle a lu, ce qu’elle demande. Le noir sert à agir, comme pour « Valider cette annonce ». Le reste est blanc, pour que les vêtements ressortent. Les prix reprennent la forme de l’étiquette du logo."] },
 
-      { head: "Ce que je sais, et ce que je ne sais pas" },
+      { head: "Où en est Doublure" },
       { text: [
-        "<b>Ce que je sais.</b> Sur les 10 annonces que j’ai pu revérifier le 18 décembre 2026, 7 sont vendues, 2 sont en ligne et j’en ai retiré une. Ma façon de remplir les annonces fonctionne pour mes articles.",
-        "<b>Ce que je ne sais pas.</b> Le concept, lui, n’a été essayé que par moi. Rien ne prouve encore qu’on relit mieux avec une doublure.",
-        "<b>Ce que je testerais en premier.</b> Je ferais essayer l’app à cinq vendeurs, avec leurs propres vêtements, en glissant exprès une erreur dans chaque série. Je compterais d’abord combien d’entre eux trouvent l’erreur, puis le temps gagné."] },
-      { head: "Le prototype" },
-      { text: ["J’ai construit le prototype avec Claude Code, en HTML, CSS, JavaScript et three.js, et j’ai détouré les vêtements avec PhotoCraft. L’annonce qui se retourne n’est pas une vidéo : elle suit le doigt. Sans 3D, ou si le mouvement réduit est activé, elle change de face d’un coup et tout reste utilisable."] }
+        "<b>Ce qu’on peut essayer.</b> Le prototype se parcourt en entier, des photos à la publication, avec mes vraies photos et mes vraies annonces. La lecture des photos et la connexion à Vinted y sont simulées. Les annonces, elles, ont bien servi : sur les 10 que j’ai pu revérifier le 18 décembre 2026, 7 sont vendues.",
+        "<b>Ce qu’il faudrait pour la sortir.</b> Vinted a une <a href=\"https://pro-docs.svc.vinted.com/\" target=\"_blank\" rel=\"noopener\">connexion officielle<span class=\"sr-only\"> (nouvel onglet)</span></a> pour publier depuis un autre outil. Elle est réservée à certains vendeurs professionnels, et <a href=\"https://www.vinted.fr/terms_and_conditions\" target=\"_blank\" rel=\"noopener\">ses conditions<span class=\"sr-only\"> (nouvel onglet)</span></a> interdisent les robots non autorisés. Doublure suppose donc que Vinted l’ouvre aux particuliers.",
+        "<b>Ce qui la distingue.</b> D’après sa page, l’app <a href=\"https://apps.apple.com/app/id6761385561\" target=\"_blank\" rel=\"noopener\">VintSnap<span class=\"sr-only\"> (nouvel onglet)</span></a> écrit déjà une annonce à partir des photos, qu’on colle ensuite dans Vinted. Doublure ajoute la relecture : elle montre d’où vient chaque information, et elle pose une question quand la photo ne suffit pas.",
+        "<b>La suite.</b> Pour l’instant, je suis le seul à l’avoir essayée. Je veux la confier à cinq vendeurs, avec leurs propres vêtements, pour mesurer le temps gagné et vérifier qu’ils repèrent une erreur glissée exprès."] },
+      { head: "Comment c’est fabriqué" },
+      { text: ["J’ai construit le prototype avec Claude Code, en HTML, CSS et JavaScript, et j’ai détouré les vêtements avec PhotoCraft. Il s’utilise au doigt, à la souris et au clavier, et ses animations s’arrêtent si le mouvement réduit est activé."] }
     ]
   },
   {
