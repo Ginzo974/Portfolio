@@ -464,12 +464,12 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     hero: '(max-width: 760px) 100vw, min(calc(100vw - 64px), 1616px)',
     heroBrowser: '(max-width: 760px) 62vw, min(calc(100vw - 88px), 1616px)',   // fenêtre sur toute la largeur de la fiche
     heroPhone: '(max-width: 760px) 50vw, 300px',
-    full: '(max-width: 760px) calc(100vw - 32px), min(calc(100vw - 64px), 2240px)',
-    inset: '(max-width: 1100px) calc(100vw - 48px), min(calc(100vw - 64px), 2240px)',
-    pair: '(max-width: 760px) calc(100vw - 32px), min(calc(50vw - 44px), 1110px)',
-    aside: '(max-width: 1100px) calc(100vw - 48px), min(calc(58vw - 30px), 1300px)',
-    browser: '(max-width: 760px) calc(100vw - 64px), min(calc(100vw - 64px), 2240px)',
-    'browser-pair': '(max-width: 760px) calc(100vw - 64px), min(calc(50vw - 44px), 1110px)',
+    full: '(max-width: 760px) calc(100vw - 32px), min(calc(100vw - 64px), 1900px)',
+    inset: '(max-width: 1100px) calc(100vw - 48px), min(calc(100vw - 64px), 1900px)',
+    pair: '(max-width: 760px) calc(100vw - 32px), min(calc(50vw - 44px), 940px)',
+    aside: '(max-width: 1100px) calc(100vw - 48px), min(calc(100vw - 64px), 1900px)',
+    browser: '(max-width: 760px) calc(100vw - 64px), min(calc(100vw - 64px), 1900px)',
+    'browser-pair': '(max-width: 760px) calc(100vw - 64px), min(calc(50vw - 44px), 940px)',
     steps: '(max-width: 760px) calc(100vw - 48px), (max-width: 1100px) calc(50vw - 40px), 24vw',
     team: '(max-width: 1100px) 112px, 19vw',
     phones: '(max-width: 760px) 62vw, clamp(180px, 24vw, 530px)'
@@ -509,16 +509,18 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   // vidéo verticale et « à quoi ça sert » : l'un à côté de l'autre, sinon la moitié de l'écran reste vide
   const demoBrief = p => p.video && p.video.h > p.video.w && p.gallery && p.gallery[0].brief ? p.gallery[0] : null;
   function gallery(p) {
-    // un chapitre se lit toujours dans le même ordre : titre, explication à côté, puis les images et leur légende
+    // un chapitre se lit toujours dans le même ordre : titre et explication, puis les images, puis leur légende dessous
     const G = p.gallery.slice(demoBrief(p) ? 1 : 0), said = new Set();
-    const paras = g => `<div class="g-text">${g.text.map(t => `<p>${t}</p>`).join('')}</div>`;
+    const paras = g => `<div class="g-text">${[].concat(g.text).map(t => `<p>${t}</p>`).join('')}</div>`;
     return G.map((g, i) => {
       if (g.head) {
-        const end = G.findIndex((x, k) => k > i && x.head), t = G.slice(i + 1, end < 0 ? undefined : end).find(x => x.text && !x.layout);
+        const end = G.findIndex((x, k) => k > i && x.head), sec = G.slice(i + 1, end < 0 ? undefined : end), as = sec.filter(x => x.layout === 'aside');
+        // une seule image commentée dans le chapitre : son commentaire est l'explication du chapitre
+        const t = sec.find(x => x.text && !x.layout) || (as.length === 1 && as[0]);
         if (t) said.add(t);
         return `<div class="g-chap"><h4 class="g-head">${g.head}</h4>${t ? paras(t) : ''}</div>`;
       }
-      if (said.has(g)) return '';
+      if (said.has(g) && !g.layout) return '';
       if (g.say) return `<p class="g-say">${g.say}</p>`;
       if (g.brief) return briefHTML(g);
       if (g.steps) return `<ol class="g-steps">${g.steps.map(([t, d, m]) => `<li>${pic(p, m, SIZES.steps)}<h5>${t}</h5><p>${d}</p></li>`).join('')}</ol>`;
@@ -531,17 +533,21 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       // paire : chaque image prend une part égale à son format, les deux ont donc la même hauteur
       else if (L === 'pair') body = `<div class="g-row">${it.map(m => `<div style="--r: ${(m.w / m.h).toFixed(3)}">${zoomable(p, m, media(p, m, SIZES[L]))}</div>`).join('')}</div>`;
       else body = `<div class="g-row">${it.map(m => zoomable(p, m, media(p, m, SIZES[L]))).join('')}</div>`;
-      const cap = L === 'aside'
+      // image commentée : titre et texte avant l'image, comme un chapitre ; par trois (third), dessous
+      const noted = L === 'aside' && !said.has(g), kind = L === 'aside' && !noted ? 'full' : L, r = it[0].w / it[0].h;
+      const cap = noted
         ? `<figcaption><span class="g-cap label">${g.caption}</span>${g.text ? `<span class="g-txt">${g.text}</span>` : ''}</figcaption>`
         : `<figcaption class="label">${g.caption}</figcaption>`;
-      return `<figure class="g-item g-${L}${g.third ? ' g-third' : ''}" style="--r: ${(it[0].w / it[0].h).toFixed(3)}" role="figure" aria-label="${attr(plain(g.caption))}">${body}${cap}</figure>`;
+      // image plus haute que l'écran si elle prenait toute la colonne : limitée en hauteur et centrée
+      const tall = it.length === 1 && r < 1.28 && !g.third;
+      return `<figure class="g-item g-${kind}${g.third ? ' g-third' : ''}${tall ? ' is-tall' : ''}" style="--r: ${r.toFixed(3)}" role="figure" aria-label="${attr(plain(g.caption))}">${noted && !g.third ? cap + body : body + cap}</figure>`;
     }).join('');
   }
   /* Vidéo du prototype : muette, en boucle, avec un bouton Pause / Lecture (WCAG 2.2.2),
      posé dans un coin : les commandes du navigateur cacheraient les légendes de la vidéo.
      Rien n'est chargé avant qu'elle approche ; lecture seule si elle est à l'écran
      et sans mouvement réduit. Le texte est dans l'image : la légende le résume. */
-  const videoHTML = p => { const v = p.video; return `<figure class="case-video" style="--r: ${(v.w / v.h).toFixed(3)}" role="figure" aria-label="${attr(plain(v.caption))}">
+  const videoHTML = p => { const v = p.video; return `<figure class="case-video${v.w / v.h < 1.28 ? ' is-tall' : ''}" style="--r: ${(v.w / v.h).toFixed(3)}" role="figure" aria-label="${attr(plain(v.caption))}">
       ${vidEl(p, v.src, v, 'vidéo du prototype', 'aria-describedby="vid-desc"')}
       <figcaption class="label">${v.caption}</figcaption><p class="sr-only" id="vid-desc">${v.desc}</p></figure>`; };
   // visuel du haut d'une fiche, chargé d'avance (survol ou focus d'une ligne, bloc « Projet suivant » en vue)
@@ -649,7 +655,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       <h2 class="case-title" id="case-title" tabindex="-1">${glue(p.title)}</h2>
       ${p.subtitle ? `<p class="case-sub label">${p.subtitle}</p>` : ''}
       ${p.story ? intro : ''}
-      <dl class="case-meta label" style="--mc: ${meta.length % 3 === 0 && meta.length < 8 ? 3 : 4}">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <dl class="case-meta label" style="--mc: ${meta.length === 5 ? 5 : meta.length % 3 === 0 && meta.length < 8 ? 3 : 4}">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${heroHTML(p)}
       ${p.video ? (demoBrief(p) ? `<div class="case-demo">${videoHTML(p)}${briefHTML(demoBrief(p))}</div>` : videoHTML(p)) : ''}
       ${p.story ? '' : intro}

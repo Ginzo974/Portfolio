@@ -1,6 +1,6 @@
 """Le nom garde sa largeur sous la souris, et les images d'une fiche s'agrandissent sur place :
 ouverture, flèches, Échap (l'image d'abord, puis la fiche), focus rendu, axe-core ;
-sur grand écran, images larges et légendes collées. python tests/agrandir.py"""
+les onze fiches : une seule colonne, images d'un bord à l'autre ou centrées, légendes dessous. python tests/agrandir.py"""
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
@@ -19,7 +19,10 @@ def nom(w, h):
             for _ in range(5):
                 g.wait_for_timeout(80); pire = max([pire] + [abs(x - y) for x, y in zip(g.evaluate(W), repos)])
             bouge = bouge or g.evaluate("[...document.querySelectorAll('.name .ch')].some(c => +(c.style.getPropertyValue('--w') || 100) > 110)")
-        b.close(); return [(f'{w} : les lettres suivent la souris', bouge), (f'{w} : la ligne garde sa largeur (écart {pire:.1f} px)', pire <= 2)]
+        # à l'arrivée, le masque de LOUIS s'arrête avant la fiche candidat, sans rogner les lettres au repos
+        m = g.evaluate("""() => { const l = document.querySelector('.name-line--2'), fs = parseFloat(getComputedStyle(l).fontSize), bas = l.getBoundingClientRect().bottom - parseFloat(getComputedStyle(l).clipPath.split(' ')[2]);
+          return [bas - document.querySelector('.name-photo').getBoundingClientRect().bottom, document.querySelector('.brief').getBoundingClientRect().top - bas, fs]; }""")
+        b.close(); return [(f'{w} : LOUIS arrive sans passer sur la fiche candidat {m}', m[1] >= 0 and m[0] >= .012 * m[2])] + [(f'{w} : les lettres suivent la souris', bouge), (f'{w} : la ligne garde sa largeur (écart {pire:.1f} px)', pire <= 2)]
 
 
 def image(w, h, reduce):
@@ -40,20 +43,26 @@ def image(w, h, reduce):
 
 
 def grand(ids):
-    """Écran de 2300 px : images larges, légende collée, texte du chapitre à côté du titre et assez grand."""
+    """Une seule colonne, à 2300 et à 1440 px : la fiche est centrée ; chaque image va d'un bord à l'autre ou est
+    centrée ; sa légende est dessous, jamais à côté ; le texte du chapitre est face au titre et assez grand."""
     R = []
     with sync_playwright() as p:
         b = p.chromium.launch(channel='msedge')
         for i in ids:
-            g = b.new_page(viewport={'width': 2300, 'height': 1180}, reduced_motion='reduce'); g.goto(f'{B}/#{i}'); g.wait_for_selector('.case-title'); g.wait_for_timeout(900)
-            bad = g.evaluate("""() => { const R = e => e.getBoundingClientRect(), bad = [];
-              document.querySelectorAll('.case .g-item, .case .case-video').forEach(f => { const m = R(f.firstElementChild), c = R(f.querySelector('figcaption')), w = R(f).width, n = f.querySelector('figcaption').textContent.slice(0, 30);
-                if (f.matches('.g-full, .g-inset, .g-browser') && m.width < w * .74) bad.push('image étroite : ' + n);
-                if (c.left - m.right > 130 || c.top - m.bottom > 60) bad.push('légende loin : ' + n); });
-              document.querySelectorAll('.g-chap').forEach(c => { const t = c.querySelector('.g-text'); if (t && Math.abs(R(t).top - R(c.firstElementChild).top) > 4) bad.push('texte sous le titre : ' + c.firstElementChild.textContent); });
-              document.querySelectorAll('.g-text p, .g-txt, .case-cols p, .g-brief dd').forEach(e => { if (parseFloat(getComputedStyle(e).fontSize) < 21) bad.push('petit texte : ' + e.textContent.slice(0, 30)); });
-              return bad; }""")
-            R.append((f'2300 {i} : {bad}', not bad)); g.close()
+            for w, h in ((2300, 1180), (1440, 900)):
+                g = b.new_page(viewport={'width': w, 'height': h}, reduced_motion='reduce'); g.goto(f"{B}/{'brand/' if i in ('pop-mart-bumi', 'meoow', 'les-dieux') else ''}#{i}"); g.wait_for_selector('.case-title'); g.wait_for_timeout(900)
+                bad = g.evaluate("""() => { const R = e => e.getBoundingClientRect(), bad = [], body = document.querySelector('.case-body'), sheet = R(document.querySelector('.case-sheet')), cs = getComputedStyle(body);
+                  const L = R(body).left + parseFloat(cs.paddingLeft), D = R(body).right - parseFloat(cs.paddingRight), sw = document.querySelector('.case-sheet').clientWidth;
+                  if (Math.abs((L - sheet.left) - (sheet.left + sw - D)) > 2) bad.push('fiche décentrée');
+                  document.querySelectorAll('.case-hero, .case .g-item:not(.g-third), .case .case-video').forEach(f => { const m = [...f.querySelectorAll('img, video, .phone, .browser')].map(R).filter(r => r.width > 60), c = f.querySelector('figcaption'), n = c ? c.textContent.slice(0, 30) : 'visuel du haut';
+                    const l = Math.min(...m.map(r => r.left)), r = Math.max(...m.map(r => r.right)), bas = Math.max(...m.map(r => r.bottom)), haut = Math.min(...m.map(r => r.top));
+                    if (Math.abs((l - L) - (D - r)) > 3) bad.push(`image décentrée ${Math.round(l - L)}/${Math.round(D - r)} : ${n}`);
+                    if (c && getComputedStyle(c).textAlign === 'center' && Math.abs(R(c).left + R(c).right - L - D) > 4) bad.push('légende décentrée : ' + n);
+                    if (c && R(c).top < bas - 1 && R(c).bottom > haut + 1) bad.push('légende à côté : ' + n); });
+                  document.querySelectorAll('.g-chap').forEach(c => { const t = c.querySelector('.g-text'); if (t && Math.abs(R(t).top - R(c.firstElementChild).top) > 4) bad.push('texte sous le titre : ' + c.firstElementChild.textContent); });
+                  if (innerWidth > 1900) document.querySelectorAll('.g-text p, .g-txt, .case-cols p, .g-brief dd, .g-item figcaption.label').forEach(e => { if (parseFloat(getComputedStyle(e).fontSize) < 20) bad.push('petit texte : ' + e.textContent.slice(0, 30)); });
+                  return bad; }""")
+                R.append((f'{w} {i} : {bad}', not bad)); g.close()
         b.close()
     return R
 
@@ -61,7 +70,7 @@ def grand(ids):
 if __name__ == '__main__':
     with ThreadPoolExecutor(4) as x:
         J = [x.submit(nom, 1440, 900), x.submit(nom, 2560, 1279), x.submit(image, 1440, 900, False), x.submit(image, 390, 844, False), x.submit(image, 1440, 900, True),
-             x.submit(grand, ['veto', 'doublure', 'wei', 'quasar']), x.submit(grand, ['one-piece', 'lezgo', 'livre-blanc', 'lco'])]
+             *[x.submit(grand, i) for i in (['veto', 'doublure', 'wei'], ['quasar', 'one-piece', 'lezgo', 'livre-blanc'], ['lco', 'pop-mart-bumi', 'meoow', 'les-dieux'])]]
         R = [r for j in J for r in j.result()]
     bad = [n for n, v in R if not v]; [print('  à revoir', n) for n in bad]
     print(f'{len(R)} contrôles :', 'OK' if not bad else f'{len(bad)} à revoir'); sys.exit(bool(bad))

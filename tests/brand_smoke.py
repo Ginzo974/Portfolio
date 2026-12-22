@@ -209,14 +209,14 @@ with sync_playwright() as p:
         for w, h, mob in ((1440, 900, False), (1024, 768, False), (390, 844, True)):
             c2, m = ctx_page(b, w, h, mobile=mob)
             load(m); m.wait_for_timeout(800)
-            out[w] = m.evaluate("""[getComputedStyle(document.querySelector('.work-list--grid')).gridTemplateColumns.split(' ').length,
-              new Set([...document.querySelectorAll('.work-list--grid .card-cover')].map(e => Math.round(e.getBoundingClientRect().width))).size,
+            out[w] = m.evaluate("""[(() => { const n = {}; document.querySelectorAll('.work-list--grid .card-cover').forEach(e => { const r = e.getBoundingClientRect(), y = Math.round(r.top); (n[y] = n[y] || []).push(Math.round(r.width)); }); return Object.values(n).map(v => v.length).join(''); })(),
+              Math.max(...[...document.querySelectorAll('.work-list--grid')].map(l => Math.abs(l.getBoundingClientRect().right - l.lastElementChild.getBoundingClientRect().right))) < 2,
               (() => { const r = document.querySelector('.card-cover').getBoundingClientRect(); return Math.round(r.height / r.width * 100) / 100; })(),
               document.documentElement.scrollWidth <= innerWidth]""")
             c2.close()
-        ok = out[1440][0] == 2 and out[1024][0] == 2 and out[390][0] == 1 and all(v[1] == 1 and v[2] == 0.78 and v[3] for v in out.values())
-        return ok, f'[cols, distinct widths, cover ratio, no overflow] = {out}'
-    check('brand grid: 2 / 2 / 1 columns at 1440 / 1024 / 390, equal landscape covers, no horizontal scroll', columns)
+        ok = out[1440][0] == '2223' and out[1024][0] == '2223' and out[390][0] == '1' * 9 and all(v[1] and v[2] == 0.78 and v[3] for v in out.values())
+        return ok, f'[cards per row, last row filled, cover ratio, no overflow] = {out}'
+    check('brand grid: rows of 2, 2, 2, 3 at 1440 and 1024, one column at 390, landscape covers, no horizontal scroll', columns)
 
     # ---------------- mobile ----------------
     ctx, pg = ctx_page(b, 390, 844, mobile=True)
