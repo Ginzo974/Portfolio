@@ -671,7 +671,6 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     watchCase(ni);
     fitCaseTitle();
     resetShare();
-    lockWidths(caseEl);
     sheet.scrollTop = 0;
   }
 
@@ -943,6 +942,8 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     back.focus({ preventScroll: true });
     return ok;
   }
+  // le bouton garde sa largeur le temps de dire « Copié », rien ne bouge autour
+  const tenir = b => { b.style.width = b.getBoundingClientRect().width + 'px'; };
   shareBtn.addEventListener('click', async () => {
     const p = PROJECTS[current];
     if (!p) return;
@@ -952,7 +953,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       catch (e) { if (e.name === 'AbortError') return; }
     }
     if (!(await copyText(url, shareBtn))) return;
-    shareBtn.classList.add('is-done');
+    tenir(shareBtn); shareBtn.classList.add('is-done');
     shareLbl.textContent = 'Copié';
     shareSr.textContent = '';
     shareMsg.textContent = 'Lien copié';
@@ -962,7 +963,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   // aussi à chaque changement de projet : « Copié » ne vaut que pour la fiche copiée
   function resetShare() {
     clearTimeout(shareT);
-    shareBtn.classList.remove('is-done');
+    shareBtn.classList.remove('is-done'); shareBtn.style.width = '';
     shareLbl.textContent = 'Lien';
     shareSr.textContent = SHARE_SR;
     shareMsg.textContent = '';
@@ -2276,13 +2277,13 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   $$('a', topNav).forEach(a => a.addEventListener('pointerenter', () => moveInd(topNav, a)));
   topNav.addEventListener('pointerleave', () => placeInd(topNav));
 
-  /* ---------- Boutons : largeur de l'état survolé ----------
-     Au survol, le libellé s'élargit (style.css). Chaque contrôle reçoit en
-     min-width sa largeur survolée, mesurée pour tous d'un coup : rien ne
-     bouge autour. Relancé avec refit (polices, largeur) et à chaque fiche. */
-  const WIDE = '.btn, .links a, .live a, .case-site, .case-share';
-  function lockWidths(scope = document) {
-    const els = $$(WIDE, scope);
+  /* ---------- Liens en ligne : largeur de l'état survolé ----------
+     Au survol, ces trois liens de texte s'élargissent (style.css) : chacun reçoit en
+     min-width sa largeur survolée, rien ne bouge autour. Les boutons, eux, gardent
+     leur vraie largeur. Relancé avec refit (polices, largeur). */
+  const WIDE = '.live a';
+  function lockWidths() {
+    const els = $$(WIDE);
     els.forEach(el => { el.style.minWidth = ''; el.classList.add('is-measure', 'is-still'); });
     const ws = els.map(el => el.getBoundingClientRect().width);   // 0 : caché (fiche fermée)
     els.forEach((el, k) => { if (ws[k]) el.style.minWidth = ws[k] + 'px'; el.classList.remove('is-measure'); });
@@ -2404,13 +2405,13 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   let mailT = 0;
   mailCopy.addEventListener('click', async () => {
     if (!(await copyText(MAIL, mailCopy))) return;
-    mailCopy.classList.add('is-done');
+    tenir(mailCopy); mailCopy.classList.add('is-done');
     mailLbl.textContent = 'Copié';
     mailSr.textContent = '';
     mailMsg.textContent = 'Adresse copiée';
     clearTimeout(mailT);
     mailT = setTimeout(() => {
-      mailCopy.classList.remove('is-done');
+      mailCopy.classList.remove('is-done'); mailCopy.style.width = '';
       mailLbl.textContent = 'Copier';
       mailSr.textContent = MAIL_SR;
       mailMsg.textContent = '';

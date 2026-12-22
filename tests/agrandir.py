@@ -67,9 +67,31 @@ def grand(ids):
     return R
 
 
+def marges(w, h, u):
+    """Chaque bouton bordé ou plein a la même marge à gauche et à droite, avant et après « Copié »."""
+    R = []
+    JS = """() => { const bad = []; document.querySelectorAll('.btn, .case-nav > *, .links a, .inspect-btn, .mail-copy, .lab-copy, .g-play, .demo-btn').forEach(e => {
+      const r = e.getBoundingClientRect(); if (!r.width || getComputedStyle(e).visibility === 'hidden') return;
+      let l = 1e9, d = -1e9, n; const vu = q => { if (q.width > 1) { l = Math.min(l, q.left); d = Math.max(d, q.right); } }, w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      while (n = w.nextNode()) { if (!n.data.trim()) continue; const c = getComputedStyle(n.parentElement); if (c.clipPath !== 'none' || c.position === 'absolute' || c.display === 'none') continue;
+        const g = document.createRange(); g.selectNodeContents(n); [...g.getClientRects()].forEach(vu); }
+      e.querySelectorAll('svg, kbd, .dot, i').forEach(s => { if (getComputedStyle(s).display !== 'none') vu(s.getBoundingClientRect()); });
+      const a = l - r.left, b = r.right - d; if (l < 1e8 && (Math.abs(a - b) > 1.5 || a < 5)) bad.push(`${e.innerText.trim().slice(0, 24) || e.className} ${a.toFixed(1)}/${b.toFixed(1)}`); }); return bad; }"""
+    X = "[...document.querySelectorAll('.case-nav > *')].map(e => Math.round(e.getBoundingClientRect().left))"
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel='msedge'); c = b.new_context(viewport={'width': w, 'height': h}, reduced_motion='reduce', has_touch=w < 700, is_mobile=w < 700, permissions=['clipboard-read', 'clipboard-write'])
+        g = c.new_page(); g.goto(B + u); g.wait_for_timeout(1500); bad = g.evaluate(JS); R.append((f'{w} {u} marges des boutons {bad}', not bad))
+        if '#' in u and w > 700:
+            x = g.evaluate(X); g.click('.case-share'); g.wait_for_timeout(200); bad = g.evaluate(JS); y = g.evaluate(X)
+            R.append((f'{w} {u} « Copié » : marges égales, rien ne bouge {bad} {x} {y}', not bad and x == y and g.text_content('.case-share-lbl') == 'Copié'))
+        b.close()
+    return R
+
+
 if __name__ == '__main__':
     with ThreadPoolExecutor(4) as x:
         J = [x.submit(nom, 1440, 900), x.submit(nom, 2560, 1279), x.submit(image, 1440, 900, False), x.submit(image, 390, 844, False), x.submit(image, 1440, 900, True),
+             *[x.submit(marges, *a) for a in ((2300, 1180, '/'), (2300, 1180, '/#veto'), (1440, 900, '/#wei'), (1440, 900, '/brand/'), (390, 844, '/'), (390, 844, '/#doublure'))],
              *[x.submit(grand, i) for i in (['veto', 'doublure', 'wei'], ['quasar', 'one-piece', 'lezgo', 'livre-blanc'], ['lco', 'pop-mart-bumi', 'meoow', 'les-dieux'])]]
         R = [r for j in J for r in j.result()]
     bad = [n for n, v in R if not v]; [print('  à revoir', n) for n in bad]

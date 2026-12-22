@@ -814,16 +814,16 @@ with sync_playwright() as p:
     load(pg); pg.evaluate(VT_HOOK); pg.wait_for_timeout(2200)
     def p10_btn():
         n = pg.evaluate("document.querySelectorAll('[data-magnetic]').length")
-        js = "(() => { const a = document.querySelector('.tools .btn--accent'), g = document.querySelector('.tools .inspect-btn'); return [a.offsetWidth, g.getBoundingClientRect().x, getComputedStyle(a).transform, getComputedStyle(a.querySelector('.lbl')).getPropertyValue('--bw').trim()]; })()"
+        js = "(() => { const a = document.querySelector('.tools .btn--accent'), g = document.querySelector('.tools .inspect-btn'); return [a.offsetWidth, g.getBoundingClientRect().x, getComputedStyle(a).transform, getComputedStyle(a, '::before').transform]; })()"
         pg.mouse.move(5, 400); pg.wait_for_timeout(300)
         b0 = pg.evaluate(js)
         bx = pg.locator('.tools .btn--accent').bounding_box()
         pg.mouse.move(bx['x'] + bx['width'] * .8, bx['y'] + bx['height'] * .3, steps=4); pg.wait_for_timeout(550)
         b1 = pg.evaluate(js)
         pg.mouse.move(5, 400)
-        ok = n == 0 and b1[3] == '112' and abs(b1[0] - b0[0]) <= .5 and abs(b1[1] - b0[1]) <= .5 and b1[2] == 'none'
+        ok = n == 0 and b1[3] != b0[3] and abs(b1[0] - b0[0]) <= .5 and abs(b1[1] - b0[1]) <= .5 and b1[2] == 'none'
         return ok, f'magnetic={n} before={b0} hover={b1}'
-    check('P10 desktop: no magnetic buttons, width hover (--bw 112) without layout shift', p10_btn)
+    check('P10 desktop: no magnetic buttons, hover fills the button without layout shift', p10_btn)
     def p10_scroll():
         mt = p10_top(pg, '#methode .sec-title')
         p10_y(pg, mt - 900 * .9); pg.wait_for_timeout(400)
