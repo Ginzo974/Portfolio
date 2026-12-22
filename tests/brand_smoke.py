@@ -90,12 +90,12 @@ with sync_playwright() as p:
     check('brand: local URLs root-absolute, 6 CV links to the brand PDF, brand assets served', local_urls)
 
     def order():
-        r = pg.evaluate("""[...document.querySelectorAll('.work-list--grid > li > .work-row')].map(b => [b.querySelector('.n').textContent,
+        r = pg.evaluate("""[...document.querySelectorAll('.work-list--grid > li > .work-row')].map(b => [!!b.querySelector('.n'),
             b.querySelector('.ttl').textContent.replace(/\\u00a0/g, ' ').replace(/\\u2060/g, ''), !!b.querySelector('.card-cover img'), b.querySelector('.meta').textContent])""")
         titles = [x[1] for x in r]
         nums = [x[0] for x in r]
-        return titles == TITLES and nums == [f'{i:02d}' for i in range(1, 10)] and all(x[2] for x in r), f'{len(r)} cards: {titles}'
-    check('brand desktop: 9 cards in the brand order, numbered, each with a cover', order)
+        return titles == TITLES and not any(nums) and len(r) == 9 and all(x[2] for x in r), f'{len(r)} cards: {titles}'
+    check('brand desktop: 9 cards in the brand order, without numbers, each with a cover', order)
 
     def grid_modes():
         r = pg.evaluate("""[document.querySelector('.work-list').classList.contains('work-list--thumbs'), getComputedStyle(document.querySelector('.work-head')).display,

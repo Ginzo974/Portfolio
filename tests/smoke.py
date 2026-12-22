@@ -118,9 +118,9 @@ with sync_playwright() as p:
         pg.evaluate("navigator.clipboard.writeText('x')")
         pg.locator('.mail-copy').click(); pg.wait_for_timeout(150)
         lbl = pg.text_content('.mail-copy'); clip = pg.evaluate('navigator.clipboard.readText()')
-        k = pg.evaluate("[document.querySelectorAll('.chips, .kit-skills').length, document.querySelectorAll('.kit-table > div').length, document.querySelector('.contact-avail span').textContent === document.querySelector('.brief [data-avail]').textContent]")
+        k = pg.evaluate("[document.querySelectorAll('.chips, .kit-skills').length, document.querySelectorAll('.kit-table > div').length, !!document.querySelector('.brief [data-avail]')]")
         return lbl == 'Copié' and clip == pg.get_attribute('.mail', 'data-mail') and k == [0, 5, True], f'label={lbl} clip={clip} kit/avail={k}'
-    check('P9: Copier copies the address, kit table has 5 rows, availability matches the hero', p9_copy)
+    check('P9: Copier copies the address, kit table has 5 rows, availability stated in the hero', p9_copy)
     check('desktop: no errors after interactions', lambda: (not pg.errs, pg.errs[:3]))
     ctx.close()
 
@@ -385,7 +385,7 @@ with sync_playwright() as p:
             g = c2.new_page(); g.goto(BASE + Q, wait_until='load'); g.wait_for_selector('html.is-ready', state='attached'); g.wait_for_timeout(1800)
             out[w] = g.evaluate("[Math.round(document.querySelector('.name').getBoundingClientRect().height), Math.round(document.querySelector('.hero').getBoundingClientRect().height), Math.round(document.querySelector('.hero .wrap').getBoundingClientRect().width), document.documentElement.scrollWidth <= document.documentElement.clientWidth]")
             c2.close()
-        ok = (out[844][0] <= .58 * 390 + 4 and out[1024][1] <= 900 and out[1920][2] >= out[1919][2] and 1680 < out[2560][2] <= 2080
+        ok = (out[844][0] <= .58 * 390 + 4 and out[1024][1] <= 900 and out[1920][2] >= out[1919][2] and 1680 < out[2560][2] <= 2560 and out[2560][1] <= 1440 and out[1920][1] <= 1000
               and all(v[3] for v in out.values()))
         return ok, f'[name h, hero h, wrap w, no overflow] = {out}'
     check('P4: landscape name cap, tall tablet hero, wide max never shrinks at 1920, no overflow', p4_viewports)
@@ -787,10 +787,10 @@ with sync_playwright() as p:
         mid = pg.evaluate("[...document.querySelectorAll('.mail-txt .ch')].some(c => (c.style.getPropertyValue('--w') || '100') !== '100')")
         pg.mouse.move(5, 5); pg.wait_for_timeout(1500)
         end = pg.evaluate("[...document.querySelectorAll('.mail-txt .ch')].every(c => (c.style.getPropertyValue('--w') || '100') === '100')")
-        lab = pg.evaluate("[document.querySelector('.mail').getAttribute('aria-label'), document.querySelector('.mail-hint').textContent, document.querySelector('.toast') ? document.querySelector('.toast').textContent : '']")
-        ok = mid and end and lab[0] == 'Écrivez-moi\u202f: écrire à quentin.louis97400@gmail.com' and 'messagerie' in lab[1] and 'mailto' in lab[2] and not pg.errs
+        lab = pg.evaluate("[document.querySelector('.mail').getAttribute('aria-label'), document.querySelector('.mail-addr').textContent, document.querySelector('.toast') ? document.querySelector('.toast').textContent : '']")
+        ok = mid and end and lab[0] == 'Écrivez-moi\u202f: écrire à quentin.louis97400@gmail.com' and lab[1] == 'quentin.louis97400@gmail.com' and 'mailto' in lab[2] and not pg.errs
         return ok, f'ripple={mid} rest={end} label/hint/toast={lab} errs={pg.errs[:2]}'
-    check('P9v desktop: ÉCRIVEZ-MOI ripples then rests, opens the mail app (guarded under webdriver), honest label and hint', p9v_ripple)
+    check('P9v desktop: ÉCRIVEZ-MOI ripples then rests, opens the mail app (guarded under webdriver), honest label, address shown', p9v_ripple)
     ctx.close()
     ctx, pg = ctx_page(b, mobile=True)
     load(pg); pg.wait_for_timeout(2000)
@@ -799,8 +799,8 @@ with sync_playwright() as p:
         r = pg.evaluate("""(() => { const l = document.querySelector('.links'); const tops = new Set([...l.querySelectorAll('a')].map(a => Math.round(a.getBoundingClientRect().top)));
           return [getComputedStyle(l).display, getComputedStyle(l).gridTemplateColumns.split(' ').length, tops.size, getComputedStyle(document.querySelector('.mail-sub')).flexDirection,
             document.querySelector('.mail').getAttribute('aria-label').startsWith('Écrivez-moi\u202f: écrire'), document.documentElement.scrollWidth <= innerWidth]; })()""")
-        return r == ['grid', 2, 2, 'column', True, True] and not pg.errs, f'{r} errs={pg.errs[:2]}'
-    check('P9v 390 touch: links 2x2 grid, stacked address, honest label, no horizontal scroll', p9v_mobile)
+        return r == ['grid', 3, 1, 'column', True, True] and not pg.errs, f'{r} errs={pg.errs[:2]}'
+    check('P9v 390 touch: three links on one row, stacked address, honest label, no horizontal scroll', p9v_mobile)
     ctx.close()
 
     # ---------------- P10 (motion language) ----------------

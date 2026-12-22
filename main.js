@@ -64,9 +64,8 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     <li><button class="work-row" type="button" data-i="${i}" style="--d:${(i % 2) * 60}ms">
       ${cardVisual(p)}
       <span class="card-txt">
-        <span class="n mono" aria-hidden="true">${pad(i + 1)}</span>
         <span class="ttl">${glue(p.title)}</span>
-        <span class="meta mono"><span>${p.kind}</span><span class="sep"> · </span><span class="meta-yr">${p.year}</span></span>${liveTag(p)}
+        <span class="meta label"><span>${p.kind}</span><span class="sep"> · </span><span class="meta-yr">${p.year}</span></span>${liveTag(p)}
         <span class="card-summary">${attr(p.summary || p.role)}</span>
       </span>
       <span class="sr-only"> Ouvrir la fiche</span>
@@ -81,7 +80,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   if (moreList && PROJECTS.length > FEAT) {
     moreList.innerHTML = PROJECTS.slice(FEAT).map((p, k) => `
     <li><button class="more-row" type="button" data-i="${FEAT + k}">
-      <span class="more-ttl">${glue(p.title)}</span><span class="more-kind mono">${p.kind}${p.tag === 'Live' && !/en ligne/.test(p.kind) ? ', en ligne' : ''}</span><span class="more-yr mono">${p.year}</span>${ARROW}
+      <span class="more-ttl">${glue(p.title)}</span><span class="more-kind label">${p.kind}${p.tag === 'Live' && !/en ligne/.test(p.kind) ? ', en ligne' : ''}</span><span class="more-yr label">${p.year}</span>${ARROW}
       <span class="sr-only"> Ouvrir la fiche</span>
     </button></li>`).join('');
     moreList.parentElement.hidden = false;
@@ -250,7 +249,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
 
   /* ---------- Étirement au curseur ----------
      Les lettres proches s'élargissent, les autres se resserrent juste assez
-     pour garder la même largeur de ligne (moyenne ramenée à 100). Bornes
+     pour garder la même largeur de ligne, au pixel près (balance). Bornes
      douces : jamais en dessous de 86, pour ne plus écraser les extrémités.
      Les centres des lettres sont mesurés une fois au repos (relatifs à leur
      ligne) : pendant le mouvement, une seule lecture de position par ligne.
@@ -270,6 +269,35 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       this.tween = 0;
       this.fs = 100;
       this.hold = false;   // pendant une onde (clic sur ÉCRIVEZ-MOI), le pointeur n'agit plus
+      this.gl = null;      // largeur de chaque lettre aux chasses 86, 100 et 134, en em
+    }
+    /* Un N gagne bien plus de pixels qu'un I pour la même chasse : garder la
+       moyenne des chasses ne suffit pas, la ligne débordait ou rétrécissait. Les
+       lettres sont mesurées une fois, au premier mouvement, puis comptées en em */
+    glyphs() {
+      const at = v => { this.chars.forEach(c => c.style.setProperty('--w', v)); return this.chars.map(c => c.getBoundingClientRect().width / this.fs); };
+      const lo = at(this.min), hi = at(this.max), mid = at(100);
+      this.chars.forEach((c, i) => c.style.setProperty('--w', this.out[i]));
+      this.gl = mid.map((m, i) => ({ m, lo: (m - lo[i]) / (100 - this.min), hi: (hi[i] - m) / (this.max - 100) }));
+    }
+    // écart de largeur d'une lettre avec son repos, en em
+    gap(i, v) { const g = this.gl[i], d = v - 100, b = this.base - 100; return d * (d < 0 ? g.lo : g.hi) - b * (b < 0 ? g.lo : g.hi); }
+    // chasses entières dont la somme des largeurs reste celle du repos
+    balance(vals) {
+      if (!this.gl) this.glyphs();
+      const n = vals.length, sum = a => a.reduce((t, v, i) => t + this.gap(i, v), 0);
+      const slope = this.gl.reduce((t, g) => t + (g.lo + g.hi) / 2, 0);
+      let v = vals;
+      for (let k = 0; k < 3; k++) { const d = sum(v) / slope; v = v.map(x => x - d); }
+      const r = v.map(Math.round);
+      // l'arrondi laisse un ou deux pixels : la lettre qui les absorbe le mieux bouge d'un cran
+      for (let k = 0; k < 3; k++) {
+        const e = sum(r); let best = -1, err = Math.abs(e);
+        for (let i = 0; i < n; i++) { const x = Math.abs(e - this.gap(i, r[i]) + this.gap(i, r[i] - Math.sign(e))); if (x < err - 1e-6) { err = x; best = i; } }
+        if (best < 0) break;
+        r[best] -= Math.sign(e);
+      }
+      return r;
     }
     measure() {
       this.fs = parseFloat(getComputedStyle(this.chars[0]).fontSize) || 100;
@@ -315,9 +343,9 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       this.cur = this.cur.map((v, i) => {
         const n = v + (this.tgt[i] - v) * .14;
         if (Math.abs(this.tgt[i] - n) > .05) moving = true;
-        this.write(i, n);
         return n;
       });
+      this.balance(this.cur).forEach((v, i) => this.write(i, v));
       this.raf = moving ? requestAnimationFrame(() => this.step()) : 0;
     }
     // chaque lettre s'élargit de `from` à 100 (easeOutExpo), décalée de `stagger` ms.
@@ -475,6 +503,8 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   /* Galerie : une figure par groupe, légendée (role figure et aria-label, RGAA 1.9.1),
      et des titres de chapitre (h4). Au téléphone, les captures mobiles défilent de
      côté ; la rangée n'entre dans la tabulation que si elle défile (scrollRO). */
+  // lien vers l'image en pleine taille (clic du milieu, sans JS) ; au clic, elle s'agrandit sur place (zoom)
+  const zoomable = (p, m, inner) => m.video || m.anim ? inner : `<a class="g-zoom" href="${fullSrc(p, m)}" target="_blank" rel="noopener" aria-label="Agrandir : ${attr(plain(m.alt))}">${inner}<svg class="g-zoom-ic" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M8.5 1.5h4v4M12.5 1.5 8 6M5.5 12.5h-4v-4M1.5 12.5 6 8"/></svg></a>`;
   function gallery(p) {
     return p.gallery.map(g => {
       if (g.head) return `<h4 class="g-head">${g.head}</h4>`;
@@ -485,14 +515,13 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       if (g.text && !g.layout) return `<div class="g-text">${g.text.map(t => `<p>${t}</p>`).join('')}</div>`;
       const L = g.layout, it = g.items;
       let body;
-      if (L === 'browser' || L === 'browser-pair') body = `<div class="g-canvas">${it.map(m => browserWin(p, m, SIZES[L])).join('')}</div>`;
-      else if (L === 'phones') body = `<div class="g-canvas g-phone-row" role="region" aria-label="Captures sur téléphone : ${attr(plain(g.caption))}" data-scroll-x>${it.map(m => phoneEl(p, m, SIZES.phones)).join('')}</div>`;
-      else body = `<div class="g-row">${it.map(m => media(p, m, SIZES[L])).join('')}</div>`;
+      if (L === 'browser' || L === 'browser-pair') body = `<div class="g-canvas">${it.map(m => zoomable(p, m, browserWin(p, m, SIZES[L]))).join('')}</div>`;
+      else if (L === 'phones') body = `<div class="g-canvas g-phone-row" role="region" aria-label="Captures sur téléphone : ${attr(plain(g.caption))}" data-scroll-x>${it.map(m => zoomable(p, m, phoneEl(p, m, SIZES.phones))).join('')}</div>`;
+      else body = `<div class="g-row">${it.map(m => zoomable(p, m, media(p, m, SIZES[L]))).join('')}</div>`;
       const cap = L === 'aside'
-        ? `<figcaption><span class="g-cap mono">${g.caption}</span>${g.text ? `<span class="g-txt">${g.text}</span>` : ''}</figcaption>`
-        : `<figcaption class="mono">${g.caption}</figcaption>`;
-      const details = `<div class="g-details mono">${it.map((m, i) => `<a href="${fullSrc(p, m)}" target="_blank" rel="noopener">${it.length === 1 ? 'Voir en grand' : 'Visuel ' + (i + 1) + ' en grand'}<span class="sr-only"> : ${attr(plain(g.caption))} (nouvel onglet)</span> ${ARROW}</a>`).join('')}</div>`;
-      return `<figure class="g-item g-${L}" role="figure" aria-label="${attr(plain(g.caption))}">${body}${cap}${details}</figure>`;
+        ? `<figcaption><span class="g-cap label">${g.caption}</span>${g.text ? `<span class="g-txt">${g.text}</span>` : ''}</figcaption>`
+        : `<figcaption class="label">${g.caption}</figcaption>`;
+      return `<figure class="g-item g-${L}" role="figure" aria-label="${attr(plain(g.caption))}">${body}${cap}</figure>`;
     }).join('');
   }
   /* Vidéo du prototype : muette, en boucle, avec un bouton Pause / Lecture (WCAG 2.2.2),
@@ -501,7 +530,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
      et sans mouvement réduit. Le texte est dans l'image : la légende le résume. */
   const videoHTML = p => { const v = p.video; return `<figure class="case-video" role="figure" aria-label="${attr(plain(v.caption))}">
       ${vidEl(p, v.src, v, 'vidéo du prototype', 'aria-describedby="vid-desc"')}
-      <figcaption class="mono">${v.caption}</figcaption><p class="sr-only" id="vid-desc">${v.desc}</p></figure>`; };
+      <figcaption class="label">${v.caption}</figcaption><p class="sr-only" id="vid-desc">${v.desc}</p></figure>`; };
   // visuel du haut d'une fiche, chargé d'avance (survol ou focus d'une ligne, bloc « Projet suivant » en vue)
   const preloaded = new Set();
   function preloadHero(i) {
@@ -605,18 +634,18 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     const intro = `<div class="case-intro grid12${p.story ? ' is-first' : ''}"><p class="pitch">${p.pitch}</p></div>`;
     caseBody.innerHTML = `
       <h2 class="case-title" id="case-title" tabindex="-1">${glue(p.title)}</h2>
-      ${p.subtitle ? `<p class="case-sub mono">${p.subtitle}</p>` : ''}
+      ${p.subtitle ? `<p class="case-sub label">${p.subtitle}</p>` : ''}
       ${p.story ? intro : ''}
-      <dl class="case-meta mono" style="--mc: ${meta.length % 3 === 0 && meta.length < 8 ? 3 : 4}">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <dl class="case-meta label" style="--mc: ${meta.length % 3 === 0 && meta.length < 8 ? 3 : 4}">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${heroHTML(p)}
       ${p.video ? videoHTML(p) : ''}
       ${p.story ? '' : intro}
       ${p.cols ? `<div class="case-cols grid12 case-cols--${p.cols.length}">${p.cols.map(([h, t]) => `<section><h3>${h}</h3><p>${t}</p></section>`).join('')}</div>` : ''}
-      ${p.gallery && p.gallery.length ? `<section class="case-gallery${p.story ? ' is-story' : ''}" aria-labelledby="case-gallery-h"><h3 id="case-gallery-h" class="${p.story ? 'sr-only' : 'mono'}">${p.story ? 'L’histoire du projet' : 'Le projet en images'}</h3><div class="g-grid">${gallery(p)}</div></section>` : ''}
+      ${p.gallery && p.gallery.length ? `<section class="case-gallery${p.story ? ' is-story' : ''}" aria-labelledby="case-gallery-h"><h3 id="case-gallery-h" class="sr-only">${p.story ? 'L’histoire du projet' : 'Le projet en images'}</h3><div class="g-grid">${gallery(p)}</div></section>` : ''}
       ${p.link
         ? `<div class="case-actions"><a class="btn btn--accent" href="${p.link}" target="_blank" rel="noopener"><span class="lbl">${p.linkLabel || 'Voir le projet sur Behance'}</span><span class="sr-only"> (nouvel onglet)</span> ${ARROW}</a></div>`
         : `<div class="case-ask"><a class="btn btn--ghost" href="mailto:${MAIL}?subject=${encodeURIComponent('Écrans du projet ' + p.title)}"><span class="lbl">Demander les écrans</span></a></div>`}
-      <button class="case-next" type="button" data-go="${ni}"><span class="case-next-txt"><span class="mono">Projet suivant</span><b>${glue(next.title)}</b><span class="mono case-next-meta">${pad(ni + 1)} / ${pad(PROJECTS.length)} · ${next.kind}</span></span><span class="case-next-cover" aria-hidden="true">${coverImg(next, '(max-width: 760px) 96px, min(23vw, 390px)', ' loading="lazy"')}</span></button>
+      <button class="case-next" type="button" data-go="${ni}"><span class="case-next-txt"><span class="label">Projet suivant</span><b>${glue(next.title)}</b><span class="label case-next-meta">${next.kind}</span></span><span class="case-next-cover" aria-hidden="true">${coverImg(next, '(max-width: 760px) 96px, min(23vw, 390px)', ' loading="lazy"')}</span></button>
       <button class="btn btn--ghost case-back" type="button" data-close><span class="lbl">Retour aux projets</span></button>`;
     splitLines($('.case-title', caseBody));
     [...caseBody.children].forEach((c, k) => c.style.setProperty('--k', k));
@@ -929,7 +958,68 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     const row = e.target.closest('.more-row');
     if (row) { row.focus({ preventScroll: true }); openCase(+row.dataset.i); }
   });
+  /* ---------- Image agrandie ----------
+     Une fenêtre au-dessus de la fiche : l'image part de sa place dans la page et y
+     revient. Flèches, glissement de côté et boutons passent aux autres images de la
+     fiche ; un clic à côté, sur l'image ou Échap ferme. Le focus revient à l'image. */
+  let zoom = null;
+  function buildZoom() {
+    const d = document.createElement('dialog');
+    d.className = 'zoom'; d.setAttribute('aria-label', 'Image agrandie');
+    d.innerHTML = `<div class="zoom-stage"><img alt=""></div><div class="zoom-bar label"><p class="zoom-cap" aria-live="polite"></p><span class="zoom-n"></span>
+      <button type="button" data-z="-1" aria-label="Image précédente"><svg class="ic left" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M13 7H1.5M6.5 2 1.5 7l5 5"/></svg></button>
+      <button type="button" data-z="1" aria-label="Image suivante"><svg class="ic right" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 7h11.5M7.5 2l5 5-5 5"/></svg></button>
+      <button type="button" class="zoom-close" data-z="0">Fermer</button></div>`;
+    document.body.append(d);
+    const img = $('img', d), cap = $('.zoom-cap', d), num = $('.zoom-n', d);
+    let set = [], k = 0, busy = false;
+    // rectangle de départ (dans la page) vers la place de l'image agrandie
+    const flight = (from, back) => {
+      const a = from.getBoundingClientRect(), b = img.getBoundingClientRect();
+      const seen = a.width && a.bottom > 0 && a.top < innerHeight;
+      if (reduce || !b.width) return null;
+      const far = seen ? { transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})` } : { transform: 'scale(.96)', opacity: 0 };
+      return img.animate(back ? [{ transform: 'none' }, far] : [far, { transform: 'none' }], { duration: back ? 220 : 340, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    };
+    const thumb = () => $('img', set[k]);
+    const show = async () => {
+      const t = thumb();
+      cap.textContent = plain(t.alt); num.textContent = set.length > 1 ? `${k + 1} sur ${set.length}` : '';
+      img.src = t.currentSrc || t.src;   // déjà chargée : visible tout de suite, puis la pleine taille
+      img.width = t.naturalWidth || t.width; img.height = t.naturalHeight || t.height;
+      const full = new Image(), want = k; full.src = set[k].href;
+      full.decode().then(() => { if (want === k && d.open) { img.width = full.naturalWidth; img.height = full.naturalHeight; img.src = full.src; } }).catch(() => {});
+    };
+    const go = n => { if (set.length < 2) return; k = (k + n + set.length) % set.length; show(); if (!reduce) img.animate([{ opacity: 0, transform: `translateX(${n * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' }); };
+    const close = async () => {
+      if (!d.open || busy) return;
+      busy = true;
+      set[k].scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      d.classList.remove('is-in');
+      const f = flight(thumb(), true); if (f) await f.finished.catch(() => {});
+      d.close(); busy = false;
+      set[k].focus({ preventScroll: true });
+    };
+    d.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    // les touches restent ici : Échap ne ferme pas la fiche, les flèches ne changent pas de projet
+    d.addEventListener('keydown', e => {
+      e.stopPropagation();
+      if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1);
+    });
+    d.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) return +b.dataset.z ? go(+b.dataset.z) : close(); if (!e.target.closest('.zoom-bar')) close(); });
+    let x0 = null;
+    d.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    d.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 48) { e.preventDefault(); go(dx < 0 ? 1 : -1); } });
+    return { open(link) {
+      set = $$('.g-zoom', caseBody); k = set.indexOf(link);
+      d.classList.toggle('is-single', set.length < 2);
+      show(); d.showModal(); void d.offsetWidth; d.classList.add('is-in'); flight(thumb(), false);
+      $('.zoom-close', d).focus({ preventScroll: true });
+    } };
+  }
   caseEl.addEventListener('click', e => {
+    const z = e.target.closest('.g-zoom');
+    if (z && !e.ctrlKey && !e.metaKey && !e.shiftKey && window.HTMLDialogElement) { e.preventDefault(); return (zoom = zoom || buildZoom()).open(z); }
     if (e.target.closest('[data-close]')) return requestClose();
     const vp = e.target.closest('.vid-play');
     if (vp) { const v = vp.previousElementSibling; v._auto = false; if (v.paused) v.play().catch(() => {}); else v.pause(); return; }
@@ -2017,7 +2107,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
      redimensionnement, quand la page change de hauteur) ; onScroll() ne fait
      que comparer scrollY à ces valeurs et n'écrit que ce qui change. */
   // le hero n'attend pas le scroll : il entre avec named()
-  let pending = $$('.reveal, .sec-title, .work-row, .eyebrow').filter(el => !el.closest('.hero')).map(el => ({ el, top: 0 }));
+  let pending = $$('.sec-title, .work-row').filter(el => !el.closest('.hero')).map(el => ({ el, top: 0 }));
   const progress = $('.progress');
   const heroEl = $('.hero');
   const nameLines = $$('.name-line');
@@ -2243,8 +2333,6 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   toastEl.addEventListener('focusin', toastHold);
   toastEl.addEventListener('mouseleave', toastGo);
   toastEl.addEventListener('focusout', toastGo);
-  // même date que la fiche candidat du hero
-  $('.contact-avail span').textContent = $('.brief [data-avail]').textContent;
 
   const mailBtn = $('.mail');
   // nom accessible et nom du bloc en mode Inspecter : ce que fait vraiment le clic ou le toucher
