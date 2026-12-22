@@ -1,5 +1,6 @@
 """Le nom garde sa largeur sous la souris, et les images d'une fiche s'agrandissent sur place :
-ouverture, flèches, Échap (l'image d'abord, puis la fiche), focus rendu, axe-core. python tests/agrandir.py"""
+ouverture, flèches, Échap (l'image d'abord, puis la fiche), focus rendu, axe-core ;
+sur grand écran, images larges et légendes collées. python tests/agrandir.py"""
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
@@ -38,9 +39,29 @@ def image(w, h, reduce):
     return R
 
 
+def grand(ids):
+    """Écran de 2300 px : images larges, légende collée, texte du chapitre à côté du titre et assez grand."""
+    R = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel='msedge')
+        for i in ids:
+            g = b.new_page(viewport={'width': 2300, 'height': 1180}, reduced_motion='reduce'); g.goto(f'{B}/#{i}'); g.wait_for_selector('.case-title'); g.wait_for_timeout(900)
+            bad = g.evaluate("""() => { const R = e => e.getBoundingClientRect(), bad = [];
+              document.querySelectorAll('.case .g-item, .case .case-video').forEach(f => { const m = R(f.firstElementChild), c = R(f.querySelector('figcaption')), w = R(f).width, n = f.querySelector('figcaption').textContent.slice(0, 30);
+                if (f.matches('.g-full, .g-inset, .g-browser') && m.width < w * .74) bad.push('image étroite : ' + n);
+                if (c.left - m.right > 130 || c.top - m.bottom > 60) bad.push('légende loin : ' + n); });
+              document.querySelectorAll('.g-chap').forEach(c => { const t = c.querySelector('.g-text'); if (t && Math.abs(R(t).top - R(c.firstElementChild).top) > 4) bad.push('texte sous le titre : ' + c.firstElementChild.textContent); });
+              document.querySelectorAll('.g-text p, .g-txt, .case-cols p, .g-brief dd').forEach(e => { if (parseFloat(getComputedStyle(e).fontSize) < 21) bad.push('petit texte : ' + e.textContent.slice(0, 30)); });
+              return bad; }""")
+            R.append((f'2300 {i} : {bad}', not bad)); g.close()
+        b.close()
+    return R
+
+
 if __name__ == '__main__':
     with ThreadPoolExecutor(4) as x:
-        J = [x.submit(nom, 1440, 900), x.submit(nom, 2560, 1279), x.submit(image, 1440, 900, False), x.submit(image, 390, 844, False), x.submit(image, 1440, 900, True)]
+        J = [x.submit(nom, 1440, 900), x.submit(nom, 2560, 1279), x.submit(image, 1440, 900, False), x.submit(image, 390, 844, False), x.submit(image, 1440, 900, True),
+             x.submit(grand, ['veto', 'doublure', 'wei', 'quasar']), x.submit(grand, ['one-piece', 'lezgo', 'livre-blanc', 'lco'])]
         R = [r for j in J for r in j.result()]
     bad = [n for n, v in R if not v]; [print('  à revoir', n) for n in bad]
     print(f'{len(R)} contrôles :', 'OK' if not bad else f'{len(bad)} à revoir'); sys.exit(bool(bad))

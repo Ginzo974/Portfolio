@@ -141,11 +141,11 @@ window.PROJECTS = [
         im('tas', 2200, 1238, [1100, 2200], "Treize photos de vêtements en désordre sur fond gris clair : baskets Puma, hoodie, pantalon violet, t-shirt noir et leurs étiquettes.")] },
 
       { head: "Trois gestes" },
-      { layout: 'aside', caption: "Voir d’où vient une information", text: "Chaque ligne de l’annonce porte un petit morceau de la photo où elle a été lue. On touche la ligne, et sa doublure s’ouvre juste en dessous : l’étiquette en grand, et les choix pour corriger. L’annonce reste sous les yeux, et on n’a pas à rouvrir ses photos.", items: [
+      { layout: 'aside', third: true, caption: "Voir d’où vient une information", text: "Chaque ligne de l’annonce porte un petit morceau de la photo où elle a été lue. On touche la ligne, et sa doublure s’ouvre juste en dessous : l’étiquette en grand, et les choix pour corriger. L’annonce reste sous les yeux, et on n’a pas à rouvrir ses photos.", items: [
         { video: 'geste-1.mp4', poster: 'geste-1-poster.webp', w: 864, h: 992, label: "Voir d’où vient une information", alt: "Un doigt touche la ligne « Taille » de l’annonce du t-shirt. Un panneau rouge s’ouvre sous la ligne et montre l’étiquette où la taille L a été lue, avec les autres tailles à choisir." }] },
-      { layout: 'aside', caption: "Répondre à une question", text: "Quand une photo ne suffit pas, l’app pose une question. Ici, elle entoure les trois marques claires qu’elle a vues sur le hoodie, puis elle laisse le vendeur choisir l’état. Elle donne son avis après la réponse, pour ne pas l’influencer, et c’est toujours le choix du vendeur qui compte.", items: [
+      { layout: 'aside', third: true, caption: "Répondre à une question", text: "Quand une photo ne suffit pas, l’app pose une question. Ici, elle entoure les trois marques claires qu’elle a vues sur le hoodie, puis elle laisse le vendeur choisir l’état. Elle donne son avis après la réponse, pour ne pas l’influencer, et c’est toujours le choix du vendeur qui compte.", items: [
         { video: 'geste-2.mp4', poster: 'geste-2-poster.webp', w: 864, h: 992, label: "Répondre à une question", alt: "Doublure entoure trois marques sur la photo du hoodie et demande dans quel état il est. Un doigt choisit « Satisfaisant ». L’app répond qu’elle pensait plutôt « Bon état », et que c’est la réponse du vendeur qui compte." }] },
-      { layout: 'aside', caption: "Publier en une fois", text: "Quand toutes les annonces sont relues, un seul bouton les publie. Elles partent une par une, et chacune dit où elle en est. L’app demande de relier son compte Vinted à ce moment-là, et une seule fois. On peut aussi tout retirer depuis le même écran.", items: [
+      { layout: 'aside', third: true, caption: "Publier en une fois", text: "Quand toutes les annonces sont relues, un seul bouton les publie. Elles partent une par une, et chacune dit où elle en est. L’app demande de relier son compte Vinted à ce moment-là, et une seule fois. On peut aussi tout retirer depuis le même écran.", items: [
         { video: 'geste-3.mp4', poster: 'geste-3-poster.webp', w: 864, h: 992, label: "Publier en une fois", alt: "Un doigt appuie sur « Publier les 4 annonces ». Les annonces passent une par une de « Publication » à « En ligne »." }] },
 
       { head: "Rien ne bloque la vente" },
@@ -296,14 +296,13 @@ window.PROJECTS = [
 ],
     gallery: [
       { head: 'Les écrans' },
-      { layout: 'inset', caption: 'L’écran de chargement', items: [
-        im('02-chargement', 1920, 2345, [800, 1600, 1920], "Écran de chargement de l’application Quasar sur deux maquettes d’iPhone, avec le mot « Loading... » en très grand.")] },
+      { layout: 'pair', caption: 'L’écran de chargement, puis la carte des niveaux à débloquer', items: [
+        im('02-chargement', 1920, 2345, [800, 1600, 1920], "Écran de chargement de l’application Quasar sur deux maquettes d’iPhone, avec le mot « Loading... » en très grand."),
+        im('05-maps', 1920, 1830, [800, 1600, 1920], "Deux écrans « Maps » : un chemin illustré au milieu d’une forêt relie les niveaux, dont « Quizz cosmique » et « Astéroïde ».")] },
       { layout: 'inset', caption: 'Le menu principal et sa barre de navigation', items: [
         im('03-menu', 1920, 1410, [800, 1600, 1920], "Écran « Menu » : la Terre au centre de l’écran et la barre de navigation annotée Accueil, Progression, Cours academia et Paramètre.")] },
       { layout: 'inset', caption: 'L’identité de QUASAR', items: [
         im('hero', 1920, 1250, [800, 1600, 1920], "Logo QUASAR, une orbite blanche traversée par une étoile, sur un fond spatial violet.")] },
-      { layout: 'inset', caption: 'La carte des niveaux à débloquer', items: [
-        im('05-maps', 1920, 1830, [800, 1600, 1920], "Deux écrans « Maps » : un chemin illustré au milieu d’une forêt relie les niveaux, dont « Quizz cosmique » et « Astéroïde ».")] },
       { head: 'Les mini-jeux' },
       { layout: 'aside', caption: 'Le quiz, puis le niveau terminé', text: "L’écran de réussite n’existait pas dans ma première version. En relisant mes écrans à froid, j’ai noté cinq corrections : placer les étoiles sous les niveaux, créer cet écran, foncer une icône trop claire, revoir la typographie et remplacer les images pixellisées. Un niveau doit se terminer sur une récompense visible, pas sur un retour silencieux à la carte.", items: [
         im('06-niveaux-quiz', 1920, 1470, [800, 1600, 1920], "Écrans de niveau « Niveaux » : question sur la plus grosse planète du système solaire avec quatre réponses illustrées, et écran de niveau terminé avec trois étoiles.")] },
