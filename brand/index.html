@@ -39,11 +39,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/anybody-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/martian-mono-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/martian-mono-latin.woff2" crossorigin media="(hover: hover)">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="/assets/quentin-band-1400.webp" imagesrcset="/assets/quentin-band-800.webp 800w, /assets/quentin-band-1400.webp 1400w" imagesizes="(max-width: 760px) 45vw, 48vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/vendor/lenis.css">
-<link rel="stylesheet" href="/style.css?v=20261224e">
+<link rel="stylesheet" href="/style.css?v=20261224f">
+<!-- chargés pendant la lecture de la page, exécutés dans cet ordre une fois qu’elle est lue -->
+<script defer src="/assets/vendor/lenis.min.js"></script>
+<script defer src="/projects.js?v=20261224f"></script>
+<script defer src="/main.js?v=20261224f"></script>
 <script>
 // JS actif : les états de départ des animations s'appliquent. Si main.js n'a pas fini de s'initialiser en 4 s,
 // ou si une erreur survient avant l'entrée du nom (is-named), tout s'affiche dans son état final,
@@ -418,8 +422,5 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
 <div class="toast label" role="status" aria-live="polite"></div>
 <span class="sr-only ip-live" aria-live="polite"></span>
 
-<script src="/assets/vendor/lenis.min.js"></script>
-<script src="/projects.js?v=20261224e"></script>
-<script src="/main.js?v=20261224e"></script>
 </body>
 </html>
