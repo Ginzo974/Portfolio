@@ -67,8 +67,8 @@ J’ai commencé à La Réunion, par les jeux vidéo, le code et la communicatio
 alt="Voir le CV" => alt="View the CV"
 >Voir<span class="sr-only"> le CV (PDF, nouvel onglet)</span> => >View<span class="sr-only"> the CV (PDF in French, new tab)</span>
  (PDF, nouvel onglet) =>  (PDF in French, new tab)
-PDF · 1 page · 343 Ko => PDF in French · 343 KB
->Télécharger<span class="sr-only"> le CV (PDF, 343 Ko)</span> => >Download<span class="sr-only"> the CV (PDF in French, 343 KB)</span>
+PDF · 1 page · 331 Ko => PDF in French · 331 KB
+>Télécharger<span class="sr-only"> le CV (PDF, 331 Ko)</span> => >Download<span class="sr-only"> the CV (PDF in French, 331 KB)</span>
 Préparation aux métiers du digital => Introduction to digital careers
 Mission Locale, La Réunion. C’est là que tout a commencé, avec les nouvelles technologies et les jeux vidéo. => Mission Locale, Réunion Island. That is where it all started, with new technologies and video games.
 <span class="tag label">Formation</span> => <span class="tag label">Education</span>
