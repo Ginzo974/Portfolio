@@ -2,6 +2,7 @@
 tests/
 .gitignore
 CLAUDE.md
+STANDARDS.md
 
 # brouillons de rédaction : dans le dépôt, pas en ligne
 brouillons/

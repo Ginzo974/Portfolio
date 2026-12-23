@@ -3,6 +3,8 @@
 Site statique (HTML, CSS, JS sans framework ni build). En ligne : https://portfolio-quentin-louis.vercel.app
 Chaque push sur `main` (dépôt Ginzo974/Portfolio) republie le site sur Vercel en quelques secondes.
 
+Standards à respecter à chaque modification, avec les commandes pour les vérifier : `STANDARDS.md`.
+
 ## Travailler sur deux PC
 
 - Toujours `git pull` avant de commencer, commit + push en fin de session.

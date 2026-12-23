@@ -16,7 +16,7 @@ class H(SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 
-def start():
-    s = S(('127.0.0.1', 0), partial(H, directory=ROOT))
+def start(root=ROOT):
+    s = S(('127.0.0.1', 0), partial(H, directory=root))
     threading.Thread(target=s.serve_forever, daemon=True).start()
-    return f'http://localhost:{s.server_port}'.replace('localhost', '127.0.0.1')
+    return f'http://127.0.0.1:{s.server_port}'
