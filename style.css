@@ -1192,6 +1192,12 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.3); backgr
   .foot-in > .foot-keys { grid-column: 9 / span 2; justify-self: start; white-space: nowrap; }
   .foot-in > a { grid-column: 11 / -1; justify-self: end; white-space: nowrap; }
 }
+/* fenêtre étroite à la souris : une colonne de plus pour les raccourcis, qui passaient sous « Haut de page » */
+@media (min-width: 761px) and (max-width: 900px) {
+  .foot-in > :first-child { grid-column: 1 / span 6; text-wrap: balance; }
+  .foot-in > .foot-keys { grid-column: 7 / span 3; }
+  .foot-in > a { grid-column: 10 / -1; }
+}
 /* sans script (ou s'il n'a jamais démarré) : pas de commandes inertes ni de consignes
    fausses. Le contact reste possible par le lien mailto sous le titre */
 html:not(.js):not(.booted) :is(.inspect-btn, .inspect-touch, .theme-btn, .foot-keys, .lab-props, .contexts li > button, .meta-clocks, .mail-hint, .mail-copy) { display: none; }
@@ -1732,6 +1738,11 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
   .lab-copy { width: var(--h-s); padding: 0; justify-content: center; }
   .lab-copy-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+/* À la souris aussi : au moins 24 px de haut à cliquer (WCAG 2.5.8), dessin inchangé */
+.brand, .live a, .cv-acts a, .foot a, .foot-keys, .lab-reset, .swatches button { position: relative; }
+.brand::after, .live a::after, .cv-acts a::after, .foot a::after, .foot-keys::after, .lab-reset::after, .swatches button::after { content: ""; position: absolute; inset: -2px 0; }
+.swatches button::after { inset: -2px; }
+.lab-reset::after { inset: -4px 0; }
 /* Au doigt : cibles d'au moins 44 × 44 px, dessin inchangé. Zone de clic
    invisible autour du bouton de thème et des flèches de la fiche ; le CV du
    haut coupe ce qui dépasse (overflow du remplissage) : bordure transparente,

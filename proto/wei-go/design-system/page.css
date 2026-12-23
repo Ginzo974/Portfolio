@@ -107,6 +107,7 @@ tbody th,td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);text-al
 @media (hover:hover) and (pointer:fine){.barre nav a:not([aria-current]):hover{background:rgba(255,255,255,.1)}.retour:hover,.b.jaune:hover{background:var(--color-wag-sun-hover)}.b.contour:hover{background:rgba(255,255,255,.12)}.b.vert:hover{background:var(--color-brand-dark)}.index a:hover{background:var(--color-brand-light)}.etats button:not([aria-pressed=true]):hover{background:var(--color-brand-light)}.choix button:not([aria-pressed=true]):hover{background:rgba(127,140,128,.28)}.jeton:not(.copie):hover{background:#d3e9d9}.cop:hover{background:var(--color-brand-light)}}
 @media (max-width:1240px){.barre nav{justify-content:flex-start}}
 @media (max-width:900px){.pictos{grid-template-columns:repeat(3,1fr)}.formes{grid-template-columns:1fr 1fr}.bandes .col{grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:4px 16px;padding-block:14px}.bandes .col span:not(.n){grid-column:1}.bandes code{grid-column:1}.bandes .n{grid-area:1/2}}
+@media (max-width:380px){.pictos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){
   html{scroll-padding-top:128px}.comp{scroll-margin-top:128px}
   .barre{flex-wrap:wrap;gap:0;height:112px;margin-bottom:-112px;justify-content:space-between;align-content:center}.barre nav{order:3;flex:0 0 calc(100% + 2*var(--marge));margin-inline:calc(-1*var(--marge));padding-inline:8px}.logo img{width:72px}
