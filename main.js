@@ -988,7 +988,9 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   /* ---------- Image agrandie ----------
      Une fenêtre au-dessus de la fiche : l'image part de sa place dans la page et y
      revient. Flèches, glissement de côté et boutons passent aux autres images de la
-     fiche ; un clic à côté, sur l'image ou Échap ferme. Le focus revient à l'image. */
+     fiche ; un clic à côté, sur l'image ou Échap ferme. Le focus revient à l'image.
+     Elle a sa propre entrée dans l'historique : le bouton retour du navigateur (ou le
+     geste du téléphone) ferme l'image et laisse la fiche ouverte. */
   let zoom = null;
   function buildZoom() {
     const d = document.createElement('dialog');
@@ -999,7 +1001,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       <button type="button" class="zoom-close" data-z="0">${tr('Fermer', 'Close')}</button></div>`;
     document.body.append(d);
     const img = $('img', d), cap = $('.zoom-cap', d), num = $('.zoom-n', d);
-    let set = [], k = 0, busy = false;
+    let set = [], k = 0, busy = false, leaving = false;
     // rectangle de départ (dans la page) vers la place de l'image agrandie
     const flight = (from, back) => {
       const a = from.getBoundingClientRect(), b = img.getBoundingClientRect();
@@ -1018,7 +1020,12 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       full.decode().then(() => { if (want === k && d.open) { img.width = full.naturalWidth; img.height = full.naturalHeight; img.src = full.src; } }).catch(() => {});
     };
     const go = n => { if (set.length < 2) return; k = (k + n + set.length) % set.length; show(); if (!reduce) img.animate([{ opacity: 0, transform: `translateX(${n * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' }); };
-    const close = async () => {
+    // Échap, un clic ou « Fermer » : on revient en arrière, et ce retour ferme l'image (popstate)
+    const close = () => {
+      if (!d.open || leaving) return;
+      if (history.state && history.state.zoom) { leaving = true; history.back(); } else shut();
+    };
+    const shut = async () => {
       if (!d.open || busy) return;
       busy = true;
       set[k].scrollIntoView({ block: 'nearest', behavior: 'instant' });
@@ -1037,7 +1044,9 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     let x0 = null;
     d.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
     d.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 48) { e.preventDefault(); go(dx < 0 ? 1 : -1); } });
-    return { open(link) {
+    return { get isOpen() { return d.open; }, shut, open(link) {
+      if (d.open) return;
+      leaving = false; history.pushState({ ...history.state, zoom: true }, '', location.href);
       set = $$('.g-zoom', caseBody); k = set.indexOf(link);
       d.classList.toggle('is-single', set.length < 2);
       show(); d.showModal(); void d.offsetWidth; d.classList.add('is-in'); flight(thumb(), false);
@@ -1069,6 +1078,9 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   const fromHash = () => PROJECTS.findIndex(p => '#' + p.id === location.hash);
   window.addEventListener('popstate', () => {
     const i = fromHash();
+    if (zoom && zoom.isOpen) { zoom.shut(); if (i === current) return; }
+    // « suivant » du navigateur vers une image déjà refermée : la fiche reste devant
+    if (current >= 0 && i === current) { if (history.state && history.state.zoom) history.back(); return; }
     if (i >= 0) return openCase(i, { push: false });
     const wasOpen = current >= 0, f = lastFocus;
     pushed = false; doClose();

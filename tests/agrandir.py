@@ -1,5 +1,5 @@
 """Le nom garde sa largeur sous la souris, et les images d'une fiche s'agrandissent sur place :
-ouverture, flèches, Échap (l'image d'abord, puis la fiche), focus rendu, axe-core ;
+ouverture, flèches, Échap et retour du navigateur (l'image d'abord, puis la fiche), focus rendu, axe-core ;
 les onze fiches : une seule colonne, images d'un bord à l'autre ou centrées, légendes dessous. python tests/agrandir.py"""
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -38,7 +38,27 @@ def image(w, h, reduce):
         g.keyboard.press('ArrowRight'); g.wait_for_timeout(350); ok('flèche : image suivante, même fiche', g.evaluate("document.querySelector('.zoom-n').textContent.startsWith('3 ') && location.hash === '#wei'"))
         g.keyboard.press('Escape'); g.wait_for_timeout(500); ok("Échap ferme l'image, pas la fiche", g.evaluate("!document.querySelector('.zoom').open && location.hash === '#wei'"))
         ok("focus rendu à l'image", g.evaluate("document.activeElement === document.querySelectorAll('.g-zoom')[2]"))
+        E = "[document.querySelector('.zoom').open, !document.querySelector('.case').hidden, location.hash]"
+        def rouvre(): g.evaluate("document.querySelectorAll('.g-zoom')[1].click()"); g.wait_for_timeout(600)
+        rouvre(); g.go_back(); g.wait_for_timeout(600); ok("retour du navigateur : l'image se ferme, la fiche reste", g.evaluate(E) == [False, True, '#wei'])
+        g.go_forward(); g.wait_for_timeout(500); ok('suivant : la fiche reste devant', g.evaluate(E) == [False, True, '#wei'])
+        # sans animation, l'image est fermée dès le premier Échap : le second est alors pour la fiche
+        if not reduce: rouvre(); g.keyboard.press('Escape'); g.keyboard.press('Escape'); g.wait_for_timeout(600); ok("deux Échap rapides : l'image se ferme, pas la fiche", g.evaluate(E) == [False, True, '#wei'])
         g.keyboard.press('Escape'); g.wait_for_timeout(1000); ok('second Échap ferme la fiche', g.evaluate("document.querySelector('.case').hidden")); ok(f'aucune erreur {err}', not err); b.close()
+    return R
+
+
+def retours():
+    """Fiche ouverte depuis l'accueil : un retour ferme l'image, le suivant ferme la fiche ; « Fermer » marche aussi après une image."""
+    R = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel='msedge'); g = b.new_page(viewport={'width': 1440, 'height': 900}); g.goto(B); g.wait_for_timeout(2500)
+        E = "[!!document.querySelector('.zoom[open]'), !document.querySelector('.case').hidden, location.hash]"
+        def ouvre(): g.locator('.work-row[data-i]').nth(2).click(); g.wait_for_timeout(1200); g.evaluate("document.querySelector('.g-zoom').click()"); g.wait_for_timeout(600)
+        ouvre(); g.go_back(); g.wait_for_timeout(500); a = g.evaluate(E); g.go_back(); g.wait_for_timeout(1100); c = g.evaluate(E)
+        R.append((f'deux retours : image, puis fiche {a} {c}', a[:2] == [False, True] and a[2] and c == [False, False, '']))
+        ouvre(); g.keyboard.press('Escape'); g.wait_for_timeout(600); g.locator('button.case-close').first.click(); g.wait_for_timeout(1100); c = g.evaluate(E)
+        R.append((f"image fermée, puis bouton Fermer : retour à l'accueil {c}", c == [False, False, ''])); b.close()
     return R
 
 
@@ -89,8 +109,8 @@ def marges(w, h, u):
 
 
 if __name__ == '__main__':
-    with ThreadPoolExecutor(4) as x:
-        J = [x.submit(nom, 1440, 900), x.submit(nom, 2560, 1279), x.submit(image, 1440, 900, False), x.submit(image, 390, 844, False), x.submit(image, 1440, 900, True),
+    with ThreadPoolExecutor(5) as x:
+        J = [x.submit(retours), x.submit(nom, 1440, 900), x.submit(nom, 2560, 1279), x.submit(image, 1440, 900, False), x.submit(image, 390, 844, False), x.submit(image, 1440, 900, True),
              *[x.submit(marges, *a) for a in ((2300, 1180, '/'), (2300, 1180, '/#veto'), (1440, 900, '/#wei'), (1440, 900, '/brand/'), (390, 844, '/'), (390, 844, '/#doublure'))],
              *[x.submit(grand, i) for i in (['veto', 'doublure', 'wei'], ['quasar', 'one-piece', 'lezgo', 'livre-blanc'], ['lco', 'pop-mart-bumi', 'meoow', 'les-dieux'])]]
         R = [r for j in J for r in j.result()]
