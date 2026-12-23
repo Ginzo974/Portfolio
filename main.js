@@ -77,9 +77,22 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   // nom de la ligne : son texte visible, puis « Ouvrir la fiche » (WCAG 2.5.3)
   // data-featured : les N premiers en cartes, les suivants en liste courte (« Autres travaux »)
   const FEAT = +list.dataset.featured || PROJECTS.length;
-  if (PROJECTS.length && gridList) list.innerHTML = PROJECTS.slice(0, FEAT).map(card).join('');
+  // lien direct vers une fiche : les images des cartes, cachées derrière, attendent (wakeCards)
+  const direct = PROJECTS.some(p => '#' + p.id === location.hash);
+  if (PROJECTS.length && gridList) {
+    const html = PROJECTS.slice(0, FEAT).map(card).join('');
+    list.innerHTML = direct ? html.replace(/ (src|srcset)="/g, ' data-$1="') : html;
+  }
   // projects.js absent ou en erreur : la liste statique (noscript) prend la place
   else { const ns = $('#travaux noscript'); if (ns && !$('.work-list--static')) ns.insertAdjacentHTML('afterend', ns.textContent); }
+  function wakeCards() {
+    if (!gridList) return;
+    $$('[data-srcset], [data-src]', list).forEach(el => ['srcset', 'src'].forEach(k => {
+      const v = el.getAttribute('data-' + k);
+      if (v) { el.setAttribute(k, v); el.removeAttribute('data-' + k); }
+    }));
+  }
+  if (direct) window.addEventListener('beforeprint', wakeCards, { once: true });
   const moreList = $('.more-list');
   if (moreList && PROJECTS.length > FEAT) {
     moreList.innerHTML = PROJECTS.slice(FEAT).map((p, k) => `
@@ -453,7 +466,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   const MAIL = $('.mail').dataset.mail;
   // fiche ouverte : le reste de la page sort de la tabulation et des lecteurs d'écran
   const behind = $$('.skip, .topbar, main, .foot, .dock');
-  let current = -1, target = -1, lastFocus = null, pushed = false, hideT = 0, openY = 0;
+  let current = -1, target = -1, lateBoot = null, lastFocus = null, pushed = false, hideT = 0, openY = 0;
   const DOC_TITLE = document.title;   // rendu à la fermeture de la fiche
 
   /* Visuel du haut de la fiche : un cadre posé comme dans Figma (nom au-dessus à
@@ -491,7 +504,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   // image animée : son image fixe d'abord, l'animation seulement quand elle est à l'écran (animSet)
   const PLAY_IC = '<svg class="g-play-ic" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path class="i-pause" d="M2 1h2v8H2zM6 1h2v8H6z"/><path class="i-play" d="M2.5 1 9 5l-6.5 4z"/></svg>';
   // boucle vidéo muette, avec son bouton Pause / Lecture (WCAG 2.2.2) : fiche et galerie
-  const vidEl = (p, src, m, label, desc) => `<div class="vid${m.h > m.w ? ' vid--tall' : ''}${m.h > m.w * 1.4 ? ' vid--slim' : ''}"><video src="${dirOf(p)}${src}" poster="${dirOf(p)}${m.poster}" width="${m.w}" height="${m.h}" style="--ar: ${m.w} / ${m.h}" muted loop playsinline preload="none" ${desc}></video><button type="button" class="g-play vid-play is-paused">${PLAY_IC}<span class="g-play-lbl">${tr('Lecture', 'Play')}</span><span class="sr-only"> : ${attr(label)}</span></button></div>`;
+  const vidEl = (p, src, m, label, desc) => `<div class="vid${m.h > m.w ? ' vid--tall' : ''}${m.h > m.w * 1.4 ? ' vid--slim' : ''}"><video src="${dirOf(p)}${src}" data-poster="${dirOf(p)}${m.poster}" width="${m.w}" height="${m.h}" style="--ar: ${m.w} / ${m.h}" muted loop playsinline preload="none" ${desc}></video><button type="button" class="g-play vid-play is-paused">${PLAY_IC}<span class="g-play-lbl">${tr('Lecture', 'Play')}</span><span class="sr-only"> : ${attr(label)}</span></button></div>`;
   const media = (p, m, sizes, eager) => m.video ? vidEl(p, m.video, m, m.label, `aria-label="${attr(m.alt)}"`) : m.anim
     ? `<div class="g-anim" data-anim="${dirOf(p)}${m.anim}">${pic(p, m, sizes, eager)}<button type="button" class="g-play">${PLAY_IC}<span class="g-play-lbl">Pause</span><span class="sr-only"> : ${attr(m.label)}</span></button></div>`
     : pic(p, m, sizes, eager);
@@ -570,7 +583,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
      pas décodée, puis la remplace. Animée seulement si elle est à l'écran (35 %),
      pas mise en pause, et sans mouvement réduit au départ ; sinon l'image fixe
      revient, et le processeur s'arrête. Bouton Pause / Lecture (WCAG 2.2.2). */
-  let animIO = null, revealIO = null, nextIO = null;
+  let animIO = null, revealIO = null, nextIO = null, posterIO = null;
   function animSet(el) {
     const img = $('img', el), btn = $('.g-play', el);
     const play = el._play === undefined ? !rmQ.matches : el._play;
@@ -605,7 +618,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0; else el.removeAttribute('tabindex');
   }));
   function unwatchCase() {
-    [animIO, revealIO, nextIO].forEach(o => o && o.disconnect());
+    [animIO, revealIO, nextIO, posterIO].forEach(o => o && o.disconnect());
     scrollRO.disconnect();
   }
   function watchCase(next) {
@@ -621,12 +634,17 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       const btn = el.nextElementSibling, sync = () => { btn.classList.toggle('is-paused', el.paused); $('.g-play-lbl', btn).textContent = el.paused ? tr('Lecture', 'Play') : 'Pause'; };
       el.addEventListener('play', sync); el.addEventListener('pause', sync);
     });
+    // affiche d'une vidéo : chargée un écran avant d'arriver (preload="none" ne la retient pas)
+    posterIO = new IntersectionObserver(es => es.forEach(({ isIntersecting, target: v }) => {
+      if (isIntersecting) { v.poster = v.dataset.poster; posterIO.unobserve(v); }
+    }), { root: sheet, rootMargin: '100% 0px' });
+    $$('video[data-poster]', caseBody).forEach(v => posterIO.observe(v));
     // entrée des images de la galerie, une fois, en arrivant dans la vue
     revealIO = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); }
     }), { root: sheet, threshold: .15, rootMargin: '0px 0px -8% 0px' });
     $$('.g-item', caseBody).forEach(el => revealIO.observe(el));
-    nextIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { preloadHero(next); nextIO.disconnect(); } }, { root: sheet, rootMargin: '0px 0px 50% 0px' });
+    nextIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { preloadHero(next); wakeCards(); nextIO.disconnect(); } }, { root: sheet, rootMargin: '0px 0px 50% 0px' });
     nextIO.observe($('.case-next', caseBody));
     $$('[data-scroll-x]', caseBody).forEach(el => scrollRO.observe(el));
   }
@@ -796,6 +814,9 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     if (current < 0) return;
     current = target = -1;
     unwatchCase();   // animations et observateurs de la fiche : arrêtés
+    caseEl.classList.remove('is-direct');
+    wakeCards();
+    if (lateBoot) lateBoot();
     document.title = DOC_TITLE;
     caseEl.classList.remove('is-open');
     caseBody.classList.remove('is-in', 'is-step');
@@ -2136,10 +2157,13 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
 
   /* ---------- Horloges ---------- */
   const clocks = $$('[data-clock]');
-  const tick = () => clocks.forEach(c => {
-    c.textContent = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: c.dataset.clock }).format(new Date());
-  });
-  tick(); setInterval(tick, 15000);
+  // un format par ville, créé une fois, après la première image (c'est long à créer)
+  let clockFmt = null;
+  const tick = () => {
+    clockFmt = clockFmt || clocks.map(c => new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: c.dataset.clock }));
+    clocks.forEach((c, i) => { c.textContent = clockFmt[i].format(new Date()); c.classList.add('is-on'); });
+  };
+  requestAnimationFrame(() => setTimeout(tick, 0)); setInterval(tick, 15000);
 
   /* ---------- Tout ce qui dépend du scroll, en une passe ----------
      Deux temps : measureLayout() lit les positions (au démarrage, au
@@ -2572,18 +2596,27 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     const m = $('.mail').getBoundingClientRect();
     const mailIn = m.bottom > 0 && m.top < innerHeight;
     fitAll(mailIn);
+    const i = fromHash();
+    lateBoot = () => {
+      lateBoot = null;
+      if (!mailIn) fitMail();
+      lockWidths(); navs.forEach(placeInd);
+      setTimeout(() => { measureLayout(); onScroll(); }, 0);
+    };
+    const late = () => { if (lateBoot) lateBoot(); };
     requestAnimationFrame(() => {
       root.classList.add('is-ready');   // repère : page démarrée
-      setTimeout(() => {
-        if (!mailIn) fitMail();
-        lockWidths(); navs.forEach(placeInd);
-        setTimeout(() => { measureLayout(); onScroll(); }, 0);
-      }, 0);
+      // lien direct : la fiche d'abord ; la page derrière se mesure au premier moment libre, ou à la fermeture
+      if (i >= 0 && window.requestIdleCallback) requestIdleCallback(late, { timeout: 2000 }); else setTimeout(late, 0);
     });
     // ancre inconnue (lien partagé vers un projet retiré du portfolio) : l’adresse revient à la page, sans erreur
     if (location.hash.length > 1 && fromHash() < 0 && !document.getElementById(location.hash.slice(1))) history.replaceState(null, '', location.pathname + location.search);
-    const i = fromHash();
-    if (i >= 0) { deepLink = true; openCase(i, { push: false }); }
+    if (i >= 0) {
+      deepLink = true;
+      // entrée plus courte (is-direct, style.css) : le texte se lit dès que la fiche est en place
+      caseEl.classList.add('is-direct');
+      setTimeout(() => { openCase(i, { push: false }); setTimeout(() => caseEl.classList.remove('is-direct'), 1500); }, 0);
+    }
     else if (new URLSearchParams(location.search).has('inspect')) setInspect(true);
   }
   function named() {
