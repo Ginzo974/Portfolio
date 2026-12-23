@@ -343,6 +343,9 @@ html.js:not(.is-named) .brand-logo path { opacity: 0; }
 .inspect-btn[aria-pressed="true"]::after { display: none; }
 
 .theme-btn { width: var(--h-s); height: var(--h-s); border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: border-color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
+/* autre langue : le même rond que le thème */
+.lang-btn { position: relative; width: var(--h-s); height: var(--h-s); border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font: 600 13px/1 var(--f-text, inherit); color: var(--ink); text-decoration: none; transition: border-color var(--dur-1) var(--ease); }
+@media (hover: hover) and (pointer: fine) { .lang-btn:hover { border-color: var(--ink-4); } }
 .theme-btn span { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); border: 1.5px solid var(--ink); transition: transform var(--dur-3) var(--ease-in-out); }
 @media (hover: hover) {
   .nav a:hover { color: var(--ink); }
@@ -701,18 +704,22 @@ html:not(.is-inspect) .work-list--grid .work-row:focus-visible .card-cover img {
 /* Même hiérarchie pour chaque projet, indépendamment de sa discipline. */
 .work-list--grid .card-summary { grid-column: 1 / -1; margin-top: 4px; max-width: 48ch; font-size: var(--t-body); line-height: 1.5; color: var(--ink-2); }
 .work-list--grid .card-cover { background: #141416; }
+.work-list--grid .card-cover picture { display: contents; }
 .work-list--grid .card-cover img { object-fit: contain; transform: none !important; }
 .work-list--grid .card-cover--web { display: flex; align-items: center; }
 .work-list--grid .card-cover--web img { width: 100%; height: auto; }
 .work-list--grid .card-cover--shot img { object-fit: cover; object-position: top; }
 .work-list--grid .work-row .ttl { font-size: clamp(24px, 4.2cqi, 38px); }
 .work-list--grid .work-row .meta { font-size: var(--label-xs); }
-/* nombre impair de cartes : le texte de la dernière passe à droite de l'image, pour ne pas laisser un vide */
 @media screen and (min-width: 761px) {
   /* nombre impair de cartes : les trois dernières partagent une rangée */
   .work-list--grid:has(> li:last-child:nth-child(odd)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .work-list--grid:has(> li:last-child:nth-child(odd)) > li { grid-column: span 3; }
   .work-list--grid:has(> li:last-child:nth-child(odd)) > li:nth-last-child(-n+3) { grid-column: span 2; }
+  /* sauf quand la dernière a son image large : elle prend toute la rangée */
+  .work-list--grid:has(> .is-wide) > li { grid-column: span 3 !important; }
+  .work-list--grid:has(> .is-wide) > .is-wide { grid-column: 1 / -1 !important; }
+  .work-list--grid > .is-wide .card-cover { aspect-ratio: 1616 / 720; }
 }
 @media (max-width: 359px) { .work-list--grid .work-row .meta .sep { display: none; } .work-list--grid .work-row .meta .meta-yr { display: block; } }
 
@@ -1493,7 +1500,7 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
   .inspect-btn { display: none; }
   /* un glissement horizontal sur le nom étire les lettres, le vertical fait défiler */
   .name, .mail { touch-action: pan-y pinch-zoom; }
-  .links a:active, .mail-copy:active, .case-nav > :active, .theme-btn:active, .inspect-touch:not([aria-pressed="true"]):active { background: var(--paper-3); }
+  .links a:active, .mail-copy:active, .case-nav > :active, .theme-btn:active, .lang-btn:active, .inspect-touch:not([aria-pressed="true"]):active { background: var(--paper-3); }
   .live a:active { --mw: 96; }
   /* poignée : la fiche se glisse vers le bas */
   .case-bar { padding-top: var(--s-4); }
@@ -1732,7 +1739,7 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
   .theme-btn, .inspect-touch, .case-nav > * { position: relative; }
   /* le décalage part de l'intérieur de la bordure de 1 px : 32 + 2 × (7 - 1) = 44 ;
      12 px entre les outils du haut, pour que deux zones voisines ne se chevauchent pas */
-  .theme-btn::after, .inspect-touch::after, .case-nav > ::after { content: ""; position: absolute; inset: -7px; }
+  .theme-btn::after, .lang-btn::after, .inspect-touch::after, .case-nav > ::after { content: ""; position: absolute; inset: -7px; }
   .g-play::after { content: ""; position: absolute; inset: -6px; }   /* bouton Pause : 44 px au doigt */
   .tools { gap: var(--s-3); }
   /* boutons de la fiche, 32 px de haut : 44 px ; sur les côtés, la moitié de l'écart
@@ -1814,10 +1821,15 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
 @media (max-width: 359px) {
   .brand-logo { height: 20px; }   /* aussi à la souris (zoom à 400 %) */
 }
+@media (max-width: 389px) and (hover: none) {   /* quatre boutons : la flèche du CV laisse sa place au logo */
+  .tools { gap: var(--s-2); }
+  .tools .btn--sm .down { display: none; }
+  .theme-btn::after, .lang-btn::after, .inspect-touch::after { inset: -7px -4px; }
+}
 @media (max-width: 359px) and (hover: none) {
   .tools { gap: var(--s-2); }
   .tools .btn--sm { padding: 0 var(--s-2); gap: var(--s-1); }
-  .theme-btn::after, .inspect-touch::after { inset: -7px -5px; }
+  .theme-btn::after, .lang-btn::after, .inspect-touch::after { inset: -7px -4px; }
 }
 /* tablettes : liens du haut de 44 px au doigt, la pilule garde ses 32 px visibles
    (26 + 2 × 9 ; 1 px sur les côtés, l'écart de 2 px partagé entre voisins) */
@@ -1910,7 +1922,7 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
 
   /* rien d'interactif ni de flottant */
   .topbar, .dock, .grid-overlay, .ruler, .probe, .spec-layer, .sel-box,
-  .inspect-panel, .inspect-chip, .toast, .skip, .theme-btn, .inspect-btn, .keys,
+  .inspect-panel, .inspect-chip, .toast, .skip, .theme-btn, .lang-btn, .inspect-btn, .keys,
   .case, .lab-props, .lab-stage, .cameo, .contexts button svg, .cta-row, .meta-clocks, .no-print,
   .work-row::before, .work-row .yr svg, .lab-code .lab-head,
   .lab-details > summary, .cv-card, .rail, .timeline li::before, .mail, .mail-copy,
@@ -2061,9 +2073,11 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
 /* fiche racontée (story) : texte et images se répondent, dans l’ordre de lecture */
 .g-text { grid-column: 1 / -1; display: grid; gap: var(--s-4); }
 .g-text p { font-size: var(--t-intro); line-height: 1.5; color: var(--ink-2); max-width: 62ch; text-wrap: pretty; }
+/* accès à la documentation du design system : même retrait qu’entre deux paragraphes, un peu plus d’air */
+.g-cta { margin-top: var(--s-2); }
 .g-text b { font-weight: 640; color: var(--ink); }
-.g-text a { text-decoration: underline; text-underline-offset: .2em; color: var(--ink); }
-.g-text a:focus-visible { outline: 2px solid var(--accent-t); outline-offset: 4px; }
+.g-text a:not(.btn) { text-decoration: underline; text-underline-offset: .2em; color: var(--ink); }
+.g-text a:not(.btn):focus-visible { outline: 2px solid var(--accent-t); outline-offset: 4px; }
 .g-say { grid-column: 1 / -1; margin: var(--gap-group) 0 0; max-width: 16em; font-size: clamp(32px, 5.2vw, 88px); line-height: .98; font-weight: 780; letter-spacing: -.035em; text-wrap: balance; }
 .case-intro.is-first { margin-top: var(--s-5); }
 /* l’essentiel, en tête : à quoi ça sert, pour qui, comment ; puis les étapes, en images */
@@ -2192,8 +2206,11 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
 .g-aside .g-row, .g-aside figcaption, .is-story .g-aside .g-row, .is-story .g-aside figcaption { grid-column: 1 / -1; max-width: none; margin: 0; }
 .g-aside .g-txt { color: var(--ink); }
 .g-aside.g-third { gap: var(--s-5); }
+/* deux décisions à la suite : même écart qu’entre deux chapitres, le titre se rattache à sa propre image */
+.is-story .g-aside:not(.g-third) + .g-aside:not(.g-third) { margin-top: calc(var(--block) - var(--gap-group)); }
+@media (max-width: 1100px) { .is-story .g-third + .g-third { margin-top: calc(var(--block) - var(--gap-group)); } }
 /* format haut : la hauteur de l'écran le limite, il est centré avec sa légende */
-.is-tall > :not(figcaption, .sr-only) { width: min(100%, (100svh - 220px) * var(--r)); margin-inline: auto; }
+.is-tall > :not(figcaption, .sr-only), .is-story .g-grid .is-tall > :not(figcaption, .sr-only) { width: min(100%, (100svh - 220px) * var(--r)); margin-inline: auto; }
 @media (min-width: 761px) {
   .is-tall > figcaption.label { max-width: none; text-align: center; }
   .is-tall .vid .g-play { display: flex; width: fit-content; margin-inline: auto; }

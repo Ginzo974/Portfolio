@@ -1,0 +1,35 @@
+/* Écrit par tests/systemes.py depuis tokens.json : ne pas modifier à la main. */
+:root{
+  --color-surface:#faf8ef;
+  --color-sunken:#f0ede0;
+  --color-text:#17151c;
+  --color-text-muted:#55525e;
+  --color-border:#dcd8c8;
+  --color-voice:#ffd21a;
+  --color-on-voice:#17151c;
+  --color-action:#17151c;
+  --color-on-action:#faf8ef;
+  --color-action-hover:#33303c;
+  --color-voice-soft:#ffe680;
+  --font:Archivo,system-ui,sans-serif;
+  --text-1:13px;
+  --text-2:15px;
+  --text-3:17px;
+  --text-4:20px;
+  --text-5:25px;
+  --text-6:31px;
+  --text-7:38px;
+  --text-8:50px;
+  --time-1:140ms;
+  --time-2:220ms;
+  --time-3:340ms;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-push:cubic-bezier(0.32,0.72,0,1);
+  --target:44px;
+  --radius-s:4px;
+  --radius-m:6px;
+  --radius-control:6px;
+  --control-height:52px;
+  --control-weight:700;
+  --stroke:2px;
+}

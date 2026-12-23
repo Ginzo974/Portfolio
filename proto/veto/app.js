@@ -1,4 +1,5 @@
-import { load, createPile, piece, mini, gesture } from './pile.js?v=1';
+import { load, createPile, piece, mini, gesture } from './pile.js?v=2';
+import { ic, tag } from './icones.js?v=1';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = () => innerWidth <= 960;
 const fr = n => String(n).replace('.', ','), nf = n => n.toLocaleString('fr-FR').replace(/\s/g, '\u202f'), pl = (n, s) => `${n} ${s}${n > 1 ? 's' : ''}`;
@@ -33,9 +34,6 @@ const GATE = { ideas: 'you1', script: 'you2', shots: 'you3' }, GATES = ['ideas',
 const NAME = { scout: 'Éclaireur', viral: 'Viralité', writer: 'Créateur', maker: 'Producteur', master: 'Maître', you: 'Toi' };
 const kind = id => id.replace(/\d$/, '');
 // des pictogrammes d’état, distincts des couleurs des rôles : le vert du Maître ne veut pas dire « validé »
-const ICON = { wait: '<path d="M5 3.5h2.4v9H5zM8.6 3.5H11v9H8.6z"/>', done: '<path d="M2.6 8.4 4.3 6.7l2.4 2.4 5-5L13.4 5.8l-6.7 6.7z"/>', work: '<path d="M8 2a6 6 0 1 1-6 6h2.2A3.8 3.8 0 1 0 8 4.2z"/>', next: '<path fill-rule="evenodd" d="M8 2.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/>', back: '<path d="m3.5 5.2 1.7-1.7L8 6.3l2.8-2.8 1.7 1.7L9.7 8l2.8 2.8-1.7 1.7L8 9.7l-2.8 2.8-1.7-1.7L6.3 8z"/>', film: '<path d="M4.5 2.8v10.4L13 8z"/>' };
-const ic = k => `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${ICON[k]}</svg>`;
-const tag = (k, t) => `<span class="tag ${k}">${ic(k)}${t}</span>`;
 const by = (id, state) => `<p class="by">${mini(id)}<b>${NAME[kind(id)]}</b>${state || ''}</p>`;
 
 const S = { saved: '', error: '', page: 'now', step: 'ideas', busy: 'start', picked: new Set(), dec: {}, back: {}, added: [], sent: false, asking: false, sending: false, skip: false };

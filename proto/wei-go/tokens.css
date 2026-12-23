@@ -1,0 +1,39 @@
+/* Écrit par tests/systemes.py depuis tokens.json : ne pas modifier à la main. */
+:root{
+  --color-brand:#2d7a3a;
+  --color-brand-dark:#245f30;
+  --color-brand-deep:#0f1a10;
+  --color-brand-light:#e6f4ea;
+  --color-green-dark:#1a3320;
+  --color-cream:#f5f2ec;
+  --color-background:#ffffff;
+  --color-ink:#0c140c;
+  --color-muted-foreground:#5c6b5e;
+  --color-amber:#f59e0b;
+  --color-wag-electric:#4fd16a;
+  --color-wag-sun:#ffb627;
+  --color-wag-sun-hover:#ffc64d;
+  --color-title-on-dark:#7fc98a;
+  --color-title-on-brand:#f5d28a;
+  --font:"Plus Jakarta Sans",system-ui,sans-serif;
+  --text-xs:12px;
+  --text-sm:14px;
+  --text-base:16px;
+  --text-lg:18px;
+  --text-xl:20px;
+  --text-3xl:30px;
+  --text-5xl:48px;
+  --text-7xl:72px;
+  --text-hero:112px;
+  --radius-icon:12px;
+  --radius-card:20px;
+  --radius-block:24px;
+  --radius-pill:999px;
+  --space-section:128px;
+  --space-section-s:96px;
+  --space-page:1320px;
+  --space-gutter:24px;
+  --time-fast:150ms;
+  --time-card:500ms;
+  --time-enter:700ms;
+}

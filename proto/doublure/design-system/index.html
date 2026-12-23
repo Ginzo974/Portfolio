@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doublure, design system, Quentin Louis</title>
+<meta name="description" content="La documentation du design system de Doublure : la doublure, les couleurs, les textes, les photos et neuf composants à manipuler.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d1121b">
+<link rel="icon" href="../brand/Doublure-A-16px.svg" sizes="16x16">
+<link rel="icon" href="../brand/Doublure-A-icone.svg">
+<link rel="preload" href="../fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens.css?v=1">
+<link rel="stylesheet" href="page.css?v=1">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<main id="contenu">
+  <section class="hero" id="haut" aria-labelledby="titre">
+    <p class="retour"><a href="/#doublure">Étude de cas</a><a href="../">Prototype</a></p>
+    <h1 id="titre"><img src="../brand/Doublure-A-clair.svg" alt="Doublure"><span>Le design system</span></h1>
+    <div class="lot" id="lot" aria-hidden="true"></div>
+    <p class="chapo">Doublure écrit des annonces Vinted à partir de photos. Son système tient en une idée, reprise des vêtements : derrière chaque information, il y a une doublure qui montre d’où elle vient.</p>
+  </section>
+
+  <nav class="barre" aria-label="Sommaire" data-sommaire>
+    <a href="#idee">L’idée</a><a href="#couleurs">Couleurs</a><a href="#texte">Texte</a><a href="#photos">Photos</a><a href="#pictos">Pictogrammes</a><a href="#mouvement">Mouvement</a><a href="#composants">Composants</a><a href="#ecran">Écran</a><a href="#ecrire">Écrire</a><a href="#valeurs">Valeurs</a><a href="#limites">Limites</a>
+  </nav>
+
+  <section class="part" id="idee" aria-labelledby="t-idee">
+    <h2 id="t-idee">Une annonce se retourne comme une veste</h2>
+    <p class="intro">À l’endroit, l’annonce est calme et prête à lire. À l’envers, sur fond rouge, Doublure montre la photo où elle a lu l’information et propose de la corriger. Ouvre une ligne pour voir sa doublure.</p>
+    <div class="scene"><div id="idee-vue"></div></div>
+    <div class="regles">
+      <div><h3>Les vêtements d’abord</h3><p>Le fond reste blanc et les textes courts. La couleur vient des photos.</p></div>
+      <div><h3>Le rouge, c’est Doublure qui parle</h3><p>Elle montre ce qu’elle a lu ou pose une question. Le bouton pour agir, lui, est noir.</p></div>
+      <div><h3>Un doute se dit</h3><p>Quand une information manque, Doublure écrit « À toi de dire ». Elle ne devine pas à la place du vendeur.</p></div>
+    </div>
+  </section>
+
+  <section class="part" id="couleurs" aria-labelledby="t-couleurs">
+    <h2 id="t-couleurs">Couleurs</h2>
+    <p class="intro">Chaque couleur a un seul rôle. Les étiquettes affichent le contraste du texte, calculé dans la page. Un clic copie la variable.</p>
+    <div class="coul" id="coul"></div>
+  </section>
+
+  <section class="part" id="texte" aria-labelledby="t-texte">
+    <h2 id="t-texte">Texte</h2>
+    <p class="intro">Une seule police, Familjen Grotesk, en trois graisses. Huit tailles, montrées avec les textes d’une vraie annonce.</p>
+    <div id="ech"></div>
+  </section>
+
+  <section class="part" id="photos" aria-labelledby="t-photos">
+    <h2 id="t-photos">Photos</h2>
+    <p class="intro">Une même photo sert à trois choses, avec trois cadrages différents.</p>
+    <div class="cadr" id="cadr"></div>
+  </section>
+
+  <section class="part" id="pictos" aria-labelledby="t-pictos">
+    <h2 id="t-pictos">Pictogrammes</h2>
+    <p class="intro">Dessinés sur une grille de 24 px, avec un trait de 2 px et des bouts arrondis. Un pictogramme accompagne toujours un mot, ou porte un nom pour les lecteurs d’écran.</p>
+    <ul class="pic" id="pic"></ul>
+  </section>
+
+  <section class="part" id="mouvement" aria-labelledby="t-mouvement">
+    <h2 id="t-mouvement">Mouvement</h2>
+    <p class="intro">Les objets bougent comme sur une table : on déplie une doublure, on accroche une étiquette. Avec le mouvement réduit, tout devient instantané.</p>
+    <div class="mvt" id="mvt"></div>
+  </section>
+
+  <section class="part" id="composants" aria-labelledby="t-composants">
+    <h2 id="t-composants">Composants</h2>
+    <p class="intro">Ce sont les vrais composants du prototype, avec sa feuille de style. Ils se touchent, et leurs états se choisissent sous l’aperçu. En bas de chacun, la partie rouge montre l’envers : l’accessibilité et les valeurs.</p>
+    <ul class="index" id="nav-comp"></ul>
+    <div id="comp"></div>
+  </section>
+
+  <section class="part" id="ecran" aria-labelledby="t-ecran">
+    <h2 id="t-ecran">Un écran complet</h2>
+    <p class="intro">La vérification du hoodie, dans le prototype. Doublure a un doute sur l’état : la question passe devant tout le reste.</p>
+    <figure class="anat"><div class="anat-im"><img src="img/ecran.webp" width="780" height="1688" loading="lazy" alt="Écran de Doublure sur téléphone : photos du hoodie, titre, prix de 8 €, puis la question « Dans quel état est-il ? » sur fond rouge, avec quatre réponses."><span style="top:3.3%">1</span><span style="top:15%">2</span><span style="top:27.3%">3</span><span style="top:57%">4</span><span style="top:73%">5</span></div>
+    <figcaption><ol><li><a href="#avancement">L’avancement</a> : une barre par annonce du lot.</li><li><a href="#photos">Les photos</a> se serrent pour laisser la place à la question.</li><li><a href="#etiquette">L’étiquette de prix</a> s’ouvre pour régler le montant.</li><li><a href="#question">La question</a> montre les marques repérées, entourées.</li><li><a href="#question">Les réponses</a> tiennent toutes à l’écran, sans défiler.</li></ol></figcaption></figure>
+    <p class="cta"><a class="lien-btn" href="../">Essayer cet écran dans le prototype</a></p>
+  </section>
+
+  <section class="part" id="ecrire" aria-labelledby="t-ecrire">
+    <h2 id="t-ecrire">Écrire</h2>
+    <p class="intro">Doublure tutoie, parle à la première personne et reste modeste. Elle dit ce qu’elle a vu, et où.</p>
+    <table class="mots"><caption class="sr">Exemples de textes à écrire et à éviter</caption><thead><tr><th scope="col">Situation</th><th scope="col">J’écris</th><th scope="col">Je n’écris pas</th></tr></thead><tbody>
+      <tr><th scope="row">Une source</th><td>Lu sur l’étiquette, photo 3</td><td>Détecté par l’IA</td></tr>
+      <tr><th scope="row">Un doute</th><td>Je vois 3 marques claires sur le devant. Toi seul sais si elles gênent.</td><td>Confiance : 62 %</td></tr>
+      <tr><th scope="row">Il manque une information</th><td>À toi de dire</td><td>Champ obligatoire</td></tr>
+      <tr><th scope="row">Un prix</th><td>Marque courante, hoodie porté et taché.</td><td>Prix optimal</td></tr>
+      <tr><th scope="row">Un échec</th><td>Pas partie, à réessayer</td><td>Erreur de publication</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="part" id="valeurs" aria-labelledby="t-valeurs">
+    <h2 id="t-valeurs">Toutes les valeurs</h2>
+    <p class="intro">Elles viennent d’un seul fichier, au format Design Tokens 2025.10. Un script en écrit le CSS, puis vérifie les contrastes.</p>
+    <div id="tab"></div>
+    <p class="cta"><a class="lien-btn" href="../tokens.json" download="doublure-tokens.json">Télécharger tokens.json</a></p>
+  </section>
+
+  <section class="part" id="limites" aria-labelledby="t-limites">
+    <h2 id="t-limites">Limites</h2>
+    <p class="intro">Ce système sert un prototype que j’ai conçu et codé seul, avec l’aide de Claude Code. Voici ce qu’il ne fait pas encore.</p>
+    <ul class="lim"><li>Il n’a pas de thème sombre.</li><li>Il est pensé pour le téléphone. Sur ordinateur, l’app s’affiche dans un téléphone.</li><li>Il n’a pas été testé avec un lecteur d’écran par une personne qui en utilise un tous les jours.</li><li>Il n’existe qu’en HTML et CSS : aucune bibliothèque Figma ou React ne le reprend.</li></ul>
+  </section>
+</main>
+<footer class="pied"><p>Conçu par Quentin Louis, décembre 2026.</p><p><a href="/#doublure">Étude de cas</a><a href="../">Prototype</a><a href="#haut">Haut de la page</a></p></footer>
+<noscript><p class="sans">Cette documentation montre de vrais composants : elle a besoin de JavaScript.</p></noscript>
+<script type="module" src="page.js?v=1"></script>
+</body>
+</html>

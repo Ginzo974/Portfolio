@@ -495,7 +495,7 @@ with sync_playwright() as p:
     ctx, pg = ctx_page(b)
     load(pg); pg.wait_for_timeout(2600)
     def p6_peek():
-        # grille de cartes (depuis la refonte) : pas d'aperçu au survol, quatre cartes avec leur couverture,
+        # grille de cartes (depuis la refonte) : pas d'aperçu au survol, trois cartes avec leur couverture,
         # les autres projets en liste ; la page au repos ne lance aucune boucle (seul Lenis garde un rAF)
         y = pg.evaluate("document.querySelectorAll('.work-row')[2].getBoundingClientRect().top + scrollY - 350")
         pg.evaluate("y => window.__lenis ? __lenis.scrollTo(y, {immediate: true, force: true}) : scrollTo(0, y)", y); pg.wait_for_timeout(1200)
@@ -506,16 +506,16 @@ with sync_playwright() as p:
           document.querySelectorAll('.more-row').length, document.querySelector('.more').hidden])()""")
         pg.mouse.move(5, 5); pg.wait_for_timeout(400)
         idle = pg.evaluate("() => new Promise(res => { let c = 0; const o = window.requestAnimationFrame; window.requestAnimationFrame = f => { if (!String(f).includes('lenis.raf')) c++; return o(f); }; setTimeout(() => { window.requestAnimationFrame = o; res(c); }, 700); })")
-        ok = d == [False, 4, 4, 4, False] and idle == 0 and not pg.errs
+        ok = d == [False, 3, 3, 5, False] and idle == 0 and not pg.errs
         return ok, f'peek on/cards/loaded covers/more rows/more hidden={d} extra rAF idle={idle} errs={pg.errs[:2]}'
-    check('P6 desktop: four cards with covers and no peek, four more projects in a list, idle page has no loop', p6_peek)
+    check('P6 desktop: three cards with covers and no peek, five more projects in a list, idle page has no loop', p6_peek)
     def p6_list_case():
         # liste : seule mention « en ligne » (WEI & GO dans les cartes, deux sites dans « Autres travaux »), aucun DS/Web/App/Brand ;
         # fiche : la capture du site dans une fenêtre de navigateur calée sur les colonnes, la vraie adresse dans la barre, image non déformée
         t = pg.evaluate("""(() => [[...document.querySelectorAll('.work-row .ttl, .more-ttl')].map(e => e.textContent).join('|'),
           document.querySelectorAll('.work-row .live-tag').length, [...document.querySelectorAll('.more-kind')].filter(e => /en ligne/.test(e.textContent)).length])()""")
         pg.goto(BASE + Q + '#wei', wait_until='load'); pg.wait_for_timeout(1500)
-        c = pg.evaluate("""(() => { const R = s => document.querySelector(s).getBoundingClientRect(), h = R('.case-hero .browser'), k = R('.case-cols'), i = document.querySelector('.case-hero .browser img'), ir = i.getBoundingClientRect();
+        c = pg.evaluate("""(() => { const R = s => document.querySelector(s).getBoundingClientRect(), h = R('.case-hero .browser'), k = R('.case-meta'), i = document.querySelector('.case-hero .browser img'), ir = i.getBoundingClientRect();
           return [Math.round(Math.abs(h.left - k.left)), Math.round(Math.abs(h.right - k.right)), document.querySelector('.case-hero .browser-url').textContent,
                   document.querySelector('.case-hero .browser-bar').getAttribute('aria-hidden'), +Math.abs(ir.width / ir.height - i.naturalWidth / i.naturalHeight).toFixed(3), !!i.alt]; })()""")
         import re as _re
@@ -532,7 +532,7 @@ with sync_playwright() as p:
         d = pg.evaluate("""(() => [[...document.querySelectorAll('.work-list .card-cover')].map(c => Math.round(c.getBoundingClientRect().width)),
           [...document.querySelectorAll('.more-row')].map(r => { const t = r.querySelector('.more-ttl').getBoundingClientRect(), y = r.querySelector('.more-yr').getBoundingClientRect(); return Math.abs(t.top - y.top) < 12 && y.right <= innerWidth; }),
           Math.min(...[...document.querySelectorAll('.more-row')].map(r => r.getBoundingClientRect().height))])()""")
-        ok = len(d[0]) == 4 and min(d[0]) >= 340 and all(d[1]) and len(d[1]) == 4 and d[2] >= 44 and not pg.errs
+        ok = len(d[0]) == 3 and min(d[0]) >= 340 and all(d[1]) and len(d[1]) == 5 and d[2] >= 44 and not pg.errs
         return ok, f'card cover widths={d[0]} more rows title+year on a line={d[1]} min row h={d[2]} errs={pg.errs[:2]}'
     check('P6 mobile: full-width cards with covers, readable list of the other projects, 44px rows', p6_touch)
     ctx.close()
@@ -950,7 +950,7 @@ with sync_playwright() as p:
           Math.max(...[...document.querySelectorAll('.spec-label')].map(s => s.getBoundingClientRect().right)), innerWidth]""")
         ok = br[0] < 30 and br[2] - br[1] >= 8 and r[0] >= 0 and r[1] <= r[3] and r[2] <= r[3] and not pg.errs
         return ok, f'brand h/right, CV left={br} chip l/r, widest label right, vw={r} errs={pg.errs[:2]}'
-    check('P11 320 touch: name on one line beside three buttons, chip and block names inside the screen', p11_small)
+    check('P11 320 touch: name on one line beside four buttons, chip and block names inside the screen', p11_small)
     ctx.close()
 
     # ---- P12 : raccourcis, impression, images ----
@@ -1181,7 +1181,7 @@ with sync_playwright() as p:
         g = sorted(set(got)); per = {}
         for x in g:
             if '/feat-' not in x and '/lecture-' not in x: per.setdefault(x.split('/')[0], []).append(x)
-        ok = (sorted(per) == ['doublure', 'quasar', 'veto', 'wei'] and all(len(v) == 1 for v in per.values())
+        ok = (sorted(per) == ['doublure', 'veto', 'wei'] and all(len(v) == 1 for v in per.values())
               and all(x.endswith('/feat-144.webp') for x in g if '/feat-' in x) and len([x for x in g if '/feat-' in x]) == 2)
         return ok, f'requests={g}'
     check('Fix E9: phone loads one cover per card, small hero tiles, nothing for the text list', fe_thumbs)

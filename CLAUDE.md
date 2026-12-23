@@ -12,9 +12,14 @@ Chaque push sur `main` (dépôt Ginzo974/Portfolio) republie le site sur Vercel 
 
 - `index.html` : édition principale. `brand/index.html` : édition « UI/UX & Brand Designer », même code avec `<html data-edition="brand" data-root="/">` et des URL absolues.
 - `projects.js` : contenu des fiches projet. `window.PROJECT_ORDER.brand` fixe l'ordre de l'édition brand ; un projet marqué `only: 'brand'` n'apparaît que là.
+- `en/index.html` et `projects.en.js` : édition anglaise, **générée, ne pas modifier à la main**. Après tout changement de texte dans index.html ou projects.js : compléter `tests/page.en.txt` ou `tests/textes.en.json`, puis `python tests/page_en.py ecrire` et `node tests/projets_en.mjs ecrire`. Textes de l'interface : `tr('français', 'anglais')` dans main.js. Contrôle : `python tests/anglais.py`.
+- Veto, Doublure et WEI & GO ont chacun leur design system, indépendant : un chapitre dans la fiche (images `ds-*`) et une documentation, ouverte par le bouton du chapitre (`cta: { href, label }` à côté de `text` dans projects.js).
+- Documentations : `proto/<veto|doublure|wei-go>/design-system/`. `proto/doc.js` porte le comportement commun (aperçus, états, code, copie), sans aucun style : chaque page a sa DA. Veto et Doublure affichent les composants avec le vrai `style.css` du prototype ; ceux de WEI & GO sont recréés dans `composants.css` d'après les mesures du site en ligne. Contrôle : `python tests/systemes_doc.py`.
+- Valeurs : `proto/<projet>/tokens.json` est la source, `python tests/systemes.py ecrire` génère `tokens.css` et vérifie les contrastes.
+- Accueil : 3 cartes, la dernière en pleine largeur (`cover.wide`, `card-wide-*`).
 - `main.js` lit EDITION et ROOT ; les images sont dans `assets/projects/<id>/`.
 - Polices (Anybody à axe wdth, Martian Mono) et Lenis auto-hébergés dans `assets/fonts` et `assets/vendor` : aucune requête externe, à garder ainsi.
-- Les liens CSS/JS portent un `?v=AAAAMMJJ` : le changer dans les deux HTML à chaque modification de style.css, main.js ou projects.js.
+- Les liens CSS/JS portent un `?v=AAAAMMJJ` : le changer dans index.html et brand/index.html à chaque modification de style.css, main.js ou projects.js, puis régénérer en/.
 - `tests/` : Playwright Python sur Edge (`channel="msedge"`). `smoke.py` (long, filtre `SMOKE_ONLY`) et `brand_smoke.py`. Exclu du site par `.vercelignore`. Pour une petite retouche, ne pas relancer toute la suite.
 
 ## Règles

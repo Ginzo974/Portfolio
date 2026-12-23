@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WEI &amp; GO, design system, Quentin Louis</title>
+<meta name="description" content="La documentation du design system de WEI &amp; GO : la signature des titres, les couleurs, les formes et sept composants, relevés sur le site en ligne.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232d7a3a'/%3E%3Cpath d='M7 16h17m-7-7 7 7-7 7' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens.css?v=1">
+<link rel="stylesheet" href="page.css?v=1">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="logo" href="#haut"><img src="img/logo-blanc.png" width="640" height="290" alt="WEI &amp; GO, haut de la page"></a>
+  <nav aria-label="Sommaire" data-sommaire><a href="#signature">Signature</a><a href="#regles">Règles</a><a href="#couleurs">Couleurs</a><a href="#texte">Texte</a><a href="#formes">Formes</a><a href="#composants">Composants</a><a href="#ecran">Écran</a><a href="#ecrire">Écrire</a><a href="#valeurs">Valeurs</a><a href="#suite">Suite</a></nav>
+  <a class="retour" href="/#wei">Étude de cas</a>
+</header>
+
+<main id="contenu">
+  <section class="hero" id="haut" aria-labelledby="titre">
+    <img src="img/foule.webp" width="1930" height="1222" alt="" fetchpriority="high">
+    <div class="col">
+      <h1 id="titre">WEI &amp; GO, <i>le design system.</i></h1>
+      <p class="chapo">WEI &amp; GO organise des week-ends d’intégration pour les étudiants. J’ai refait son site, qui est en ligne. Cette page rassemble ses règles, relevées sur le vrai site en décembre 2026.</p>
+      <p class="duo"><a class="b jaune" href="#composants">Voir les composants</a><a class="b contour" href="https://wei-go.fr" target="_blank" rel="noopener">Ouvrir wei-go.fr<span class="sr"> (nouvel onglet)</span></a></p>
+    </div>
+  </section>
+
+  <section class="signature" id="signature" data-fond="vert" aria-labelledby="t-sign">
+    <img src="img/foule.webp" width="1930" height="1222" loading="lazy" alt="">
+    <div class="col">
+      <h2 class="pt" id="t-sign">La signature : une promesse droite, une fin en italique</h2>
+      <p class="essai" id="essai" aria-live="polite"></p>
+      <div class="choix" role="group" aria-label="Titre du site à afficher" id="choix"></div>
+      <p class="mesure" id="mesure"></p>
+    </div>
+  </section>
+
+  <section class="part" id="regles" aria-labelledby="t-regles"><div class="col">
+    <h2 id="t-regles">Trois règles, <i>partout.</i></h2>
+    <p class="intro">Une page de voyages est pleine de photos. J’ai donc gardé peu de règles, et je les répète sur chaque page.</p>
+    <div class="regles">
+      <div><h3>Une seule police</h3><p>Plus Jakarta Sans, du medium à l’extra-gras. La taille fait la hiérarchie : 112 px pour la promesse, 16 px pour lire.</p></div>
+      <div><h3>Le jaune pour le devis</h3><p>C’est l’action qui compte pour l’agence. Sur l’accueil, les autres boutons restent blancs ou transparents.</p></div>
+      <div><h3>Les photos en grand</h3><p>De vrais étudiants, en vrai séjour. Le texte se pose dessus avec un voile sombre, pour rester lisible.</p></div>
+    </div>
+  </div></section>
+
+  <section class="part creme" id="couleurs" aria-labelledby="t-couleurs"><div class="col">
+    <h2 id="t-couleurs">Des verts, <i>et un jaune.</i></h2>
+    <p class="intro">La hauteur de chaque bande suit son importance dans la page d’accueil, à l’œil. Les contrastes sont calculés ici. Un clic copie la variable.</p>
+  </div><div class="bandes" id="bandes"></div></section>
+
+  <section class="part" id="texte" aria-labelledby="t-texte"><div class="col">
+    <h2 id="t-texte">Du très grand <i>au très lisible.</i></h2>
+    <p class="intro">Peu de tailles, mais très éloignées les unes des autres. Sur téléphone, les titres descendent d’un cran et gardent leur poids.</p>
+    <div id="ech"></div>
+  </div></section>
+
+  <section class="part creme" id="formes" aria-labelledby="t-formes"><div class="col">
+    <h2 id="t-formes">Tout s’arrondit, <i>de plus en plus.</i></h2>
+    <p class="intro">Plus un bloc est grand, plus son arrondi est large. Les boutons et les pastilles vont jusqu’au demi-cercle.</p>
+    <ul class="formes"><li><span style="border-radius:var(--radius-icon)"></span><b>12 px</b>Pictogramme</li><li><span style="border-radius:var(--radius-card)"></span><b>20 px</b>Carte de séjour</li><li><span style="border-radius:var(--radius-block)"></span><b>24 px</b>Grand bloc, formulaire</li><li><span style="border-radius:var(--radius-pill)"></span><b>Demi-cercle</b>Bouton, pastille</li></ul>
+    <h3 class="petit">Les pictogrammes</h3>
+    <p class="intro serre">Ils viennent de la bibliothèque libre Lucide : même trait, mêmes angles ronds. Chacun accompagne un mot.</p>
+    <ul class="pictos" id="pictos"></ul>
+  </div></section>
+
+  <section class="part" id="composants" aria-labelledby="t-composants"><div class="col">
+    <h2 id="t-composants">Sept composants, <i>du bouton au séjour.</i></h2>
+    <p class="intro">Le site tourne avec WordPress. J’ai recréé ses composants pour cette page, avec les tailles, les couleurs et les réactions mesurées en ligne. Survole-les, ou choisis un état.</p>
+    <ul class="index" id="nav-comp"></ul>
+    <div id="comp"></div>
+  </div></section>
+
+  <section class="part creme" id="ecran" aria-labelledby="t-ecran"><div class="col">
+    <h2 id="t-ecran">L’accueil, <i>pièce par pièce.</i></h2>
+    <p class="intro">Le haut de la page d’accueil, tel qu’il est en ligne.</p>
+    <figure class="anat"><div class="anat-im"><img src="/assets/projects/wei/hd-accueil-2880.webp" width="2880" height="1602" loading="lazy" alt="Accueil de wei-go.fr : menu, titre « Ton WEI, inoubliable. », bouton jaune « Demander un devis », bouton « Voir nos séjours » et une rangée de destinations sur une photo d’étudiants."><span style="left:83.6%;top:5%">1</span><span style="left:3.4%;top:35%">2</span><span style="left:3.4%;top:74.4%">3</span><span style="left:39.7%;top:74.4%">4</span><span style="left:63.8%;top:83.8%">5</span></div>
+    <figcaption><ol><li>Le devis reste dans <a href="#bouton">un bouton jaune</a>, visible dès le menu.</li><li><a href="#titre-section">Le titre</a> porte la promesse, avec sa fin en italique.</li><li>Le même bouton jaune, en grand, juste sous la promesse.</li><li><a href="#bouton">Le bouton à contour</a> laisse la priorité au devis.</li><li><a href="#pastille">Les pastilles</a> donnent des idées de destinations.</li></ol></figcaption></figure>
+  </div></section>
+
+  <section class="part" id="ecrire" aria-labelledby="t-ecrire"><div class="col">
+    <h2 id="t-ecrire">On se tutoie, <i>et on dit la suite.</i></h2>
+    <p class="intro">Le site parle à des étudiants. Les phrases sont courtes et annoncent ce qui va se passer.</p>
+    <table class="mots"><caption class="sr">Exemples de textes à écrire et à éviter</caption><thead><tr><th scope="col">Situation</th><th scope="col">J’écris</th><th scope="col">Je n’écris pas</th></tr></thead><tbody>
+      <tr><th scope="row">La promesse</th><td>Ton WEI, inoubliable.</td><td>Votre agence de voyages étudiants</td></tr>
+      <tr><th scope="row">L’action principale</th><td>Demander un devis</td><td>Envoyer</td></tr>
+      <tr><th scope="row">Un délai</th><td>On te rappelle sous 24 h</td><td>Dans les meilleurs délais</td></tr>
+      <tr><th scope="row">Un service</th><td>Camping, villages vacances, résidences sélectionnés.</td><td>Une solution d’hébergement complète</td></tr>
+    </tbody></table>
+  </div></section>
+
+  <section class="part creme" id="valeurs" aria-labelledby="t-valeurs"><div class="col">
+    <h2 id="t-valeurs">Toutes <i>les valeurs.</i></h2>
+    <p class="intro">Elles sont rangées dans un fichier au format Design Tokens 2025.10. Quand une variable existe sur le site, j’ai gardé son nom.</p>
+    <div id="tab"></div>
+    <p><a class="b vert" href="../tokens.json" download="wei-go-tokens.json">Télécharger tokens.json</a></p>
+  </div></section>
+
+  <section class="part sombre" id="suite" aria-labelledby="t-suite"><div class="col">
+    <h2 id="t-suite">Ce que je reprendrais <i>ensuite.</i></h2>
+    <p class="intro">Relever les valeurs une par une montre aussi ce qui reste à ranger.</p>
+    <ul class="suite">
+      <li><h3>Réunir les deux jaunes</h3><p>Le devis utilise #FFB627, les étoiles et les surtitres #F59E0B. L’écart est trop faible pour vouloir dire quelque chose : un seul suffirait.</p></li>
+      <li><h3>Nommer deux couleurs de titre</h3><p>Le vert clair sur fond sombre et le jaune pâle sur fond vert sont écrits directement dans les pages. Ici, je leur ai donné un nom.</p></li>
+      <li><h3>Aligner le formulaire</h3><p>Il vient de HubSpot. Son bouton est vert et presque carré, alors que tous les autres sont arrondis.</p></li>
+      <li><h3>Respecter le mouvement réduit</h3><p>Je n’ai pas trouvé de règle pour les personnes qui limitent les animations. Les composants de cette page en ont une.</p></li>
+    </ul>
+  </div></section>
+</main>
+<footer class="pied"><div class="col"><p>Documentation conçue par Quentin Louis, décembre 2026. Police Plus Jakarta Sans, licence OFL.</p><p><a href="/#wei">Étude de cas</a><a href="https://wei-go.fr" target="_blank" rel="noopener">wei-go.fr<span class="sr"> (nouvel onglet)</span></a></p></div></footer>
+<noscript><p class="sans">Cette documentation montre des composants à manipuler : elle a besoin de JavaScript.</p></noscript>
+<script type="module" src="page.js?v=1"></script>
+</body>
+</html>

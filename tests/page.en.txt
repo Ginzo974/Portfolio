@@ -1,0 +1,138 @@
+"description" content="Quentin Louis, Product Designer basé à Bordeaux. Des produits où l’IA fait le travail et où l’humain garde la décision, prototypés dans le code. Disponible dès maintenant en CDI, à Bordeaux ou à Paris." => "description" content="Quentin Louis, Product Designer based in Bordeaux, France. Products where AI does the work and people keep the decision, prototyped in code. Available now for a permanent role in Bordeaux or Paris."
+Des produits où l’IA fait le travail et où l’humain garde la décision, prototypés dans le code. Disponible dès maintenant en CDI, à Bordeaux ou à Paris. => Products where AI does the work and people keep the decision, prototyped in code. Available now for a permanent role in Bordeaux or Paris.
+"og:locale" content="fr_FR" => "og:locale" content="en_GB"
+"og:locale:alternate" content="en_GB" => "og:locale:alternate" content="fr_FR"
+"canonical" href="https://portfolio-quentin-louis.vercel.app/" => "canonical" href="https://portfolio-quentin-louis.vercel.app/en/"
+"og:url" content="https://portfolio-quentin-louis.vercel.app/" => "og:url" content="https://portfolio-quentin-louis.vercel.app/en/"
+content="Quentin Louis, Product Designer à Bordeaux" => content="Quentin Louis, Product Designer in Bordeaux"
+Aller au contenu => Skip to content
+Aller aux projets => Skip to projects
+22 px de haut => 22 px high
+>Travaux</a> => >Work</a>
+>Méthode</a> => >Method</a>
+>Parcours</a> => >Background</a>
+<a class="lang-btn" href="/en/" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="sr-only">English version</span></a> => <a class="lang-btn" href="/" lang="fr" hreflang="fr"><span aria-hidden="true">FR</span><span class="sr-only">Version française</span></a>
+ (télécharger le PDF) =>  (download the PDF, in French)
+Affiche la grille et les mesures de la page => Shows the grid and measurements of the page
+, affiche la grille et les mesures de la page => , shows the grid and measurements of the page
+>Inspecter</span> => >Inspect</span>
+aria-label="Mode Inspecter" => aria-label="Inspect mode"
+Passer en thème clair => Switch to light theme
+Inspecter · touchez un élément => Inspect · touch an element
+>Quitter< => >Leave<
+<span class="status-lead">Disponible en </span>CDI · Bordeaux ou Paris => <span class="status-lead">Available now · </span>Permanent role · Bordeaux or Paris
+Heure locale :  => Local time: 
+à Bordeaux</span> => in Bordeaux</span>
+à La Réunion<span class="meta-why">, d’où je viens => in Réunion<span class="meta-why">, where I come from
+largeur ajustée au conteneur => width fitted to the container
+hauteur = capitales => height = capitals
+Portrait de Quentin Louis. => Portrait of Quentin Louis.
+Composant/Candidat · 5 propriétés => Component/Candidate · 5 properties
+>Poste</dt> => >Role</dt>
+>Disponibilité</dt> => >Availability</dt>
+Dès maintenant, en CDI => Now, permanent role
+>Expérience</dt><dd>4 alternances depuis 2022 => >Experience</dt><dd>4 work-study jobs since 2022
+>Formation</dt><dd>Mastère, ESD Bordeaux => >Education</dt><dd>Master’s level, ESD Bordeaux
+>Langues</dt><dd>Français, anglais B2 => >Languages</dt><dd>French, English (B2)
+Je conçois des produits où l’IA fait le travail et où l’humain garde la décision. Je les prototype moi-même dans le code, accessibilité comprise (RGAA, WCAG). => I design products where AI does the work and people keep the decision. I prototype them myself in code, accessibility included (WCAG).
+>Agents IA< => >AI agents<
+>App mobile, IA< => >Mobile app, AI<
+, ouvrir la fiche => , open the case study
+>En ligne</p> => >Live</p>
+ (nouvel onglet) =>  (new tab)
+>Livre blanc<span class="sr-only"> : du-logo => >White paper<span class="sr-only">: du-logo
+>Trois projets</h2> => >Three projects</h2>
+Vous trouverez ici deux prototypes d’IA et un site livré pour un client. => Here are two AI prototypes and a website delivered to a client.
+ Pour chacun, je raconte le contexte, mes choix, le design system et ce que j’ai abandonné en route. =>  For each one, I explain the context, my choices, the design system and what I dropped along the way. The prototypes themselves are in French.
+<span>N°</span><span>Projet</span><span>Type</span><span>Rôle</span><span>Année</span> => <span>No.</span><span>Project</span><span>Type</span><span>Role</span><span>Year</span>
+Sélection · trois projets · avec aperçu => Selection · three projects · with preview
+Autres travaux => Other work
+Outil web, agents IA => Web tool, AI agents
+Refonte de site => Website redesign
+Application éducative => Educational app
+Site vitrine et logo => Company website and logo
+Campagne digitale => Digital campaign
+Livre blanc en ligne => Online white paper
+Identité visuelle esport => Esports visual identity
+Essayer avant<br>de dessiner => Try it before<br>drawing it
+Une IA ne se maquette pas tout à fait : si on lui pose deux fois la même question, elle ne répondra pas de la même façon. Alors je la fais d’abord travailler sur de vraies données, je dessine ensuite, et je code ce qu’une maquette ne sait pas montrer. => You can’t fully mock up an AI: ask it the same question twice and it won’t answer in the same way. So I first make it work on real data, then I design, and I code what a mockup can’t show.
+>Vraies données< => >Real data<
+J’ai testé le modèle sur 11 de mes propres annonces. Il lit très bien les marques et les tailles, et il a vu juste 7 fois sur 11 pour l’état du vêtement. Doublure remplit donc ce qui se lit sur les photos, et elle demande l’état au vendeur. => I tested the model on 11 of my own listings. It reads brands and sizes very well, and was right 7 times out of 11 on the condition of the garment. So Doublure fills in what can be read in the photos, and asks the seller about condition.
+>Prototype en code< => >Prototype in code<
+Veto n’est pas resté une maquette : le choix des idées fonctionne déjà sur mon ordinateur, avec ma vraie chaîne de vidéos. Il lit ce que les agents écrivent et leur transmet ma réponse. Un outil qui fonctionne soulève des questions qu’une maquette laisse de côté. => Veto didn’t stay a mockup: choosing ideas already works on my computer, with my real video channel. It reads what the agents write and passes on my answer. A working tool raises questions that a mockup leaves aside.
+>Site livré< => >Delivered website<
+J’ai prototypé ce site dans Lovable, puis je l’ai intégré avec Claude Code, et il est en ligne aujourd’hui. J’intègre moi-même, accessibilité comprise : comme ça, le site livré reste fidèle à ce que j’ai dessiné. => I prototyped this website in Lovable, then built it with Claude Code, and it is live today. I do the front-end myself, accessibility included, so the delivered site stays true to what I designed.
+De La Réunion<br>à Bordeaux => From Réunion<br>to Bordeaux
+J’ai commencé à La Réunion, par les jeux vidéo, le code et la communication. Puis j’ai fait 9 250 km pour apprendre le design d’interfaces à Bordeaux. En entreprise, j’ai conçu des parcours, monté des design systems et intégré des sites. Pour la suite, je cherche un CDI. => I started on Réunion Island, a French island in the Indian Ocean, with video games, code and communication. Then I travelled 9,250 km to learn interface design in Bordeaux. In companies, I have designed user journeys, set up design systems and built websites. Next, I am looking for a permanent role.
+alt="Voir le CV" => alt="View the CV"
+>Voir<span class="sr-only"> le CV (PDF, nouvel onglet)</span> => >View<span class="sr-only"> the CV (PDF in French, new tab)</span>
+ (PDF, nouvel onglet) =>  (PDF in French, new tab)
+PDF · 1 page · 343 Ko => PDF in French · 343 KB
+>Télécharger<span class="sr-only"> le CV (PDF, 343 Ko)</span> => >Download<span class="sr-only"> the CV (PDF in French, 343 KB)</span>
+Préparation aux métiers du digital => Introduction to digital careers
+Mission Locale, La Réunion. C’est là que tout a commencé, avec les nouvelles technologies et les jeux vidéo. => Mission Locale, Réunion Island. That is where it all started, with new technologies and video games.
+<span class="tag label">Formation</span> => <span class="tag label">Education</span>
+<span class="tag label">Alternance</span> => <span class="tag label">Work-study</span>
+BTS développement web => Two-year diploma in web development
+Chez Simplon, pour apprendre à coder. => At Simplon, to learn to code.
+<span class="sr-only"> à </span> => <span class="sr-only"> to </span>
+>déc. 2022< => >Dec 2022<
+>sept. 2023< => >Sept 2023<
+>juil. 2024< => >July 2024<
+>janv. 2024< => >Jan 2024<
+>août 2024< => >Aug 2024<
+>sept. 2024< => >Sept 2024<
+>nov. 2024< => >Nov 2024<
+>sept. 2025< => >Sept 2025<
+>sept. 2026< => >Sept 2026<
+Chargé de communication, Kalico System => Communications officer, Kalico System
+Maquettes Figma et intégration WordPress, contenus <span lang="en">social media</span>, reels et publicités print. En parallèle du bachelor chef de projet digital (Digital Campus). => Figma mockups and WordPress front-end, social media content, reels and print ads. Alongside a bachelor’s degree in digital project management (Digital Campus).
+Master 1 direction artistique => First year of a master’s in art direction
+Crealise Réunion, Digital College. Une formation surtout tournée vers le marketing, qui m’a donné envie d’aller vers le design d’interfaces. => Crealise Réunion, Digital College. A course mostly focused on marketing, which made me want to move towards interface design.
+Assistant en direction artistique, Livingstone => Art direction assistant, Livingstone
+Campagne réseaux sociaux des écoles de la CCI Réunion. Visuels Photoshop, templates vidéo et montages Premiere Pro. => Social media campaign for the schools of the Réunion chamber of commerce. Photoshop visuals, video templates and Premiere Pro edits.
+Départ pour Bordeaux => Moving to Bordeaux
+Mastère Digital Design &amp; Creative Technologies à l’ESD Bordeaux, de 2024 à 2026. => Master’s-level course in Digital Design &amp; Creative Technologies at ESD Bordeaux, from 2024 to 2026.
+>9 250 km< => >9,250 km<
+UI/UX designer &amp; intégrateur web, Startec Energy => UI/UX designer &amp; web integrator, Startec Energy
+Refonte du site Neogy et création d’un design system, maquettes de <span lang="en">landing pages</span>, intégration et gestion des sites sur WordPress. => Redesign of the Neogy website and creation of a design system, landing page mockups, building and managing the websites on WordPress.
+UI/UX designer &amp; intégrateur web, Groupe LEZGO => UI/UX designer &amp; web integrator, LEZGO group
+Refonte de Springbreak, site WEI &amp; GO, site vitrine LEZGO. SEO et contenus de cinq marques, gérés en autonomie, et accessibilité web de zetrip.fr (WCAG, RGAA). => Redesign of Springbreak, WEI &amp; GO website, LEZGO company website. SEO and content for five brands, managed independently, and web accessibility for zetrip.fr (WCAG, RGAA).
+Boîte à outils => Toolbox
+>Compétences</dt><dd>UI/UX web et responsive, design systems et composants réutilisables, accessibilité web (WCAG, RGAA), maquettes et prototypes, agents IA et automatisation, identité visuelle et branding => >Skills</dt><dd>Web and responsive UI/UX, design systems and reusable components, web accessibility (WCAG, RGAA), mockups and prototypes, AI agents and automation, visual identity and branding
+Prototypage et web</dt><dd>Figma (prototypes interactifs) => Prototyping and web</dt><dd>Figma (interactive prototypes)
+IA et automatisation => AI and automation
+>Langues</dt><dd>Français natif, anglais B2 => >Languages</dt><dd>Native French, English B2
+Je cherche un CDI en product design, à Bordeaux ou à Paris. Je suis disponible dès maintenant. => I am looking for a permanent product design role in Bordeaux or Paris. I am available now.
+CTA · ouvre la messagerie => CTA · opens your email app
+Écrivez-moi : écrire à quentin => Write to me: email quentin
+>Écrivez-moi< => >Write to me<
+<span>Copier</span><span class="sr-only"> l’adresse</span> => <span>Copy</span><span class="sr-only"> the address</span>
+Composé en Anybody, Archivo et Martian Mono, codé en HTML, CSS et JavaScript, sans framework. => Set in Anybody, Archivo and Martian Mono, coded in HTML, CSS and JavaScript, without a framework.
+Raccourcis clavier => Keyboard shortcuts
+>Mode Inspecter</span> => >Inspect mode</span>
+Fermer ou quitter => Close or leave
+>Échap</kbd> => >Esc</kbd>
+Fiche précédente ou suivante => Previous or next case study
+>Flèche gauche< => >Left arrow<
+>Flèche droite< => >Right arrow<
+Aller aux sections => Go to sections
+Thème clair ou sombre => Light or dark theme
+Copier le CSS (mode Inspecter) => Copy the CSS (Inspect mode)
+Enfant ou parent (mode Inspecter) => Child or parent (Inspect mode)
+>Entrée</kbd> => >Enter</kbd>
+>Maj</kbd> => >Shift</kbd>
+Afficher cette aide => Show this help
+Raccourcis à une touche => Single-key shortcuts
+Haut de page => Back to top
+<span class="case-share-lbl">Lien</span><span class="sr-only case-share-sr"> : copier le lien vers ce projet</span> => <span class="case-share-lbl">Link</span><span class="sr-only case-share-sr">: copy the link to this project</span>
+aria-label="Projet précédent" title="Projet précédent (flèche gauche)" => aria-label="Previous project" title="Previous project (left arrow)"
+aria-label="Projet suivant" title="Projet suivant (flèche droite)" => aria-label="Next project" title="Next project (right arrow)"
+data-close>Fermer < => data-close>Close <
+Propriétés de l’élément sélectionné" => Properties of the selected element"
+aria-label="Désélectionner" => aria-label="Deselect"
+>Mise en page</h2> => >Layout</h2>
+>Espacement</h2> => >Spacing</h2>
+>Typographie</h2> => >Typography</h2>
+>Couleurs</h2> => >Colours</h2>
+>Copier le CSS</button> => >Copy the CSS</button>

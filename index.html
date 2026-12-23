@@ -12,8 +12,12 @@
 <meta property="profile:first_name" content="Quentin">
 <meta property="profile:last_name" content="Louis">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:site_name" content="Quentin Louis">
 <link rel="canonical" href="https://portfolio-quentin-louis.vercel.app/">
+<link rel="alternate" hreflang="fr" href="https://portfolio-quentin-louis.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://portfolio-quentin-louis.vercel.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://portfolio-quentin-louis.vercel.app/">
 <meta property="og:url" content="https://portfolio-quentin-louis.vercel.app/">
 <meta property="og:image" content="https://portfolio-quentin-louis.vercel.app/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -42,7 +46,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="assets/quentin-band-1400.webp" imagesrcset="assets/quentin-band-800.webp 800w, assets/quentin-band-1400.webp 1400w" imagesizes="(max-width: 760px) 45vw, 48vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/vendor/lenis.css">
-<link rel="stylesheet" href="style.css?v=20261222q">
+<link rel="stylesheet" href="style.css?v=20261223e">
 <script>
 // JS actif : les états de départ des animations s'appliquent. Si main.js n'a pas fini de s'initialiser en 4 s,
 // ou si une erreur survient avant l'entrée du nom (is-named), tout s'affiche dans son état final,
@@ -97,6 +101,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
       </button>
       <!-- au doigt (pas de touche I) : un carré à poignées, comme une sélection Figma -->
       <button class="inspect-touch only-touch" type="button" aria-pressed="false" aria-label="Mode Inspecter"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2.5" width="9" height="9"/><path d="M1 1h3v3H1zM10 1h3v3h-3zM10 10h3v3h-3zM1 10h3v3H1z"/></svg></button>
+      <a class="lang-btn" href="/en/" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="sr-only">English version</span></a>
       <button class="theme-btn" type="button" aria-label="Passer en thème clair"><span></span></button>
     </div>
   </div>
@@ -171,15 +176,15 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
   <section class="work" id="travaux">
     <div class="wrap">
       <header class="sec-head grid12">
-        <h2 class="sec-title" data-spec="H2 · clamp(44px, 6.6vw, 112px) / .9">Quatre projets</h2>
-        <p class="sec-note">Vous trouverez ici deux prototypes d’IA, un site livré pour un client et une application éducative.<span class="no-print"> Dans chaque fiche, je raconte le contexte, mes choix et ce que j’ai abandonné en route.</span></p>
+        <h2 class="sec-title" data-spec="H2 · clamp(44px, 6.6vw, 112px) / .9">Trois projets</h2>
+        <p class="sec-note">Vous trouverez ici deux prototypes d’IA et un site livré pour un client.<span class="no-print"> Pour chacun, je raconte le contexte, mes choix, le design system et ce que j’ai abandonné en route.</span></p>
       </header>
 
       <div class="work-head label" aria-hidden="true">
         <span>N°</span><span>Projet</span><span>Type</span><span>Rôle</span><span>Année</span>
       </div>
-      <ol class="work-list work-list--grid work-list--ux" data-featured="4" data-spec="Sélection · quatre projets · avec aperçu"></ol>
-      <div class="more" hidden><h3 class="more-title">Autres travaux</h3><ol class="more-list" start="5"></ol></div>
+      <ol class="work-list work-list--grid work-list--ux" data-featured="3" data-spec="Sélection · trois projets · avec aperçu"></ol>
+      <div class="more" hidden><h3 class="more-title">Autres travaux</h3><ol class="more-list" start="4"></ol></div>
       <noscript>
         <ol class="work-list work-list--static">
           <li class="work-row"><span class="n label">01</span><span class="ttl"><a href="/proto/veto/" target="_blank" rel="noopener">Veto<span class="sr-only"> (nouvel onglet)</span></a></span><span class="kind label">Outil web, agents IA</span><span class="yr label">2026</span></li>
@@ -344,7 +349,7 @@ if (document.documentElement.dataset.theme === 'light') document.querySelector('
 <span class="sr-only ip-live" aria-live="polite"></span>
 
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="projects.js?v=20261222q"></script>
-<script src="main.js?v=20261222q"></script>
+<script src="projects.js?v=20261223e"></script>
+<script src="main.js?v=20261223e"></script>
 </body>
 </html>

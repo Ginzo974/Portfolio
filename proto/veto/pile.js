@@ -6,16 +6,17 @@ export const FILE = { scout: 'eclaireur', viral: 'viralite', writer: 'createur',
 const kind = id => id.replace(/\d$/, '');
 const STEP = id => kind(id) === 'you' ? 30 : 72, FRAME = id => kind(id) === 'you' ? 140 : 182;
 const SVG = {};
+let BASE = '';   // le dossier du prototype, quand la page est ailleurs (la documentation)
 const EASE = 'cubic-bezier(.23,1,.32,1)';
 
-export const load = () => Promise.all(Object.entries(FILE).map(async ([k, f]) => {
-  const t = await (await fetch(`pieces/${f}.svg`)).text();
+export const load = (base = '') => Promise.all(((BASE = base), Object.entries(FILE)).map(async ([k, f]) => {
+  const t = await (await fetch(`${BASE}pieces/${f}.svg`)).text();
   SVG[k] = t.replace(/<title>[^<]*<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 }));
 // une pièce en volume, pour les compositions de 48 px et plus
 export const piece = (id, cls = '') => (SVG[kind(id)] || '').replace('<svg ', `<svg class="pc ${cls}" data-k="${kind(id)}" `);
 // une miniature, pour les lignes et les listes (16 à 32 px)
-export const mini = id => `<img class="mini" src="mini/${FILE[kind(id)]}.svg" alt="" width="16" height="16">`;
+export const mini = id => `<img class="mini" src="${BASE}mini/${FILE[kind(id)]}.svg" alt="" width="16" height="16">`;
 
 export function createPile(el, { reduced = false } = {}) {
   const list = [], node = {};

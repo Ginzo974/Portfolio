@@ -16,6 +16,8 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
      projets sans « only », ou réservés à cette édition, dans l'ordre du fichier. */
   const EDITION = root.dataset.edition || 'ux';
   const ROOT = root.dataset.root || '';
+  // édition anglaise (/en/, lang="en") : mêmes pages, textes de projects.en.js ; tr(français, anglais) pour l'interface
+  const EN = root.lang === 'en', tr = (f, e) => EN ? e : f, NEW_TAB = tr(' (nouvel onglet)', ' (new tab)');
   const ALL = window.PROJECTS || [];
   const ORDER = (window.PROJECT_ORDER || {})[EDITION];
   const PROJECTS = ORDER ? ORDER.map(id => ALL.find(p => p.id === id)).filter(Boolean) : ALL.filter(p => !p.only || p.only === EDITION);
@@ -52,23 +54,25 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   const coverImg = (p, sizes, extra = '') => p.cover.source === 'behance'
     ? `<img src="${dirOf(p)}behance-cover.webp" width="808" height="632" alt="" decoding="async"${extra}>`
     : `<img src="${srcOf(p, p.hero)}" srcset="${srcsetOf(p, p.hero)}" sizes="${sizes}" width="${p.hero.w}" height="${p.hero.h}" alt="" decoding="async"${extra}>`;
-  const liveTag = p => p.tag === 'Live' ? '<span class="live-tag"><span aria-hidden="true"></span>en ligne</span>' : '';
+  const liveTag = p => p.tag === 'Live' ? '<span class="live-tag"><span aria-hidden="true"></span>' + tr('en ligne', 'live') + '</span>' : '';
   // site en ligne : capture faite au format de la carte (808 × 632), pleine, sans bandes ni recadrage
-  const CARD_SIZES = '(max-width: 760px) calc(100vw - 32px), min(calc(50vw - 48px), 808px)';
-  const cardVisual = p => `<span class="card-cover${p.cover.card ? ' card-cover--shot' : p.cover.source === 'behance' ? '' : ' card-cover--web'}" aria-hidden="true">${p.cover.card
-    ? `<img src="${dirOf(p)}card-cover-808.webp" srcset="${dirOf(p)}card-cover-808.webp 808w, ${dirOf(p)}card-cover-1616.webp 1616w" sizes="${CARD_SIZES}" width="808" height="632" alt="" decoding="async" loading="lazy">`
+  const CARD_SIZES = '(max-width: 760px) calc(100vw - 32px), min(calc(50vw - 48px), 1010px)';
+  // nombre impair de cartes : la dernière prend toute la largeur, avec sa propre image (cover.wide)
+  const isWide = (p, i) => EDITION === 'ux' && p.cover.wide && i % 2 === 0 && i === +list.dataset.featured - 1;
+  const cardVisual = (p, i) => `<span class="card-cover${p.cover.card ? ' card-cover--shot' : p.cover.source === 'behance' ? '' : ' card-cover--web'}" aria-hidden="true">${p.cover.card
+    ? `<picture>${isWide(p, i) ? `<source media="(min-width: 761px)" srcset="${dirOf(p)}card-wide-1616.webp 1616w, ${dirOf(p)}card-wide-2880.webp 2880w" sizes="min(calc(100vw - 64px), 2040px)" width="1616" height="720">` : ''}<img src="${dirOf(p)}card-cover-808.webp" srcset="${dirOf(p)}card-cover-808.webp 808w, ${dirOf(p)}card-cover-1616.webp 1616w" sizes="${CARD_SIZES}" width="808" height="632" alt="" decoding="async" loading="lazy"></picture>`
     : coverImg(p, CARD_SIZES, ' loading="lazy"')}</span>`;
   // carte de la grille : couverture paysage (décorative), numéro, titre, « type · année »,
   // et la mention « en ligne » au bout de cette ligne (le titre garde toute la largeur)
   const card = (p, i) => `
-    <li><button class="work-row" type="button" data-i="${i}" style="--d:${(i % 2) * 60}ms">
-      ${cardVisual(p)}
+    <li${isWide(p, i) ? ' class="is-wide"' : ''}><button class="work-row" type="button" data-i="${i}" style="--d:${(i % 2) * 60}ms">
+      ${cardVisual(p, i)}
       <span class="card-txt">
         <span class="ttl">${glue(p.title)}</span>
         <span class="meta label"><span>${p.kind}</span><span class="sep"> · </span><span class="meta-yr">${p.year}</span></span>${liveTag(p)}
         <span class="card-summary">${attr(p.summary || p.role)}</span>
       </span>
-      <span class="sr-only"> Ouvrir la fiche</span>
+      <span class="sr-only"> ${tr('Ouvrir la fiche', 'Open the case study')}</span>
     </button></li>`;
   // nom de la ligne : son texte visible, puis « Ouvrir la fiche » (WCAG 2.5.3)
   // data-featured : les N premiers en cartes, les suivants en liste courte (« Autres travaux »)
@@ -80,8 +84,8 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   if (moreList && PROJECTS.length > FEAT) {
     moreList.innerHTML = PROJECTS.slice(FEAT).map((p, k) => `
     <li><button class="more-row" type="button" data-i="${FEAT + k}">
-      <span class="more-ttl">${glue(p.title)}</span><span class="more-kind label">${p.kind}${p.tag === 'Live' && !/en ligne/.test(p.kind) ? ', en ligne' : ''}</span><span class="more-yr label">${p.year}</span>${ARROW}
-      <span class="sr-only"> Ouvrir la fiche</span>
+      <span class="more-ttl">${glue(p.title)}</span><span class="more-kind label">${p.kind}${p.tag === 'Live' && !/en ligne|online/i.test(p.kind) ? tr(', en ligne', ', live') : ''}</span><span class="more-yr label">${p.year}</span>${ARROW}
+      <span class="sr-only"> ${tr('Ouvrir la fiche', 'Open the case study')}</span>
     </button></li>`).join('');
     moreList.parentElement.hidden = false;
   }
@@ -487,7 +491,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   // image animée : son image fixe d'abord, l'animation seulement quand elle est à l'écran (animSet)
   const PLAY_IC = '<svg class="g-play-ic" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path class="i-pause" d="M2 1h2v8H2zM6 1h2v8H6z"/><path class="i-play" d="M2.5 1 9 5l-6.5 4z"/></svg>';
   // boucle vidéo muette, avec son bouton Pause / Lecture (WCAG 2.2.2) : fiche et galerie
-  const vidEl = (p, src, m, label, desc) => `<div class="vid${m.h > m.w ? ' vid--tall' : ''}${m.h > m.w * 1.4 ? ' vid--slim' : ''}"><video src="${dirOf(p)}${src}" poster="${dirOf(p)}${m.poster}" width="${m.w}" height="${m.h}" style="--ar: ${m.w} / ${m.h}" muted loop playsinline preload="none" ${desc}></video><button type="button" class="g-play vid-play is-paused">${PLAY_IC}<span class="g-play-lbl">Lecture</span><span class="sr-only"> : ${attr(label)}</span></button></div>`;
+  const vidEl = (p, src, m, label, desc) => `<div class="vid${m.h > m.w ? ' vid--tall' : ''}${m.h > m.w * 1.4 ? ' vid--slim' : ''}"><video src="${dirOf(p)}${src}" poster="${dirOf(p)}${m.poster}" width="${m.w}" height="${m.h}" style="--ar: ${m.w} / ${m.h}" muted loop playsinline preload="none" ${desc}></video><button type="button" class="g-play vid-play is-paused">${PLAY_IC}<span class="g-play-lbl">${tr('Lecture', 'Play')}</span><span class="sr-only"> : ${attr(label)}</span></button></div>`;
   const media = (p, m, sizes, eager) => m.video ? vidEl(p, m.video, m, m.label, `aria-label="${attr(m.alt)}"`) : m.anim
     ? `<div class="g-anim" data-anim="${dirOf(p)}${m.anim}">${pic(p, m, sizes, eager)}<button type="button" class="g-play">${PLAY_IC}<span class="g-play-lbl">Pause</span><span class="sr-only"> : ${attr(m.label)}</span></button></div>`
     : pic(p, m, sizes, eager);
@@ -498,20 +502,20 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     const inner = site
       ? `<div class="hero-desk">${browserWin(p, h, SIZES.heroBrowser, !mob)}</div><div class="hero-mob">${phoneEl(p, h.phone, SIZES.heroPhone, mob)}</div>`
       : media(p, h, SIZES.hero, true);
-    return `<div class="case-hero${site ? ' is-site' : ''}" style="--ar: ${site ? '16 / 9' : h.w + ' / ' + h.h}"><div class="frame${site ? ' is-canvas' : ''}" data-spec="Frame · ${site ? 'canevas 16:9' : h.w + ' × ' + h.h}">${inner}</div></div>`;
+    return `<div class="case-hero${site ? ' is-site' : ''}" style="--ar: ${site ? '16 / 9' : h.w + ' / ' + h.h}"><div class="frame${site ? ' is-canvas' : ''}" data-spec="Frame · ${site ? tr('canevas 16:9', '16:9 canvas') : h.w + ' × ' + h.h}">${inner}</div></div>`;
   }
   /* Galerie : une figure par groupe, légendée (role figure et aria-label, RGAA 1.9.1),
      et des titres de chapitre (h4). Au téléphone, les captures mobiles défilent de
      côté ; la rangée n'entre dans la tabulation que si elle défile (scrollRO). */
   // lien vers l'image en pleine taille (clic du milieu, sans JS) ; au clic, elle s'agrandit sur place (zoom)
-  const zoomable = (p, m, inner) => m.video || m.anim ? inner : `<a class="g-zoom" href="${fullSrc(p, m)}" target="_blank" rel="noopener" aria-label="Agrandir : ${attr(plain(m.alt))}">${inner}<svg class="g-zoom-ic" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M8.5 1.5h4v4M12.5 1.5 8 6M5.5 12.5h-4v-4M1.5 12.5 6 8"/></svg></a>`;
+  const zoomable = (p, m, inner) => m.video || m.anim ? inner : `<a class="g-zoom" href="${fullSrc(p, m)}" target="_blank" rel="noopener" aria-label="${tr('Agrandir ', 'Enlarge')}: ${attr(plain(m.alt))}">${inner}<svg class="g-zoom-ic" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M8.5 1.5h4v4M12.5 1.5 8 6M5.5 12.5h-4v-4M1.5 12.5 6 8"/></svg></a>`;
   const briefHTML = g => `<dl class="g-brief">${g.brief.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
   // vidéo verticale et « à quoi ça sert » : l'un à côté de l'autre, sinon la moitié de l'écran reste vide
   const demoBrief = p => p.video && p.video.h > p.video.w && p.gallery && p.gallery[0].brief ? p.gallery[0] : null;
   function gallery(p) {
     // un chapitre se lit toujours dans le même ordre : titre et explication, puis les images, puis leur légende dessous
     const G = p.gallery.slice(demoBrief(p) ? 1 : 0), said = new Set();
-    const paras = g => `<div class="g-text">${[].concat(g.text).map(t => `<p>${t}</p>`).join('')}</div>`;
+    const paras = g => `<div class="g-text">${[].concat(g.text).map(t => `<p>${t}</p>`).join('')}${g.cta ? `<div class="g-cta"><a class="btn btn--accent" href="${g.cta.href}" target="_blank" rel="noopener"><span class="lbl">${g.cta.label}</span><span class="sr-only">${NEW_TAB}</span> ${ARROW}</a></div>` : ''}</div>`;
     return G.map((g, i) => {
       if (g.head) {
         const end = G.findIndex((x, k) => k > i && x.head), sec = G.slice(i + 1, end < 0 ? undefined : end), as = sec.filter(x => x.layout === 'aside');
@@ -529,7 +533,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       const L = g.layout, it = g.items;
       let body;
       if (L === 'browser' || L === 'browser-pair') body = `<div class="g-canvas">${it.map(m => zoomable(p, m, browserWin(p, m, SIZES[L]))).join('')}</div>`;
-      else if (L === 'phones') body = `<div class="g-canvas g-phone-row" role="region" aria-label="Captures sur téléphone : ${attr(plain(g.caption))}" data-scroll-x>${it.map(m => zoomable(p, m, phoneEl(p, m, SIZES.phones))).join('')}</div>`;
+      else if (L === 'phones') body = `<div class="g-canvas g-phone-row" role="region" aria-label="${tr('Captures sur téléphone ', 'Phone screenshots')}: ${attr(plain(g.caption))}" data-scroll-x>${it.map(m => zoomable(p, m, phoneEl(p, m, SIZES.phones))).join('')}</div>`;
       // paire : chaque image prend une part égale à son format, les deux ont donc la même hauteur
       else if (L === 'pair') body = `<div class="g-row">${it.map(m => `<div style="--r: ${(m.w / m.h).toFixed(3)}">${zoomable(p, m, media(p, m, SIZES[L]))}</div>`).join('')}</div>`;
       else body = `<div class="g-row">${it.map(m => zoomable(p, m, media(p, m, SIZES[L]))).join('')}</div>`;
@@ -548,7 +552,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
      Rien n'est chargé avant qu'elle approche ; lecture seule si elle est à l'écran
      et sans mouvement réduit. Le texte est dans l'image : la légende le résume. */
   const videoHTML = p => { const v = p.video; return `<figure class="case-video${v.w / v.h < 1.28 ? ' is-tall' : ''}" style="--r: ${(v.w / v.h).toFixed(3)}" role="figure" aria-label="${attr(plain(v.caption))}">
-      ${vidEl(p, v.src, v, 'vidéo du prototype', 'aria-describedby="vid-desc"')}
+      ${vidEl(p, v.src, v, tr('vidéo du prototype', 'video of the prototype'), 'aria-describedby="vid-desc"')}
       <figcaption class="label">${v.caption}</figcaption><p class="sr-only" id="vid-desc">${v.desc}</p></figure>`; };
   // visuel du haut d'une fiche, chargé d'avance (survol ou focus d'une ligne, bloc « Projet suivant » en vue)
   const preloaded = new Set();
@@ -570,7 +574,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   function animSet(el) {
     const img = $('img', el), btn = $('.g-play', el);
     const play = el._play === undefined ? !rmQ.matches : el._play;
-    $('.g-play-lbl', btn).textContent = play ? 'Pause' : 'Lecture';
+    $('.g-play-lbl', btn).textContent = play ? 'Pause' : tr('Lecture', 'Play');
     btn.classList.toggle('is-paused', !play);
     if (!el._poster) el._poster = { src: img.getAttribute('src'), srcset: img.getAttribute('srcset') };
     const on = play && !!el._vis;
@@ -614,7 +618,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     $$('[data-anim]', caseBody).forEach(el => { animSet(el); animIO.observe(el); });
     $$('.vid video', caseBody).forEach(el => {
       el._auto = !rmQ.matches; animIO.observe(el);
-      const btn = el.nextElementSibling, sync = () => { btn.classList.toggle('is-paused', el.paused); $('.g-play-lbl', btn).textContent = el.paused ? 'Lecture' : 'Pause'; };
+      const btn = el.nextElementSibling, sync = () => { btn.classList.toggle('is-paused', el.paused); $('.g-play-lbl', btn).textContent = el.paused ? tr('Lecture', 'Play') : 'Pause'; };
       el.addEventListener('play', sync); el.addEventListener('pause', sync);
     });
     // entrée des images de la galerie, une fois, en arrivant dans la vue
@@ -640,14 +644,14 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     // nom lu : libellé visible, puis le domaine (le nom de Behance suffit) et « nouvel onglet »
     if (p.link) shareBtn.insertAdjacentHTML('beforebegin', `<a class="case-site" href="${p.link}" target="_blank" rel="noopener">${p.link.includes('behance.net')
       ? '<span class="case-site-lg">Behance</span><span class="case-site-sm"><span aria-hidden="true">Bē</span><span class="sr-only">Behance</span></span>'
-      : `<span class="case-site-lg">${p.proto ? 'Essayer le prototype' : 'Voir le site'}</span><span class="case-site-sm">${p.proto ? 'Démo' : 'Site'}</span><span class="sr-only"> ${linkName(p)}</span>`}${icon('out')}<span class="sr-only"> (nouvel onglet)</span></a>`);
+      : `<span class="case-site-lg">${p.proto ? p.linkLabel : tr('Voir le site', 'Visit the site')}</span><span class="case-site-sm">${p.proto ? tr('Démo', 'Demo') : 'Site'}</span><span class="sr-only"> ${linkName(p)}</span>`}${icon('out')}<span class="sr-only">${NEW_TAB}</span></a>`);
     // fiche technique : les faits du projet, puis les outils, l'année (sauf date précise) et le lien
     const has = k => p.facts.some(([f]) => f === k);
     const meta = [
       ...p.facts,
-      ...(p.tools && !has('Outils') ? [['Outils', p.tools]] : []),
-      ...(has('Date') ? [] : [['Année', p.year]]),
-      ...(p.link ? [['Lien', `<a href="${p.link}" target="_blank" rel="noopener">${p.proto ? 'Prototype interactif' : linkName(p)}<span class="sr-only"> (nouvel onglet)</span></a>`]] : [])
+      ...(p.tools && !has(tr('Outils', 'Tools')) ? [[tr('Outils', 'Tools'), p.tools]] : []),
+      ...(has('Date') ? [] : [[tr('Année', 'Year'), p.year]]),
+      ...(p.link ? [[tr('Lien', 'Link'), `<a href="${p.link}" target="_blank" rel="noopener">${p.proto ? p.linkFact || tr('Prototype interactif', 'Interactive prototype, in French') : linkName(p)}<span class="sr-only">${NEW_TAB}</span></a>`]] : [])
     ];
     // fiche racontée : la phrase qui dit ce que c’est passe avant les faits et l’image
     const intro = `<div class="case-intro grid12${p.story ? ' is-first' : ''}"><p class="pitch">${p.pitch}</p></div>`;
@@ -660,12 +664,12 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       ${p.video ? (demoBrief(p) ? `<div class="case-demo">${videoHTML(p)}${briefHTML(demoBrief(p))}</div>` : videoHTML(p)) : ''}
       ${p.story ? '' : intro}
       ${p.cols ? `<div class="case-cols grid12 case-cols--${p.cols.length}">${p.cols.map(([h, t]) => `<section><h3>${h}</h3><p>${t}</p></section>`).join('')}</div>` : ''}
-      ${p.gallery && p.gallery.length ? `<section class="case-gallery${p.story ? ' is-story' : ''}" aria-labelledby="case-gallery-h"><h3 id="case-gallery-h" class="sr-only">${p.story ? 'L’histoire du projet' : 'Le projet en images'}</h3><div class="g-grid">${gallery(p)}</div></section>` : ''}
+      ${p.gallery && p.gallery.length ? `<section class="case-gallery${p.story ? ' is-story' : ''}" aria-labelledby="case-gallery-h"><h3 id="case-gallery-h" class="sr-only">${p.story ? tr('L’histoire du projet', 'The story of the project') : tr('Le projet en images', 'The project in pictures')}</h3><div class="g-grid">${gallery(p)}</div></section>` : ''}
       ${p.link
-        ? `<div class="case-actions"><a class="btn btn--accent" href="${p.link}" target="_blank" rel="noopener"><span class="lbl">${p.linkLabel || 'Voir le projet sur Behance'}</span><span class="sr-only"> (nouvel onglet)</span> ${ARROW}</a></div>`
-        : `<div class="case-ask"><a class="btn btn--ghost" href="mailto:${MAIL}?subject=${encodeURIComponent('Écrans du projet ' + p.title)}"><span class="lbl">Demander les écrans</span></a></div>`}
-      <button class="case-next" type="button" data-go="${ni}"><span class="case-next-txt"><span class="label">Projet suivant</span><b>${glue(next.title)}</b><span class="label case-next-meta">${next.kind}</span></span><span class="case-next-cover" aria-hidden="true">${coverImg(next, '(max-width: 760px) 96px, min(23vw, 390px)', ' loading="lazy"')}</span></button>
-      <button class="btn btn--ghost case-back" type="button" data-close><span class="lbl">Retour aux projets</span></button>`;
+        ? `<div class="case-actions"><a class="btn btn--accent" href="${p.link}" target="_blank" rel="noopener"><span class="lbl">${p.linkLabel || tr('Voir le projet sur Behance', 'View the project on Behance')}</span><span class="sr-only">${NEW_TAB}</span> ${ARROW}</a></div>`
+        : `<div class="case-ask"><a class="btn btn--ghost" href="mailto:${MAIL}?subject=${encodeURIComponent(tr('Écrans du projet ', 'Screens of ') + p.title)}"><span class="lbl">${tr('Demander les écrans', 'Ask for the screens')}</span></a></div>`}
+      <button class="case-next" type="button" data-go="${ni}"><span class="case-next-txt"><span class="label">${tr('Projet suivant', 'Next project')}</span><b>${glue(next.title)}</b><span class="label case-next-meta">${next.kind}</span></span><span class="case-next-cover" aria-hidden="true">${coverImg(next, '(max-width: 760px) 96px, min(23vw, 390px)', ' loading="lazy"')}</span></button>
+      <button class="btn btn--ghost case-back" type="button" data-close><span class="lbl">${tr('Retour aux projets', 'Back to projects')}</span></button>`;
     splitLines($('.case-title', caseBody));
     [...caseBody.children].forEach((c, k) => c.style.setProperty('--k', k));
     watchCase(ni);
@@ -710,6 +714,9 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   // l'entrée de la fiche ne se pose jamais sur une adresse à ancre (#travaux) :
   // au retour, le navigateur donnerait le focus à la section au lieu de la
   // ligne qui a ouvert la fiche. L'adresse affichée ne change pas.
+  // le lien EN / FR suit la fiche ouverte
+  const langLink = $('.lang-btn'), langHome = langLink && langLink.getAttribute('href');
+  if (langLink) langLink.addEventListener('click', () => { langLink.href = langHome + (current >= 0 ? '#' + PROJECTS[current].id : location.hash); });
   const setHash = (id, push) => {
     if (push) {
       if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
@@ -769,7 +776,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     swapping = false;
     // focus resté dans la barre (flèches, Fermer) : le nouveau projet est annoncé.
     // Sinon le focus est sur le titre, déjà lu : l'annonce précédente est vidée
-    announce(current >= 0 && document.activeElement !== $('#case-title') ? `Projet ${current + 1} sur ${PROJECTS.length} : ${PROJECTS[current].title}` : '');
+    announce(current >= 0 && document.activeElement !== $('#case-title') ? tr(`Projet ${current + 1} sur ${PROJECTS.length} : ${PROJECTS[current].title}`, `Project ${current + 1} of ${PROJECTS.length}: ${PROJECTS[current].title}`) : '');
   }
   // vidé puis rempli à l'image suivante : la même phrase est relue
   const announcer = $('.case-announce');
@@ -954,9 +961,9 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     }
     if (!(await copyText(url, shareBtn))) return;
     tenir(shareBtn); shareBtn.classList.add('is-done');
-    shareLbl.textContent = 'Copié';
+    shareLbl.textContent = tr('Copié', 'Copied');
     shareSr.textContent = '';
-    shareMsg.textContent = 'Lien copié';
+    shareMsg.textContent = tr('Lien copié', 'Link copied');
     clearTimeout(shareT);
     shareT = setTimeout(resetShare, 1600);
   });
@@ -964,7 +971,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   function resetShare() {
     clearTimeout(shareT);
     shareBtn.classList.remove('is-done'); shareBtn.style.width = '';
-    shareLbl.textContent = 'Lien';
+    shareLbl.textContent = tr('Lien', 'Link');
     shareSr.textContent = SHARE_SR;
     shareMsg.textContent = '';
   }
@@ -985,11 +992,11 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   let zoom = null;
   function buildZoom() {
     const d = document.createElement('dialog');
-    d.className = 'zoom'; d.setAttribute('aria-label', 'Image agrandie');
+    d.className = 'zoom'; d.setAttribute('aria-label', tr('Image agrandie', 'Enlarged image'));
     d.innerHTML = `<div class="zoom-stage"><img alt=""></div><div class="zoom-bar label"><p class="zoom-cap" aria-live="polite"></p><span class="zoom-n"></span>
-      <button type="button" data-z="-1" aria-label="Image précédente"><svg class="ic left" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M13 7H1.5M6.5 2 1.5 7l5 5"/></svg></button>
-      <button type="button" data-z="1" aria-label="Image suivante"><svg class="ic right" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 7h11.5M7.5 2l5 5-5 5"/></svg></button>
-      <button type="button" class="zoom-close" data-z="0">Fermer</button></div>`;
+      <button type="button" data-z="-1" aria-label="${tr('Image précédente', 'Previous image')}"><svg class="ic left" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M13 7H1.5M6.5 2 1.5 7l5 5"/></svg></button>
+      <button type="button" data-z="1" aria-label="${tr('Image suivante', 'Next image')}"><svg class="ic right" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 7h11.5M7.5 2l5 5-5 5"/></svg></button>
+      <button type="button" class="zoom-close" data-z="0">${tr('Fermer', 'Close')}</button></div>`;
     document.body.append(d);
     const img = $('img', d), cap = $('.zoom-cap', d), num = $('.zoom-n', d);
     let set = [], k = 0, busy = false;
@@ -1004,7 +1011,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     const thumb = () => $('img', set[k]);
     const show = async () => {
       const t = thumb();
-      cap.textContent = plain(t.alt); num.textContent = set.length > 1 ? `${k + 1} sur ${set.length}` : '';
+      cap.textContent = plain(t.alt); num.textContent = set.length > 1 ? `${k + 1} ${tr('sur', 'of')} ${set.length}` : '';
       img.src = t.currentSrc || t.src;   // déjà chargée : visible tout de suite, puis la pleine taille
       img.width = t.naturalWidth || t.width; img.height = t.naturalHeight || t.height;
       const full = new Image(), want = k; full.src = set[k].href;
@@ -1387,7 +1394,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     else dodgePanel();
     ipLive.textContent = '';
     cancelAnimationFrame(liveFrame);
-    liveFrame = requestAnimationFrame(() => { ipLive.textContent = `${layerName(el)} sélectionné, ${Math.round(r.width)} × ${Math.round(r.height)}`; });
+    liveFrame = requestAnimationFrame(() => { ipLive.textContent = `${layerName(el)} ${tr('sélectionné', 'selected')}, ${Math.round(r.width)} × ${Math.round(r.height)}`; });
   }
   /* Au doigt, le panneau monte du bas : l'élément choisi qu'il cacherait remonte
      entre la pastille (la barre du haut, à l'horizontale) et le panneau, centré
@@ -1461,10 +1468,10 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     } catch (err) { return; }
     // au clavier (detail 0), les touches qui remplacent le panneau
     toast(touchList
-      ? 'En mode Inspecter, toucher un élément le sélectionne. Touchez l’icône Inspecter pour revenir.'
+      ? tr('En mode Inspecter, toucher un élément le sélectionne. Touchez l’icône Inspecter pour revenir.', 'In Inspect mode, touching an element selects it. Touch the Inspect icon to go back.')
       : !e.detail
-        ? 'Élément sélectionné. Tab pour ouvrir le panneau, Échap pour désélectionner.'
-        : 'En mode Inspecter, un clic sélectionne l’élément. ' + (keysOn ? 'Touche I pour revenir.' : 'Bouton Inspecter pour revenir.'));
+        ? tr('Élément sélectionné. Tab pour ouvrir le panneau, Échap pour désélectionner.', 'Element selected. Tab to open the panel, Esc to deselect.')
+        : tr('En mode Inspecter, un clic sélectionne l’élément. ', 'In Inspect mode, a click selects the element. ') + (keysOn ? tr('Touche I pour revenir.', 'I key to go back.') : tr('Bouton Inspecter pour revenir.', 'Inspect button to go back.')));
   }, true);
 
   /* Panneau : nom du calque, parents jusqu'à la section, mise en page,
@@ -1594,15 +1601,15 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       Object.assign(ipAg.style, { fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, fontVariationSettings: cs.fontVariationSettings });
       const ls = cs.letterSpacing === 'normal' ? '0' : num(cs.letterSpacing) + 'px';
       ipRows.innerHTML = [
-        ['Police', cs.fontFamily.split(',')[0].replace(/"/g, '')],
-        ['Graisse', cs.fontWeight],
-        ['Taille', `${num(cs.fontSize)}px / ${cs.lineHeight === 'normal' ? 'normal' : num(cs.lineHeight) + 'px'}`],
-        ['Interlettrage', ls],
+        [tr('Police', 'Typeface'), cs.fontFamily.split(',')[0].replace(/"/g, '')],
+        [tr('Graisse', 'Weight'), cs.fontWeight],
+        [tr('Taille', 'Size'), `${num(cs.fontSize)}px / ${cs.lineHeight === 'normal' ? 'normal' : num(cs.lineHeight) + 'px'}`],
+        [tr('Interlettrage', 'Letter spacing'), ls],
         ['wdth', wdthOf(cs.fontVariationSettings)]
       ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     }
-    const colors = [['Texte', cs.color], ['Fond', cs.backgroundColor]];
-    if (cs.borderTopStyle !== 'none' && parseFloat(cs.borderTopWidth)) colors.push(['Bordure', cs.borderTopColor]);
+    const colors = [[tr('Texte', 'Text'), cs.color], [tr('Fond', 'Background'), cs.backgroundColor]];
+    if (cs.borderTopStyle !== 'none' && parseFloat(cs.borderTopWidth)) colors.push([tr('Bordure', 'Border'), cs.borderTopColor]);
     ipColors.innerHTML = colors.filter(([, c]) => hex(c) !== 'transparent').map(([k, c]) => {
       const n = tokens.color.get(c);
       return `<li><span class="ip-sw" style="background:${c}"></span><span>${k}</span><b>${n || ''}</b><code>${hex(c)}</code></li>`;
@@ -1646,7 +1653,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     (back || (touchList ? inspectTouch : inspectBtn)).focus();
   });
   async function copyCss() {
-    if (sel && await copyText(ipCss, ipCopy)) toast('CSS copié');
+    if (sel && await copyText(ipCss, ipCopy)) toast(tr('CSS copié', 'CSS copied'));
   }
   ipCopy.addEventListener('click', copyCss);
   function showPanel() {
@@ -1715,7 +1722,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       measureView(); buildRulers(); fillLabels();
       root.classList.add('is-inspect');
       toastEl.classList.add('toast--top');
-      if (!touchList) toast('Mode Inspecter : survolez un élément ou cliquez dessus. Échap pour quitter.');
+      if (!touchList) toast(tr('Mode Inspecter : survolez un élément ou cliquez dessus. Échap pour quitter.', 'Inspect mode: hover over an element or click it. Esc to leave.'));
     } else {
       root.classList.remove('is-inspect');
       deselect(); hideProbe();
@@ -1836,7 +1843,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   function readContrast(live) {
     readout.setAttribute('aria-live', live === true ? 'polite' : 'off');
     let html;
-    if (lab.state === 'disabled') html = 'Inactif · contraste non requis';   // WCAG 1.4.3 exclut les éléments inactifs
+    if (lab.state === 'disabled') html = tr('Inactif · contraste non requis', 'Disabled · no contrast required');   // WCAG 1.4.3 exclut les éléments inactifs
     else {
       twin.className = demo.className;
       twin.dataset.fill = demo.dataset.fill;   // survol du fond Bleu : marine (style.css)
@@ -1850,7 +1857,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       const lvl = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : null;
       const cap = r < 4.5 ? 4.4 : r < 7 ? 6.9 : Infinity;
       const n = Math.min(Math.round(r * 10) / 10, cap).toFixed(1).replace('.', ',');
-      html = lvl ? `Contraste ${n}:1 · ${lvl}` : `Contraste ${n}:1 · <span class="contrast-fail">Insuffisant (AA 4,5:1)</span>`;
+      html = lvl ? `${tr('Contraste', 'Contrast')} ${n}:1 · ${lvl}` : `${tr('Contraste', 'Contrast')} ${n}:1 · <span class="contrast-fail">${tr('Insuffisant (AA 4,5:1)', 'Too low (AA 4.5:1)')}</span>`;
     }
     if (readout.innerHTML !== html) readout.innerHTML = html;
   }
@@ -2072,12 +2079,12 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   copyBtn.addEventListener('click', async () => {
     if (!(await copyText(labOut.textContent, copyBtn))) return;
     copyBtn.classList.add('is-done');
-    copyLbl.textContent = 'Copié';
-    copyMsg.textContent = 'Code copié';
+    copyLbl.textContent = tr('Copié', 'Copied');
+    copyMsg.textContent = tr('Code copié', 'Code copied');
     clearTimeout(copyT);
     copyT = setTimeout(() => {
       copyBtn.classList.remove('is-done');
-      copyLbl.textContent = 'Copier';
+      copyLbl.textContent = tr('Copier', 'Copy');
       copyMsg.textContent = '';
     }, 1600);
   });
@@ -2297,7 +2304,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   const themeMeta = $('meta[name="theme-color"]');
   const syncTheme = () => {
     const light = root.dataset.theme === 'light';
-    themeBtn.setAttribute('aria-label', light ? 'Passer en thème sombre' : 'Passer en thème clair');
+    themeBtn.setAttribute('aria-label', light ? tr('Passer en thème sombre', 'Switch to dark theme') : tr('Passer en thème clair', 'Switch to light theme'));
     themeMeta.content = light ? '#f4f6ff' : '#09090b';
   };
   syncTheme();
@@ -2356,8 +2363,8 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
 
   const mailBtn = $('.mail');
   // nom accessible et nom du bloc en mode Inspecter : ce que fait vraiment le clic ou le toucher
-  mailBtn.setAttribute('aria-label', `Écrivez-moi : écrire à ${MAIL}`);
-  mailBtn.dataset.spec = 'CTA · ouvre la messagerie';
+  mailBtn.setAttribute('aria-label', tr(`Écrivez-moi : écrire à ${MAIL}`, `Write to me: email ${MAIL}`));
+  mailBtn.dataset.spec = tr('CTA · ouvre la messagerie', 'CTA · opens your email app');
 
   // lettre la plus proche du clic ; au clavier (detail 0), le milieu du mot
   function letterAt(e) {
@@ -2394,7 +2401,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   mailBtn.addEventListener('click', e => {
     ripple(letterAt(e));
     // Ouvrir immédiatement, dans le geste utilisateur, sans attendre l’animation.
-    openMail(`mailto:${MAIL}?subject=${encodeURIComponent('Prise de contact')}`);
+    openMail(`mailto:${MAIL}?subject=${encodeURIComponent(tr('Prise de contact', 'Getting in touch'))}`);
   });
 
   // « Copier » + « l’adresse » en sr-only : le nom accessible contient toujours le texte visible
@@ -2406,13 +2413,13 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   mailCopy.addEventListener('click', async () => {
     if (!(await copyText(MAIL, mailCopy))) return;
     tenir(mailCopy); mailCopy.classList.add('is-done');
-    mailLbl.textContent = 'Copié';
+    mailLbl.textContent = tr('Copié', 'Copied');
     mailSr.textContent = '';
-    mailMsg.textContent = 'Adresse copiée';
+    mailMsg.textContent = tr('Adresse copiée', 'Address copied');
     clearTimeout(mailT);
     mailT = setTimeout(() => {
       mailCopy.classList.remove('is-done'); mailCopy.style.width = '';
-      mailLbl.textContent = 'Copier';
+      mailLbl.textContent = tr('Copier', 'Copy');
       mailSr.textContent = MAIL_SR;
       mailMsg.textContent = '';
     }, 1800);
@@ -2436,7 +2443,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     keysSwitch.setAttribute('aria-checked', keysOn);
     keysEl.classList.toggle('is-off', !keysOn);
     root.classList.toggle('keys-off', !keysOn);   // le I du bouton Inspecter s'éteint aussi
-    inspectBtn.title = 'Afficher la grille et les specs' + (keysOn ? ' (touche I)' : '');
+    inspectBtn.title = tr('Afficher la grille et les specs', 'Show the grid and the specs') + (keysOn ? tr(' (touche I)', ' (I key)') : '');
   };
   syncKeys();
   keysSwitch.addEventListener('click', () => {

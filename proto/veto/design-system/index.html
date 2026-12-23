@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veto, design system, Quentin Louis</title>
+<meta name="description" content="La documentation du design system de Veto : couleurs, textes, pièces, mouvement et neuf composants à manipuler.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd21a">
+<link rel="icon" href="../brand/Veto-icone.svg?v=2">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens.css?v=1">
+<link rel="stylesheet" href="page.css?v=1">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="rail">
+  <a class="logo" href="#haut" aria-label="Veto, haut de la page"><img src="../brand/Veto-encre.svg" alt="" width="324" height="111"></a>
+  <nav aria-label="Sommaire" data-sommaire>
+    <ul>
+      <li><a href="#principes">Principes</a></li>
+      <li><a href="#couleurs">Couleurs</a></li>
+      <li><a href="#texte">Texte</a></li>
+      <li><a href="#pieces">Pièces</a></li>
+      <li><a href="#formes">Formes</a></li>
+      <li><a href="#mouvement">Mouvement</a></li>
+      <li class="grp"><a href="#composants">Composants</a><ul id="nav-comp"></ul></li>
+      <li><a href="#ecran">Un écran complet</a></li>
+      <li><a href="#ecrire">Écrire</a></li>
+      <li><a href="#valeurs">Toutes les valeurs</a></li>
+      <li><a href="#limites">Limites</a></li>
+    </ul>
+  </nav>
+  <p class="liens"><a href="../">Ouvrir le prototype</a><a href="/#veto">Retour à l’étude de cas</a></p>
+</header>
+
+<main id="contenu">
+  <section class="hero" id="haut" data-surface="lire" aria-labelledby="titre">
+    <div class="col">
+      <h1 id="titre">Le design system de Veto</h1>
+      <p class="chapo">Dans Veto, cinq agents IA fabriquent une vidéo et une personne tranche trois fois. Tout le système sert à une chose : savoir, au premier regard, si l’équipe travaille ou si c’est à moi de décider.</p>
+    </div>
+    <div class="scene"><div class="pile" id="pile" aria-hidden="true"></div></div>
+    <div class="col">
+      <div class="etats grand" role="group" aria-label="Surface montrée" id="surfaces">
+        <button type="button" data-s="travail" aria-pressed="false">L’équipe travaille</button>
+        <button type="button" data-s="lire" aria-pressed="true">Je lis</button>
+        <button type="button" data-s="decider" aria-pressed="false">Je décide</button>
+      </div>
+      <p class="dit" id="surface-dit" role="status"></p>
+    </div>
+  </section>
+
+  <div class="col">
+    <section class="part" id="principes" aria-labelledby="t-principes">
+      <h2 id="t-principes">Trois règles, avant les composants</h2>
+      <p class="intro">Quand j’hésite sur un écran, je reviens à ces trois phrases. Chaque composant de cette page doit les respecter.</p>
+      <div class="regles">
+        <div><h3>Le jaune demande, le noir décide</h3><p>Quand l’équipe attend ma réponse, elle le dit en jaune. Le bouton qui m’engage est noir. On ne confond pas ce que l’IA propose et ce que je valide.</p><div class="frag" data-frag="voix"></div></div>
+        <div><h3>On sait toujours qui a fait quoi</h3><p>Chaque livrable porte la pièce et le nom de l’agent qui l’a produit. Le Maître contrôle, mais son accord n’est pas une décision.</p><div class="frag" data-frag="qui"></div></div>
+        <div><h3>Un refus repart avec sa raison</h3><p>Dire non sans expliquer ne fait pas avancer l’agent. Refuser demande donc une raison, qui peut devenir une règle.</p><div class="frag" data-frag="raison"></div></div>
+      </div>
+    </section>
+
+    <section class="part" id="couleurs" aria-labelledby="t-couleurs">
+      <h2 id="t-couleurs">Couleurs</h2>
+      <p class="intro">Trois surfaces portent le sens, les autres couleurs les servent. Les contrastes affichés sont calculés dans la page, à partir des vraies valeurs. Un clic copie la variable.</p>
+      <div id="surf"></div>
+      <h3 class="petit">Les couleurs de service</h3>
+      <div id="serv"></div>
+    </section>
+
+    <section class="part" id="texte" aria-labelledby="t-texte">
+      <h2 id="t-texte">Texte</h2>
+      <p class="intro">Archivo pour tout ce qui se lit, Martian Mono pour les chiffres qui s’alignent. Huit tailles suffisent. Chaque ligne montre un vrai texte de Veto.</p>
+      <div id="ech"></div>
+    </section>
+
+    <section class="part" id="pieces" aria-labelledby="t-pieces">
+      <h2 id="t-pieces">Pièces</h2>
+      <p class="intro">Chaque agent est une pièce qui se pose sur la pile. Chacune a un seul geste, joué quand l’agent se met au travail, jamais en boucle. Touche une pièce pour voir le sien.</p>
+      <div class="pcs" id="pcs"></div>
+      <p class="note">Les couleurs des pièces désignent un rôle, pas un état : le vert du Maître ne veut pas dire « validé ». Un état s’écrit toujours en toutes lettres, avec son pictogramme.</p>
+    </section>
+
+    <section class="part" id="formes" aria-labelledby="t-formes">
+      <h2 id="t-formes">Formes</h2>
+      <p class="intro">Veto est un outil de travail : les traits structurent, les arrondis restent discrets, et rien ne flotte. Il n’y a ni ombre ni dégradé dans l’interface.</p>
+      <div class="formes">
+        <div><i class="f-trait"></i><h3>Trait de 2 px</h3><p>Il sépare les zones de l’écran et entoure ce qui se manipule.</p></div>
+        <div><i class="f-r4"></i><h3>Rayon de 4 px</h3><p>Étiquettes, cases à cocher, vignettes. Ici, l’angle est agrandi huit fois.</p></div>
+        <div><i class="f-r6"></i><h3>Rayon de 6 px</h3><p>Boutons, blocs et images. Même agrandissement.</p></div>
+        <div><i class="f-h"></i><h3>Hauteur de 52 px</h3><p>Le bouton principal. Aucune zone à toucher ne descend sous 44 px sur téléphone.</p></div>
+      </div>
+    </section>
+
+    <section class="part" id="mouvement" aria-labelledby="t-mouvement">
+      <h2 id="t-mouvement">Mouvement</h2>
+      <p class="intro">Une animation signale un changement d’état, puis s’arrête. Trois durées, une seule courbe. Si le mouvement réduit est activé, tout devient instantané.</p>
+      <div class="mvt" id="mvt"></div>
+    </section>
+
+    <section class="part" id="composants" aria-labelledby="t-composants">
+      <h2 id="t-composants">Composants</h2>
+      <p class="intro">Les aperçus ne sont pas des images. Ils utilisent la feuille de style du prototype : si elle change, cette page change aussi. Les états se choisissent sous chaque aperçu.</p>
+      <div id="comp"></div>
+    </section>
+
+    <section class="part" id="ecran" aria-labelledby="t-ecran">
+      <h2 id="t-ecran">Un écran complet</h2>
+      <p class="intro">La deuxième décision, telle qu’elle apparaît dans le prototype. Chaque numéro renvoie à la règle ou au composant utilisé.</p>
+      <figure class="anat"><div class="anat-im"><img src="img/ecran.webp" width="2880" height="1800" loading="lazy" alt="Écran de Veto sur ordinateur : l’équipe et la pile à gauche sur fond jaune, le script à lire au centre, la question « Peut-on tourner ce script ? » à droite."><span style="left:2.4%;top:29%">1</span><span style="left:21.7%;top:13.6%">2</span><span style="left:21.7%;top:38.5%">3</span><span style="left:21.7%;top:60%">4</span><span style="left:73.4%;top:33.5%">5</span><span style="left:73.4%;top:87.5%">6</span></div>
+      <figcaption><ol><li><a href="#pieces">La pile</a> montre où en est la production.</li><li><a href="#etat">L’état</a> dit qui attend qui.</li><li><a href="#controle">Le contrôle</a> du Maître résume ce qu’il a renvoyé.</li><li><a href="#avant-apres">L’avant-après</a> montre seulement ce qui a changé.</li><li><a href="#question">La question</a> annonce les deux conséquences.</li><li><a href="#bouton">Les boutons</a> répondent à la question, mot pour mot.</li></ol></figcaption></figure>
+      <p><a class="lien-btn" href="../">Essayer cet écran dans le prototype</a></p>
+    </section>
+
+    <section class="part" id="ecrire" aria-labelledby="t-ecrire">
+      <h2 id="t-ecrire">Écrire</h2>
+      <p class="intro">Veto tutoie et parle comme un collègue. Un bouton dit ce qui va se passer, un message dit ce qui s’est passé.</p>
+      <table class="mots"><caption class="sr">Exemples de textes à écrire et à éviter</caption><thead><tr><th scope="col">Situation</th><th scope="col">J’écris</th><th scope="col">Je n’écris pas</th></tr></thead><tbody>
+        <tr><th scope="row">Un bouton</th><td>Oui, faire écrire ces idées</td><td>Valider</td></tr>
+        <tr><th scope="row">Il manque quelque chose</th><td>Encore 2 idées à choisir</td><td>Sélection incomplète</td></tr>
+        <tr><th scope="row">Un agent travaille</th><td>Le Créateur écrit le script</td><td>Traitement en cours…</td></tr>
+        <tr><th scope="row">Une erreur</th><td>Le choix n’a pas été écrit. Tes idées cochées sont gardées.</td><td>Une erreur est survenue</td></tr>
+        <tr><th scope="row">Un contrôle automatique</th><td>62 plans contrôlés, 3 signalés</td><td>Validé par l’IA</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="part" id="valeurs" aria-labelledby="t-valeurs">
+      <h2 id="t-valeurs">Toutes les valeurs</h2>
+      <p class="intro">Elles viennent d’un seul fichier, au format Design Tokens 2025.10. Un script en écrit le CSS, puis vérifie les contrastes et cherche les valeurs oubliées en dur dans le prototype.</p>
+      <div id="tab"></div>
+      <p><a class="lien-btn" href="../tokens.json" download="veto-tokens.json">Télécharger tokens.json</a></p>
+    </section>
+
+    <section class="part" id="limites" aria-labelledby="t-limites">
+      <h2 id="t-limites">Limites</h2>
+      <p class="intro">Ce système sert un prototype que j’ai conçu et codé seul, avec l’aide de Claude Code. Voici ce qu’il ne fait pas encore.</p>
+      <ul class="lim"><li>Il n’a pas de thème sombre.</li><li>Il n’a pas été testé avec un lecteur d’écran par une personne qui en utilise un tous les jours.</li><li>Il n’existe qu’en HTML et CSS : aucune bibliothèque Figma ou React ne le reprend.</li></ul>
+    </section>
+  </div>
+  <footer class="pied"><div class="col"><p>Conçu par Quentin Louis, décembre 2026.</p><p><a href="/#veto">Étude de cas</a><a href="../">Prototype</a></p></div></footer>
+</main>
+<noscript><p class="sans">Cette documentation montre de vrais composants : elle a besoin de JavaScript.</p></noscript>
+<script type="module" src="page.js?v=1"></script>
+</body>
+</html>

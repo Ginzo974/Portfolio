@@ -259,8 +259,8 @@ with sync_playwright() as p:
             [...document.querySelectorAll('.work-list .ttl, .more-ttl')].map(t => t.textContent.replace(/\\u00a0/g, ' ').replace(/\\u2060/g, '').replace('en ligne', '')),
             !!document.querySelector('.work-list--grid'), document.querySelector('.sec-title').textContent]""")
         want = ['Veto', 'Doublure', 'WEI & GO', 'QUASAR', 'LEZGO', 'ONE PIECE S2', 'Du logo à la scène', 'LCO']
-        return r[0] == '' and r[1] == 4 and r[2] == want and r[3] and 'Quatre projets' in r[4] and not pg.errs, f'{r} errs={pg.errs[:2]}'
-    check('root: 4 cards then 4 listed, UX order, no Les Dieux, grid mode, "Quatre projets"', root_list)
+        return r[0] == '' and r[1] == 3 and r[2] == want and r[3] and 'Trois projets' in r[4] and not pg.errs, f'{r} errs={pg.errs[:2]}'
+    check('root: 3 cards then 5 listed, UX order, no Les Dieux, grid mode, "Trois projets"', root_list)
     def root_hash():
         # a fresh load (not a same-document hash change), like a shared link
         pg.goto(BASE + Q + '-fresh#les-dieux', wait_until='load'); pg.wait_for_selector('html.is-ready', state='attached'); pg.wait_for_timeout(1500)

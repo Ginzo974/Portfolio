@@ -5,12 +5,12 @@
    Galerie : groupes { layout, head?, caption?, items } ; layout vaut full, pair,
    inset, aside, browser, browser-pair ou phones (main.js, gallery()) ;
    { text: [paragraphes] }, { say } (une phrase en grand), { brief: [[titre, texte]] }
-   (l’essentiel, en tête), { steps: [[titre, texte, image]] } et { team: [[nom, rôle, image]] } racontent entre les
+   (l’essentiel, en tête : le problème, la décision, où ça en est), { steps: [[titre, texte, image]] } et { team: [[nom, rôle, image]] } racontent entre les
    images, avec story: true à la place de cols. Une image
    animée (anim) a son image fixe (poster) : c’est elle qu’on voit d’abord, et
    la seule en mouvement réduit.
    Une boucle vidéo : { video, poster, w, h, label, alt } à la place d’une image.
-   À tenir à jour avec index.html, section Travaux : le titre (« Huit projets »),
+   À tenir à jour avec index.html, section Travaux : le titre (« Quatre projets »),
    la note et la liste de secours du noscript ; de même pour
    brand/index.html (« Neuf projets »). only : projet réservé à une édition. */
   // image : nom de fichier sans largeur, dimensions de la plus grande, largeurs disponibles, alternative
@@ -20,7 +20,7 @@
 window.PROJECTS = [
   {
     id: "veto",
-    summary: "L’espace de travail des cinq agents IA qui m’aident à créer mes vidéos.",
+    summary: "Cinq agents IA fabriquent mes vidéos. Je garde trois décisions.",
     title: "Veto",
     kind: "Outil web, agents IA",
     role: "Product design · Identité · Prototype",
@@ -36,6 +36,11 @@ window.PROJECTS = [
     facts: [["Contexte", "Projet personnel"], ["Statut", "Équipe d’agents en service, interface en prototype"], ["Rôle", "Système d’agents, identité, interface, prototype"], ["Point de départ", "GinzBlox, ma chaîne YouTube"]],
     story: true,
     gallery: [
+      { brief: [
+        ["Le problème", "Mes cinq agents me parlaient dans une seule longue conversation. Je ne savais plus qui travaillait, ni ce qu’on attendait de moi."],
+        ["Ma décision", "Ne me demander que trois réponses par vidéo. Tout le reste est contrôlé par un agent avant d’arriver jusqu’à moi."],
+        ["Où ça en est", "L’équipe d’agents est en service. Le choix des idées est branché, et le prototype en ligne rejoue un épisode réel."]] },
+
       { head: "L’équipe" },
       { team: [
         ["Éclaireur", "Il cherche les idées. Il regarde les courtes vidéos qui viennent de dépasser le million de vues, et il en tire des idées pour ma chaîne.", im('eclaireur', 960, 960, [480, 960], "")],
@@ -45,7 +50,7 @@ window.PROJECTS = [
         ["Maître", "Il contrôle le travail des quatre autres. Quand il trouve une erreur, il renvoie le travail avec la correction à faire.", im('maitre', 960, 960, [480, 960], "")]] },
       { text: [
         "J’ai créé cette équipe en décembre 2026 pour ma chaîne GinzBlox, qui publie de courtes histoires en 3D. Une vidéo demande de chercher, d’écrire, d’animer et de monter. J’ai donné chacun de ces métiers à un agent, avec ses consignes et ses limites.",
-        "Il me manquait un endroit pour les suivre. Tout passait par une longue conversation, où leurs comptes rendus et leurs questions se mélangeaient. J’ai conçu Veto pour voir d’un coup d’œil qui travaille, ce qui est prêt et ce qu’on attend de moi."] },
+        "Il me manquait un endroit pour les suivre. J’ai conçu Veto pour voir d’un coup d’œil qui travaille, ce qui est prêt et ce qu’on attend de moi."] },
 
       { head: "Le Maître bloque les erreurs" },
       { layout: 'browser', caption: "Le Maître renvoie le script : deux lecteurs sur trois ont deviné la fin", items: [
@@ -94,6 +99,18 @@ window.PROJECTS = [
         im('t-texte', 1170, 2370, [390, 780, 1170], "Le script sur téléphone : le contrôle du Maître, les phrases modifiées, et en bas « Oui, valider le script » et « Non, faire réécrire ».", { sb: '#faf8ef' }),
         im('t-images', 1170, 2370, [390, 780, 1170], "Les images sur téléphone : le contrôle du Maître, puis les plans signalés à faire défiler.", { sb: '#faf8ef' })] },
 
+      { head: "Le design system" },
+      { layout: 'pair', caption: "Chaque couleur a un rôle, et huit tailles de texte suffisent", items: [
+        im('ds-couleurs', 1100, 960, [550, 1100], "Les cinq couleurs de Veto et leur rôle : jaune quand l’équipe travaille, noir quand je décide, crème pour lire, beige pour un bloc en retrait, gris pour le texte secondaire."),
+        im('ds-textes', 1100, 960, [550, 1100], "Les huit tailles de texte de Veto, de 50 à 13 pixels, en Archivo sur fond jaune, avec une phrase de l’interface pour chacune.")] },
+      { layout: 'pair', caption: "La question posée après un refus, et le bouton dans ses cinq états", items: [
+        im('ds-question', 1100, 960, [550, 1100], "Le bloc « Pourquoi ce refus ? » de Veto, avec trois réponses : Pas clair, Pas assez drôle, Fin devinée. Chacune indique la règle qu’elle peut créer."),
+        im('ds-etats', 1100, 960, [550, 1100], "Le bouton « Oui, valider le script » au repos, survolé, appuyé, atteint au clavier et indisponible.")] },
+      { text: [
+        "Le jaune montre que l’équipe travaille, et le noir que c’est à moi de décider. Le fond clair sert à lire. Chaque couleur garde ce rôle d’un écran à l’autre, donc un coup d’œil suffit pour savoir qui a la main.",
+        "Avant de ranger, j’ai compté : le prototype utilisait 23 tailles de texte et 9 durées d’animation, parfois à un demi-pixel près. J’ai gardé huit tailles, plus une seule pour le titre de fin, et trois durées : 140 ms pour répondre à un geste, 220 ms pour changer un état, 340 ms pour ouvrir un panneau.",
+        "J’ai réuni le tout dans une documentation. Les neuf composants y fonctionnent avec le vrai style du prototype, état par état, et chaque choix y est expliqué."], cta: { href: "/proto/veto/design-system/", label: "Ouvrir le design system" } },
+
       { head: "Où en est Veto" },
       { text: [
         "<b>Ce qui fonctionne.</b> Les cinq agents travaillent pour de vrai, dans Claude Code. Sur mon ordinateur, Veto lit déjà leurs fichiers et leur transmet mon choix d’idées. Pour le script et les images, je réponds encore dans la conversation.",
@@ -105,7 +122,7 @@ window.PROJECTS = [
   },
   {
     id: "doublure",
-    summary: "Une app mobile qui transforme des photos de vêtements en annonces Vinted.",
+    summary: "Des photos de vêtements deviennent des annonces Vinted, et le vendeur a le dernier mot.",
     title: "Doublure",
     kind: "App mobile, IA",
     role: "Product design · Identité · Prototype",
@@ -181,6 +198,18 @@ window.PROJECTS = [
         im('faces', 2200, 1238, [1100, 2200], "Deux téléphones côte à côte : l’annonce du t-shirt, blanche, avec ses photos et ses lignes, puis la même annonce avec la ligne « Taille » ouverte sur un panneau rouge qui montre l’étiquette.")] },
       { text: ["Dans l’app, le rouge est la voix de Doublure : ce qu’elle a lu, ce qu’elle demande. Le noir sert à agir, comme pour « Valider cette annonce ». Le reste est blanc, pour que les vêtements ressortent. Les prix reprennent la forme de l’étiquette du logo."] },
 
+      { head: "Le design system" },
+      { layout: 'pair', caption: "Le rouge lit et demande, le noir agit, et le reste laisse la place aux vêtements", items: [
+        im('ds-couleurs', 1100, 960, [550, 1100], "Les cinq couleurs de Doublure et leur rôle : rouge quand l’app lit et demande, noir quand le vendeur agit, blanc pour l’annonce, gris clair derrière les photos, gris foncé pour le texte secondaire."),
+        im('ds-textes', 1100, 960, [550, 1100], "Les huit tailles de texte de Doublure, de 50 à 13 pixels, en Familjen Grotesk blanc sur rouge, avec une phrase de l’app pour chacune.")] },
+      { layout: 'pair', caption: "La question sur l’état du vêtement, et le bouton dans ses cinq états", items: [
+        im('ds-question', 1100, 960, [550, 1100], "La question « Dans quel état est-il ? » de Doublure : la photo du hoodie avec trois marques entourées, puis quatre réponses, Neuf, Très bon état, Bon état et Satisfaisant."),
+        im('ds-etats', 1100, 960, [550, 1100], "Le bouton « Valider cette annonce » au repos, survolé, appuyé, atteint au clavier et indisponible.")] },
+      { text: [
+        "Doublure s’utilise au pouce : son bouton principal fait 56 pixels de haut, et chaque zone à toucher en fait au moins 44. Le blanc sur le rouge a un contraste de 5,5 pour 1, au-dessus du minimum de 4,5 demandé pour bien lire.",
+        "Le prototype avait fini avec 18 tailles de texte et 13 durées d’animation. Il en reste huit et trois. Seules les animations qui tournent en boucle et l’étiquette qui se balance gardent leur propre rythme.",
+        "Doublure a sa propre documentation. Ses huit composants s’y manipulent comme dans l’app, avec leurs règles, leurs états et leurs valeurs."], cta: { href: "/proto/doublure/design-system/", label: "Ouvrir le design system" } },
+
       { head: "Où en est Doublure" },
       { text: [
         "<b>Ce qu’on peut essayer.</b> Le prototype se parcourt en entier, des photos à la publication, avec mes vraies photos et mes vraies annonces. La lecture des photos et la connexion à Vinted y sont simulées. Les annonces, elles, ont bien servi : sur les 10 que j’ai pu revérifier le 18 décembre 2026, 7 sont vendues.",
@@ -193,7 +222,7 @@ window.PROJECTS = [
   },
   {
     id: 'wei',
-    summary: 'Refaire le site des voyages étudiants WEI & GO, de la direction graphique à la demande de devis.',
+    summary: 'Un BDE demande son devis dès l’accueil, et il sait ce qui se passe ensuite.',
     title: 'WEI & GO',
     tag: 'Live',
     kind: 'Refonte de site',
@@ -202,38 +231,17 @@ window.PROJECTS = [
     tools: 'Lovable, Claude Code, React, WordPress',
     link: 'https://wei-go.fr',
     linkLabel: 'Voir wei-go.fr',
-    cover: { w: 800, tint: '#272f22', card: true },
+    cover: { w: 800, tint: '#2d7a3a', card: true, wide: true },
     hero: { type: 'browser', ...im('hd-accueil', 2880, 1602, [1440, 2880], "Page d’accueil du site WEI & GO sur ordinateur : titre « Ton WEI, inoubliable. » sur une photo d’étudiants en rouge qui font la fête, boutons « Demander un devis » et « Voir nos séjours », bandeau de destinations."),
       phone: im('hd-accueil-mobile', 1170, 2694, [780, 1170], "Accueil du site WEI & GO sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours ».", { sb: 'photo' }) },
-    pitch: "L’ancien site de WEI & GO, la marque de voyages étudiants du groupe LEZGO, avait vieilli : quatre polices dont deux manuscrites, un vert fluo, et une demande de devis rangée dans la page Contact, entre la présentation de l’équipe et les mentions légales. J’ai refait tout le site, de la direction graphique au parcours, pour qu’un BDE demande son devis depuis l’accueil, en sachant ce qui est inclus et ce qui se passe ensuite. Je l’ai prototypé dans Lovable, puis intégré avec Claude Code, et il est aujourd’hui en ligne.",
+    pitch: "J’ai refait tout le site de WEI & GO, la marque de voyages étudiants du groupe LEZGO. Les associations étudiantes demandent maintenant leur devis depuis l’accueil, en sachant ce qui est inclus et ce qui se passe ensuite. J’ai prototypé le site dans Lovable, je l’ai intégré avec Claude Code, et il est aujourd’hui en ligne.",
     facts: [['Client', 'Groupe LEZGO'], ['Rôle', 'Product design, prototypage, intégration'], ['Outils', 'Lovable, Claude Code, React, WordPress'], ['Contexte', 'Alternance']],
-    cols: [
-      [
-            "Le problème",
-            "Le bouton « Demande de devis » menait à la page Contact. Le formulaire y côtoyait la présentation de l’équipe et les mentions légales, sans dire quoi préparer ni ce qui se passait après l’envoi. Sur l’accueil, un carrousel faisait défiler six messages, et les offres tenaient en cinq tuiles titrées."
-      ],
-      [
-            "Pour qui",
-            "Les membres d’un BDE qui organisent le week-end d’intégration de leur école. Ils comparent plusieurs agences, souvent depuis leur téléphone, et rendent des comptes à leur bureau : il leur faut un prix, et la certitude que tout est prévu."
-      ],
-      [
-            "Mon rôle et les contraintes",
-            "J’étais seul au design, de la direction graphique jusqu’à la mise en ligne. Le site devait rester dans le WordPress du groupe, avec son back-office, pour que l’équipe garde la main sur les contenus. Je l’ai intégré via un thème enfant."
-      ],
-      [
-            "Ma méthode : prototyper dans le code",
-            "Je n’ai pas fait de maquette Figma sur ce projet. J’ai prototypé directement dans Lovable, pour juger le parcours dans un vrai navigateur et sur téléphone, et comparer plusieurs versions d’une section en quelques minutes. Une fois la direction validée, j’ai repris le code avec Claude Code (modèle Opus) pour l’intégrer au WordPress."
-      ],
-      [
-            "Le résultat",
-            "La refonte a été validée par l’équipe et mise en ligne sur wei-go.fr : accueil, séjours, animations, devis, contact et blog. Pour en mesurer l’effet, je suivrais deux chiffres : la part des visites qui aboutissent à une demande de devis, et le taux d’abandon du formulaire."
-      ],
-      [
-            "Ce que je referais autrement",
-            "Prototyper dans le code m’a fait gagner du temps, mais je n’ai pas testé le formulaire avec des BDE avant la mise en ligne. Aujourd’hui, je ferais cinq sessions courtes sur téléphone, pour vérifier que chaque champ se remplit sans hésitation."
-      ]
-],
+    story: true,
     gallery: [
+      { brief: [
+        ["Le problème", "Le bouton « Demande de devis » menait à la page Contact. Le formulaire y était rangé entre la présentation de l’équipe et les mentions légales."],
+        ["Pour qui", "Les membres d’un BDE qui organisent le week-end d’intégration de leur école. Ils comparent plusieurs agences, souvent sur téléphone, et doivent convaincre leur bureau."],
+        ["Mon rôle", "Seul au design et à l’intégration, jusqu’à la mise en ligne. Le site devait rester dans le WordPress du groupe, pour que l’équipe garde la main sur les contenus."]] },
       { head: 'Avant, après' },
       { layout: 'browser-pair', caption: 'L’accueil, avant puis après : six messages en carrousel, remplacés par une promesse et deux actions', items: [
         im('hd-avant-desktop', 2400, 1335, [800, 1600, 2400], "Ancien accueil de WEI and GO, capturé sur la Wayback Machine : menu sur fond gris clair, slogan en écriture manuscrite, photo d’un étudiant au mégaphone et titre « Week-End De Désintégration » en lettres manuscrites, avec un petit bouton « Demande de devis »."),
@@ -242,7 +250,7 @@ window.PROJECTS = [
         im('hd-avant-mobile', 1170, 2532, [780, 1170], "Ancien accueil sur mobile : logo, slogan manuscrit sur deux lignes et fil d’Ariane, puis une photo de piste de ski avec le bouton « Demande de devis ».", { sb: '#f2f2f2' }),
         im('hd-accueil-mobile', 1170, 2694, [780, 1170], "Nouvel accueil sur mobile : titre « Ton WEI, inoubliable » en blanc et vert, bouton vert « Demander un devis » et bouton « Voir nos séjours ».", { sb: 'photo' })] },
       { head: 'Quatre décisions' },
-      { layout: 'aside', caption: '1. Une identité qui parle à des étudiants', text: "L’ancien site mélangeait quatre polices, dont deux manuscrites, sur un vert fluo. J’ai gardé une seule famille, Plus Jakarta Sans, du medium à l’extra-gras : le titre passe de 16 à 112 pixels et porte la promesse. Pour les couleurs, j’ai choisi un vert forêt et un crème pour l’ambiance, et un jaune réservé au devis. Des animations donnent du rythme à la page, et l’accueil passe de seize à huit sections.", items: [
+      { layout: 'aside', caption: '1. Une identité qui parle à des étudiants', text: "L’ancien site mélangeait quatre polices, dont deux manuscrites, sur un vert fluo. J’ai gardé une seule famille, Plus Jakarta Sans, du medium à l’extra-gras : le titre passe de 16 à 112 pixels et porte la promesse. Pour les couleurs, j’ai choisi un vert forêt et un crème pour l’ambiance, et un jaune pour le devis. Des animations donnent du rythme à la page, et l’accueil passe de seize à huit sections.", items: [
         im('hd-direction', 1500, 1260, [800, 1500], "Haut du nouvel accueil en gros plan : logo WAG, étiquette « Spécialiste voyages étudiants depuis 2016 », titre « Ton WEI, inoubliable. » en très grandes lettres blanches et vertes, bouton jaune « Demander un devis » et bouton « Voir nos séjours ».")] },
       { layout: 'aside', caption: '2. Le devis devient une destination', text: "Il a sa propre section, accessible depuis l’accueil, au lieu de se perdre dans la page Contact. Le formulaire demande ce dont l’équipe a besoin pour chiffrer : école, type de séjour, ville de départ, nombre de participants, dates et budget. C’est plus de champs qu’avant, mais chacun évite un aller-retour par e-mail.", items: [
         im('hd-devis-desktop', 2400, 2192, [800, 1600, 2400], "Section « Devis gratuit. » : formulaire blanc sur fond vert avec les champs nom, téléphone, e-mail, école, type de séjour, ville de départ, nombre de participants, dates et budget, et un bouton « Soumettre ».")] },
@@ -255,7 +263,27 @@ window.PROJECTS = [
         im('hd-sejours-desktop', 2400, 2683, [800, 1600, 2400], "Section « Construis le séjour qui te ressemble » : grande carte verte présentant le format WEI / WED avec une photo de piscine, puis trois cartes photo Animations, Séjour Ski et City Trip.")] },
       { layout: 'phones', caption: 'Les séjours et les étapes, sur téléphone', items: [
         im('hd-sejours-mobile', 1170, 2532, [780, 1170], "Début de la section des séjours sur mobile : titre « Construis le séjour qui te ressemble », texte d’introduction et carte « Le classique » avec une photo de piscine.", { sb: '#ffffff' }),
-        im('hd-etapes-mobile', 1170, 2532, [780, 1170], "Section « C’est simple. » sur mobile : les quatre étapes empilées verticalement avec leurs icônes vertes.", { sb: '#f5f2ec' })] }
+        im('hd-etapes-mobile', 1170, 2532, [780, 1170], "Section « C’est simple. » sur mobile : les quatre étapes empilées verticalement avec leurs icônes vertes.", { sb: '#f5f2ec' })] },
+      { head: "Le design system" },
+      { layout: 'pair', caption: "Cinq couleurs, une seule police, et la fin des titres en italique", items: [
+        im('ds-couleurs', 1100, 960, [550, 1100], "Les cinq couleurs de WEI & GO : le vert de la marque, un vert profond pour l’ambiance, un crème pour respirer, le jaune du devis et un vert vif sur les photos."),
+        im('ds-textes', 1100, 960, [550, 1100], "Huit tailles de texte du site en Plus Jakarta Sans, de 72 à 12 pixels. Le titre « C’est simple. » finit en italique vert.")] },
+      { layout: 'pair', caption: "Les boutons, et deux des six blocs qui disent ce qui est inclus", items: [
+        im('ds-boutons', 1100, 960, [550, 1100], "Quatre boutons arrondis sur fond vert foncé : « Devis gratuit » et « Demander un devis » en jaune, « Voir nos séjours » avec un simple contour, « Voir les séjours » en blanc."),
+        im('ds-blocs', 1100, 960, [550, 1100], "Deux blocs du site sur fond vert foncé, Hébergement et Restauration, avec une icône au trait dans un carré arrondi, un titre et une phrase.")] },
+      { text: [
+        "Une page de voyages est pleine de photos, alors j’ai gardé peu de règles et je les répète partout. Une seule police, cinq couleurs principales et, sur l’accueil, des boutons arrondis. Le jaune attire l’œil vers la demande de devis, et les autres boutons restent blancs ou transparents.",
+        "Les grands titres suivent tous le même modèle : une phrase courte, dont la fin passe en italique et en couleur. On reconnaît la marque même sans son logo.",
+        "Les couleurs principales sont enregistrées comme variables dans le code du site. Pour la documentation, j’ai mesuré le site en ligne et recréé sept de ses composants. J’y note aussi ce que je reprendrais ensuite."], cta: { href: "/proto/wei-go/design-system/", label: "Ouvrir le design system" } },
+
+      { head: 'Prototyper dans le code' },
+      { text: [
+        "Je n’ai pas fait de maquette Figma sur ce projet. J’ai prototypé directement dans Lovable, pour juger le parcours dans un vrai navigateur et sur téléphone, et pour comparer plusieurs versions d’une section en quelques minutes. Une fois la direction validée, j’ai repris le code avec Claude Code pour l’intégrer au WordPress, dans un thème enfant."] },
+      { head: 'Et maintenant' },
+      { text: [
+        "<b>Le résultat.</b> L’équipe a validé la refonte, et elle est en ligne sur wei-go.fr : accueil, séjours, animations, devis, contact et blog.",
+        "<b>Comment je la jugerais.</b> Je suivrais la part des visites qui aboutissent à une demande de devis, et le nombre de formulaires abandonnés en route.",
+        "<b>Ce que je referais autrement.</b> Je n’ai pas testé le formulaire avec des BDE avant la mise en ligne. Aujourd’hui, je ferais cinq sessions courtes sur téléphone, pour vérifier que chaque champ se remplit sans hésitation."] }
     ]
   },
   {
@@ -270,30 +298,14 @@ window.PROJECTS = [
     linkLabel: 'Voir sur Behance',
     cover: { source: 'behance', w: 800, tint: '#241d47' },
     hero: { type: 'image', ...im('04-accueil', 1920, 1450, [800, 1600, 1920], "Trois écrans de QUASAR : la progression sur la Terre puis Mars, les niveaux verrouillés et la navigation de l’application.") },
-    pitch: "QUASAR explique le système solaire aux adolescents. C’était un brief d’école pour Acadomia, et le défi était de faire en sorte qu’apprendre ressemble à un jeu. J’ai conçu une progression planète par planète, trois mécaniques de mini-jeux avec leurs états de réussite et d’échec, puis repris mes propres écrans après relecture.",
+    pitch: "QUASAR explique le système solaire aux adolescents. C’est un projet d’école sur un brief fictif pour Acadomia. J’ai remplacé le sommaire de chapitres par une carte de planètes à débloquer, avec trois mini-jeux.",
     facts: [['Contexte', 'Projet d’école, brief fictif'], ['Marque', 'Acadomia'], ['Cible', 'Adolescents'], ['Livrables', 'Logo, écrans mobiles, mini-jeux'], ['Outils', 'Figma, Illustrator, Photoshop']],
     cols: [
-      [
-            "Le brief et le problème",
-            "Un projet d’école sur un brief fictif pour Acadomia : concevoir une application éducative sur le sujet de notre choix. J’ai choisi le système solaire, pour des adolescents. Le risque, c’était qu’un contenu scolaire soit vécu comme une corvée, et qu’on abandonne dès qu’on ne voit plus où l’on va."
-      ],
-      [
-            "Mon rôle",
-            "J’ai travaillé seul sur le projet, de l’identité jusqu’aux écrans, dans Figma, Illustrator et Photoshop. Les illustrations des planètes viennent d’une bibliothèque (Rizalmotret, The Noun Project), adaptées à l’univers."
-      ],
-      [
-            "La décision structurante",
-            "J’ai choisi une carte de progression plutôt qu’un sommaire de chapitres. Chaque planète devient un monde, avec ses niveaux à débloquer. Les cadenas montrent ce qui reste à faire, les étoiles ce qui est acquis : on sait toujours où l’on en est. La cible connaît déjà ce modèle par les jeux mobiles."
-      ],
-      [
-            "Trois gestes, une même boucle",
-            "Les mini-jeux demandent de répondre à un quiz, de placer les lunes de Mars sur leur orbite, ou de trier les planètes rocheuses et gazeuses. Chaque mini-jeu change de geste pour garder l’attention, mais suit la même boucle : une consigne courte, une action, puis un écran de réussite ou d’échec avec une seule suite, Suivant ou Recommencer."
-      ],
-      [
-            "Ce que je referais autrement",
-            "Je n’ai pas testé l’application avec des adolescents. Ce serait la première étape : observer si la carte suffit à comprendre où aller, sans explication. Je prototyperais aussi le glisser-déposer dans Figma, pour régler la taille des cibles au doigt."
-      ]
-],
+      ["La décision", "Une leçon devient vite une corvée quand on ne voit plus où l’on va. J’ai donc choisi une carte de progression. Les cadenas montrent ce qui reste à faire, les étoiles ce qui est acquis, et la cible connaît déjà ce modèle par les jeux mobiles."],
+      ["Trois gestes, une même boucle", "Répondre à un quiz, placer les lunes de Mars sur leur orbite, trier les planètes. Le geste change pour garder l’attention, mais la boucle reste la même : une consigne courte, une action, puis un écran de réussite ou d’échec."],
+      ["Mon rôle", "J’ai travaillé seul, de l’identité aux écrans. Les illustrations des planètes viennent d’une bibliothèque (Rizalmotret, The Noun Project), adaptées à l’univers."],
+      ["Ce que je referais autrement", "Je n’ai pas testé l’application avec des adolescents. Ce serait la première étape : regarder si la carte suffit à comprendre où aller, sans explication."]
+    ],
     gallery: [
       { head: 'Les écrans' },
       { layout: 'pair', caption: 'L’écran de chargement, puis la carte des niveaux à débloquer', items: [
