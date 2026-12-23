@@ -1633,7 +1633,8 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
   .browser-dots i { width: 6px; height: 6px; }
   /* téléphones : une rangée qui défile, le suivant dépasse (il y a une suite) */
   .g-phone-row { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--s-4); padding: var(--s-5) var(--pad-r) var(--s-5) var(--pad-l); margin-inline: calc(var(--pad-l) * -1) calc(var(--pad-r) * -1); border-radius: 0; scrollbar-width: none; }
-  .g-phone-row .phone { flex: 0 0 62vw; width: auto; scroll-snap-align: center; }
+  .g-phone-row .g-zoom { flex: 0 0 62vw; scroll-snap-align: center; }
+  .g-phone-row .phone { width: 100%; }
   .case-next { grid-template-columns: 1fr 96px; column-gap: var(--s-4); }
   .case-next-txt, .case-next-cover { grid-column: auto; }
   .case-next-cover { border-radius: var(--r-sm); }
@@ -2038,10 +2039,9 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
 /* Galerie : les fenêtres et téléphones posés directement sur la page, sans bloc de fond derrière. */
 .g-canvas { background: none; border-radius: 0; }
 .g-canvas:not(.g-phone-row) { padding: 0; }
-@media (min-width: 761px) { .g-phone-row { padding: var(--s-5) 0; } }
+@media (min-width: 761px) { .g-phone-row { padding: var(--s-5) 0; } .g-phone-row .g-zoom { flex: none; } }
 /* image à agrandir : l'icône sort au survol et au clavier, elle reste visible au doigt */
 .g-zoom { position: relative; display: block; min-width: 0; cursor: zoom-in; border-radius: var(--r-md); }
-.g-phone-row .g-zoom { flex: none; }
 .g-zoom-ic {
   position: absolute; right: var(--s-3); bottom: var(--s-3); width: 36px; height: 36px; padding: 11px; border-radius: 50%;
   background: var(--paper); fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
