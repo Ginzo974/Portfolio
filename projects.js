@@ -1,7 +1,7 @@
 (() => {
 /* Données des projets, dans l’ordre de la liste. Les images sont dans
    assets/projects/<id>/ en WebP, une largeur par fichier : « <nom>-<largeur>.webp ».
-   Couverture (aperçu, vignettes, projet suivant) : cover-200/400/800, en 4:5.
+   Couverture : card-cover-808/1616, et card-wide-1616/2880 pour la carte en pleine largeur (cover.wide).
    Galerie : groupes { layout, head?, caption?, items } ; layout vaut full, pair,
    inset, aside, browser, browser-pair ou phones (main.js, gallery()) ;
    { text: [paragraphes] }, { say } (une phrase en grand), { brief: [[titre, texte]] }
