@@ -1,5 +1,5 @@
-"description" content="Quentin Louis, Product Designer basé à Bordeaux. Des sites et des apps, de l’idée à la mise en ligne, dessinés et prototypés dans le code. Disponible dès maintenant en CDI, à Bordeaux ou à Paris." => "description" content="Quentin Louis, Product Designer based in Bordeaux, France. Websites and apps, from the first idea to launch, designed and prototyped in code. Available now for a permanent role in Bordeaux or Paris."
-Des sites et des apps, de l’idée à la mise en ligne, dessinés et prototypés dans le code. Disponible dès maintenant en CDI, à Bordeaux ou à Paris. => Websites and apps, from the first idea to launch, designed and prototyped in code. Available now for a permanent role in Bordeaux or Paris.
+"description" content="Quentin Louis, Product Designer basé à Bordeaux. Des sites et des apps, de l’idée à la mise en ligne, conçus et prototypés dans le code. Disponible dès maintenant en CDI, à Bordeaux ou à Paris." => "description" content="Quentin Louis, Product Designer based in Bordeaux, France. Websites and apps, from the first idea to launch, designed and prototyped in code. Available now for a permanent role in Bordeaux or Paris."
+Des sites et des apps, de l’idée à la mise en ligne, conçus et prototypés dans le code. Disponible dès maintenant en CDI, à Bordeaux ou à Paris. => Websites and apps, from the first idea to launch, designed and prototyped in code. Available now for a permanent role in Bordeaux or Paris.
 "og:locale" content="fr_FR" => "og:locale" content="en_GB"
 "og:locale:alternate" content="en_GB" => "og:locale:alternate" content="fr_FR"
 "canonical" href="https://portfolio-quentin-louis.vercel.app/" => "canonical" href="https://portfolio-quentin-louis.vercel.app/en/"
@@ -34,7 +34,7 @@ Dès maintenant, en CDI => Now, permanent role
 >Expérience</dt><dd>4 alternances depuis 2022 => >Experience</dt><dd>4 work-study jobs since 2022
 >Formation</dt><dd>Mastère Bac+5, ESD Bordeaux => >Education</dt><dd>Master’s level (Bac+5), ESD Bordeaux
 >Langues</dt><dd>Français, anglais B2 => >Languages</dt><dd>French, English (B2)
-Je conçois des sites et des apps, de l’idée à la mise en ligne. Je les dessine, je les prototype dans le code et je pense l’accessibilité dès le départ (RGAA, WCAG). => I design websites and apps, from the first idea to launch. I draw them, prototype them in code and plan for accessibility from the start (WCAG).
+Je conçois des sites et des apps, de l’idée à la mise en ligne. Je les prototype dans le code et je pense l’accessibilité dès le départ (RGAA, WCAG). => I design websites and apps, from the first idea to launch. I prototype them in code and plan for accessibility from the start (WCAG).
 >Agents IA< => >AI agents<
 >App mobile, IA< => >Mobile app, AI<
 , ouvrir la fiche => , open the case study
@@ -54,14 +54,14 @@ Site vitrine et logo => Company website and logo
 Campagne digitale => Digital campaign
 Livre blanc en ligne => Online white paper
 Identité visuelle esport => Esports visual identity
-Essayer avant<br>de dessiner => Try it before<br>drawing it
-Une IA ne se maquette pas tout à fait : si on lui pose deux fois la même question, elle ne répondra pas de la même façon. Alors je la fais d’abord travailler sur de vraies données, je dessine ensuite, et je code ce qu’une maquette ne sait pas montrer. => You can’t fully mock up an AI: ask it the same question twice and it won’t answer in the same way. So I first make it work on real data, then I design, and I code what a mockup can’t show.
+Essayer avant<br>de concevoir => Try it before<br>designing it
+Une IA ne se maquette pas tout à fait : si on lui pose deux fois la même question, elle ne répondra pas de la même façon. Alors je la fais d’abord travailler sur de vraies données, je conçois ensuite, et je code ce qu’une maquette ne sait pas montrer. => You can’t fully mock up an AI: ask it the same question twice and it won’t answer in the same way. So I first make it work on real data, then I design, and I code what a mockup can’t show.
 >Vraies données< => >Real data<
 J’ai testé le modèle sur 11 de mes propres annonces. Il lit très bien les marques et les tailles, et il a vu juste 7 fois sur 11 pour l’état du vêtement. Doublure remplit donc ce qui se lit sur les photos, et elle demande l’état au vendeur. => I tested the model on 11 of my own listings. It reads brands and sizes very well, and was right 7 times out of 11 on the condition of the garment. So Doublure fills in what can be read in the photos, and asks the seller about condition.
 >Prototype en code< => >Prototype in code<
 Veto n’est pas resté une maquette : le choix des idées fonctionne déjà sur mon ordinateur, avec ma vraie chaîne de vidéos. Il lit ce que les agents écrivent et leur transmet ma réponse. Un outil qui fonctionne soulève des questions qu’une maquette laisse de côté. => Veto didn’t stay a mockup: choosing ideas already works on my computer, with my real video channel. It reads what the agents write and passes on my answer. A working tool raises questions that a mockup leaves aside.
 >Site livré< => >Delivered website<
-J’ai prototypé ce site dans Lovable, puis je l’ai intégré avec Claude Code, et il est en ligne aujourd’hui. J’intègre moi-même, accessibilité comprise : comme ça, le site livré reste fidèle à ce que j’ai dessiné. => I prototyped this website in Lovable, then built it with Claude Code, and it is live today. I do the front-end myself, accessibility included, so the delivered site stays true to what I designed.
+J’ai prototypé ce site dans Lovable, puis je l’ai intégré avec Claude Code, et il est en ligne aujourd’hui. J’intègre moi-même, accessibilité comprise : comme ça, le site livré reste fidèle à ce que j’ai conçu. => I prototyped this website in Lovable, then built it with Claude Code, and it is live today. I do the front-end myself, accessibility included, so the delivered site stays true to what I designed.
 De La Réunion<br>à Bordeaux => From Réunion<br>to Bordeaux
 J’ai commencé à La Réunion, par les jeux vidéo, le code et la communication. Puis j’ai fait 9 250 km pour apprendre le design d’interfaces à Bordeaux. En entreprise, j’ai conçu des parcours, monté des design systems et intégré des sites. Pour la suite, je cherche un CDI. => I started on Réunion Island, a French island in the Indian Ocean, with video games, code and communication. Then I travelled 9,250 km to learn interface design in Bordeaux. In companies, I have designed user journeys, set up design systems and built websites. Next, I am looking for a permanent role.
 alt="Voir le CV" => alt="View the CV"

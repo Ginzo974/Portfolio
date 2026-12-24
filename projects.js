@@ -117,7 +117,7 @@ window.PROJECTS = [
         "<b>Ce qu’on peut essayer.</b> Le prototype en ligne rejoue un épisode réel, avec les vraies idées, le vrai script et les vraies images. Les agents y sont simulés.",
         "<b>La suite.</b> Je veux brancher les deux autres décisions, puis produire dix vidéos entières avec Veto. Je saurai alors combien de temps il me fait gagner."] },
       { head: "Comment c’est fabriqué" },
-      { text: ["J’ai construit le prototype avec Claude Code, en HTML, CSS et JavaScript. Les images des vidéos sortent de Blender. Avant de dessiner Veto, j’ai regardé comment d’autres outils demandent l’accord d’un humain, comme <a href=\"https://docs.langchain.com/oss/python/langchain/human-in-the-loop\" target=\"_blank\" rel=\"noopener\">LangChain<span class=\"sr-only\"> (nouvel onglet)</span></a>. Ils montrent une action à la fois. J’ai voulu montrer toute l’équipe."] }
+      { text: ["J’ai construit le prototype avec Claude Code, en HTML, CSS et JavaScript. Les images des vidéos sortent de Blender. Avant de concevoir Veto, j’ai regardé comment d’autres outils demandent l’accord d’un humain, comme <a href=\"https://docs.langchain.com/oss/python/langchain/human-in-the-loop\" target=\"_blank\" rel=\"noopener\">LangChain<span class=\"sr-only\"> (nouvel onglet)</span></a>. Ils montrent une action à la fois. J’ai voulu montrer toute l’équipe."] }
     ]
   },
   {
@@ -342,7 +342,7 @@ window.PROJECTS = [
     cols: [
       ['Le point de départ', "Un projet de deuxième année de mastère : imaginer une campagne pour la saison 2. Mon idée, c’était que chaque activation prolonge la précédente, pour faire entrer le public dans l’univers petit à petit."],
       ['La campagne', "Côté direction artistique, j’ai d’abord réalisé avec Runway et Veo une vidéo FOOH, « En route pour l’île de Drum », pensée pour des lieux très fréquentés. Viennent ensuite des affiches DOOH, faites sans IA : chaque pays a son capitaine, incarné par un influenceur, et le passant détecté voit son avatar rejoindre l’équipage. Enfin, un QR code mène à l’application de jeu."],
-      ['L’application', "Côté produit, chaque joueur fait avancer l’équipage de son pays sur la carte de Grand Line jusqu’à Drum Island, grâce à des mini-jeux courts : un QCM, une chasse aux coordonnées sur une carte au trésor. J’ai dessiné tout le parcours dans Figma et Photoshop, de l’accueil à l’écran de fin, avec le classement des pays toujours visible."],
+      ['L’application', "Côté produit, chaque joueur fait avancer l’équipage de son pays sur la carte de Grand Line jusqu’à Drum Island, grâce à des mini-jeux courts : un QCM, une chasse aux coordonnées sur une carte au trésor. J’ai conçu tout le parcours dans Figma et Photoshop, de l’accueil à l’écran de fin, avec le classement des pays toujours visible."],
       ['Ce que j’en retiens', "C’est un projet qui m’a fait progresser en UI/UX. Et il m’a confirmé qu’une activation ne vaut pas grand-chose seule : c’est l’enchaînement qui tient la campagne."]
     ],
     gallery: [
