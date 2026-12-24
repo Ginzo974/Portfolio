@@ -459,7 +459,7 @@ window.PROJECTS = [
     link: 'https://www.behance.net/gallery/226161957/LCO-League-of-Legends-Championship-Overseas',
     linkLabel: 'Voir sur Behance',
     cover: { source: 'behance', w: 800, tint: '#257181' },
-    hero: { type: 'image', ...im('01-logo-anime-hd-poster', 1920, 1080, [800, 1440, 1920], "Animation du logo LCO, un soleil stylisé à rayons, et du nom « League of Legends Championship Overseas » sur un fond de vagues sous-marines bleues en mouvement.", { anim: '01-logo-anime-hd.anim.webp', label: 'le logo animé' }) },
+    hero: { type: 'image', ...im('01-logo-anime-hd-poster', 1920, 1080, [800, 1440, 1920], "Animation du logo LCO, un soleil stylisé à rayons, et du nom « League of Legends Championship Overseas » sur un fond de vagues sous-marines bleues en mouvement.", { anim: '01-logo-anime-hd.anim.mp4', animS: '01-logo-anime-hd.anim-s.mp4', label: 'le logo animé' }) },
     pitch: "L’identité visuelle d’une compétition de League of Legends imaginée pour les outre-mer, de La Réunion à la Martinique. C’était un projet de cours de trois semaines, et mon premier projet autour de l’esport.",
     facts: [['Contexte', 'Projet de cours, 3 semaines'], ['Date', 'Mai 2025'], ['Livrables', 'Logo, affiche, trophée, skins, scène'], ['Outils', 'Illustrator, Photoshop, After Effects, IA générative (Midjourney, Runway)']],
     cols: [
@@ -480,7 +480,7 @@ window.PROJECTS = [
       { head: 'Le trophée' },
       { layout: 'pair', caption: 'Le trophée, puis son animation', items: [
         im('06-trophee', 2400, 2400, [800, 1600, 2400], "Trophée en métal argenté en forme de vague bleue, posé sur un socle sombre sous des rayons de lumière, avec le logo LCO 25 en haut."),
-        im('07-trophee-rotation-hd-poster', 1400, 1400, [720, 1400], "Animation du trophée qui tourne sur lui-même sur fond gris, montrant la vague bleue enroulée dans le métal.", { anim: '07-trophee-rotation-hd.anim.webp', label: 'le trophée qui tourne' })] },
+        im('07-trophee-rotation-hd-poster', 1400, 1400, [720, 1400], "Animation du trophée qui tourne sur lui-même sur fond gris, montrant la vague bleue enroulée dans le métal.", { anim: '07-trophee-rotation-hd.anim.mp4', animS: '07-trophee-rotation-hd.anim-s.mp4', label: 'le trophée qui tourne' })] },
       { head: 'La <span lang="en">skinline</span> : Varus, Ekko, Nami' },
       { layout: 'full', caption: 'Varus', items: [
         im('08-skin-varus', 1600, 935, D, "Illustration du skin LCO de Varus : le champion aux cheveux blancs et aux yeux violets tient un arc dans un décor sous-marin.")] },
@@ -512,7 +512,7 @@ window.PROJECTS = [
     ],
     gallery: [
       { layout: 'full', caption: 'La série <span lang="en">Tasty World</span>', items: [
-        im('02-figurines-anime-poster', 1280, 640, [800, 1280], "Animation qui fait défiler les figurines de la série Tasty World, chacune dans un décor pastel lié à un plat : taco, croissant, sushi, pizza, macarons, ramen.", { anim: '02-figurines-anime.anim.webp', label: 'les figurines' })] },
+        im('02-figurines-anime-poster', 1280, 640, [800, 1280], "Animation qui fait défiler les figurines de la série Tasty World, chacune dans un décor pastel lié à un plat : taco, croissant, sushi, pizza, macarons, ramen.", { anim: '02-figurines-anime.anim.mp4', label: 'les figurines' })] },
       { layout: 'full', caption: 'Les logotypes de la collection', items: [
         im('03-logo-tasty-world', 2400, 774, [800, 1600, 2400], "Logotype de la collection : tête de dragon rouge au trait, mention « POP MART x BUMI » et titre « Tasty World » en jaune pâle."),
         im('05-logo-bumi', 2400, 675, [800, 1600, 2400], "Logotype « BUMI Tasty World » en lettres blanches contourées de rouge sur fond jaune.")] },
@@ -550,7 +550,7 @@ window.PROJECTS = [
         im('01-logo', 1920, 1080, [800, 1600, 1920], "Logo MEOOW! bleu clair sur fond orange et chat noir aux grands yeux."),
         im('03-sachets-flottants', 1448, 1086, [800, 1448], "Les trois sachets MEOOW! inclinés sur fond blanc, avec les mentions « 70 % protéine naturelle » et « 100 % adoré par les chats ».")] },
       { layout: 'full', caption: 'Un sachet, trois saveurs', items: [
-        im('04-saveurs-anime-poster', 1280, 720, [800, 1280], "Animation d’un sachet MEOOW! posé sur une étagère qui change de saveur, poulet, saumon puis bœuf.", { anim: '04-saveurs-anime.anim.webp', label: 'le sachet qui change de saveur' })] },
+        im('04-saveurs-anime-poster', 1280, 720, [800, 1280], "Animation d’un sachet MEOOW! posé sur une étagère qui change de saveur, poulet, saumon puis bœuf.", { anim: '04-saveurs-anime.anim.mp4', label: 'le sachet qui change de saveur' })] },
       { layout: 'pair', caption: 'En rayon, puis le format de 5 kg', items: [
         im('05-rayon-magasin', 1400, 1050, [800, 1400], "Les trois sachets sur l’étagère d’une animalerie, avec des étiquettes de prix « Gamme MEOOW! 24 € »."),
         im('06-gamme-5kg', 1400, 1050, [800, 1400], "Trois grands sacs MEOOW! de 5 kg, en orange, rose et marron, sur fond saumon.")] },

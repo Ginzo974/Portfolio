@@ -2060,7 +2060,8 @@ window.PROJECTS = [
     1920
    ],
    "alt": "Animation of the LCO logo, a stylised sun with rays, and the name “League of Legends Championship Overseas” on moving blue underwater waves.",
-   "anim": "01-logo-anime-hd.anim.webp",
+   "anim": "01-logo-anime-hd.anim.mp4",
+   "animS": "01-logo-anime-hd.anim-s.mp4",
    "label": "the animated logo"
   },
   "pitch": "The visual identity of a League of Legends competition imagined for the French overseas territories, from Réunion to Martinique. It was a three-week class project, and my first project about esports.",
@@ -2192,7 +2193,8 @@ window.PROJECTS = [
        1400
       ],
       "alt": "Animation of the trophy turning on itself on grey, showing the blue wave wrapped in the metal.",
-      "anim": "07-trophee-rotation-hd.anim.webp",
+      "anim": "07-trophee-rotation-hd.anim.mp4",
+      "animS": "07-trophee-rotation-hd.anim-s.mp4",
       "label": "the turning trophy"
      }
     ]

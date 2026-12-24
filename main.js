@@ -506,7 +506,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   // boucle vidéo muette, avec son bouton Pause / Lecture (WCAG 2.2.2) : fiche et galerie
   const vidEl = (p, src, m, label, desc) => `<div class="vid${m.h > m.w ? ' vid--tall' : ''}${m.h > m.w * 1.4 ? ' vid--slim' : ''}"><video src="${dirOf(p)}${src}" data-poster="${dirOf(p)}${m.poster}" width="${m.w}" height="${m.h}" style="--ar: ${m.w} / ${m.h}" muted loop playsinline preload="none" ${desc}></video><button type="button" class="g-play vid-play is-paused">${PLAY_IC}<span class="g-play-lbl">${tr('Lecture', 'Play')}</span><span class="sr-only"> : ${attr(label)}</span></button></div>`;
   const media = (p, m, sizes, eager) => m.video ? vidEl(p, m.video, m, m.label, `aria-label="${attr(m.alt)}"`) : m.anim
-    ? `<div class="g-anim" data-anim="${dirOf(p)}${m.anim}">${pic(p, m, sizes, eager)}<button type="button" class="g-play">${PLAY_IC}<span class="g-play-lbl">Pause</span><span class="sr-only"> : ${attr(m.label)}</span></button></div>`
+    ? `<div class="g-anim" data-anim="${dirOf(p)}${m.anim}"${m.animS ? ` data-anim-s="${dirOf(p)}${m.animS}"` : ''}>${pic(p, m, sizes, eager)}<button type="button" class="g-play">${PLAY_IC}<span class="g-play-lbl">Pause</span><span class="sr-only"> : ${attr(m.label)}</span></button></div>`
     : pic(p, m, sizes, eager);
   function heroHTML(p) {
     const h = p.hero, site = h.type === 'browser', mob = phoneQ.matches;
@@ -579,32 +579,27 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     a.srcset = srcsetOf(p, m);
   }
 
-  /* Images animées (WebP) : l'image fixe reste affichée tant que l'animation n'est
-     pas décodée, puis la remplace. Animée seulement si elle est à l'écran (35 %),
-     pas mise en pause, et sans mouvement réduit au départ ; sinon l'image fixe
-     revient, et le processeur s'arrête. Bouton Pause / Lecture (WCAG 2.2.2). */
+  /* Images animées (vidéo MP4 muette posée sur l'image fixe) : rien n'est demandé
+     tant que l'image fixe n'est pas là. Lue seulement à l'écran (35 %), pas mise en
+     pause, sans mouvement réduit ni économie de données au départ. Bouton Pause /
+     Lecture (WCAG 2.2.2). Au téléphone, une version plus petite (anim-s). */
   let animIO = null, revealIO = null, nextIO = null, posterIO = null;
   function animSet(el) {
-    const img = $('img', el), btn = $('.g-play', el);
-    const play = el._play === undefined ? !rmQ.matches : el._play;
+    const img = $('img', el), btn = $('.g-play', el), net = navigator.connection;
+    const play = el._play === undefined ? !rmQ.matches && !(net && net.saveData) : el._play;
     $('.g-play-lbl', btn).textContent = play ? 'Pause' : tr('Lecture', 'Play');
     btn.classList.toggle('is-paused', !play);
-    if (!el._poster) el._poster = { src: img.getAttribute('src'), srcset: img.getAttribute('srcset') };
-    const on = play && !!el._vis;
-    if (on && !el._on) {
-      el._on = true;
-      const a = new Image();
-      a.src = el.dataset.anim;
-      (a.decode ? a.decode() : Promise.resolve()).catch(() => {}).then(() => {
-        if (!el._on || !el.isConnected) return;
-        img.removeAttribute('srcset');
-        img.src = el.dataset.anim;
-      });
-    } else if (!on && el._on) {
-      el._on = false;
-      img.srcset = el._poster.srcset;
-      img.src = el._poster.src;
-    }
+    el._on = play && !!el._vis;
+    if (!el._on) { if (el._v) el._v.pause(); return; }
+    if (el._v) { el._v.play().catch(() => {}); return; }
+    if (!img.complete || !img.naturalWidth) { img.addEventListener('load', () => { if (el.isConnected) animSet(el); }, { once: true }); return; }
+    const v = el._v = document.createElement('video');
+    v.muted = v.loop = v.playsInline = true;
+    v.setAttribute('aria-hidden', 'true');   // l'image fixe garde le texte alternatif
+    v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
+    v.src = phoneQ.matches && el.dataset.animS || el.dataset.anim;
+    img.after(v);
+    v.play().catch(() => {});
   }
   // vidéo : lecture automatique une seule fois par ouverture ; une pause choisie reste une pause
   function vidSet(v) {

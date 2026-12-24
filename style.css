@@ -903,8 +903,10 @@ html:has(> body.no-scroll) { background-color: color-mix(in srgb, var(--paper) 4
 .phone-sb .sb-b { fill: none; stroke: currentColor; stroke-opacity: .4; }
 .phone-sb .sb-c { opacity: .4; }
 .phone-screen > img, .g-item .phone-screen > img { display: block; width: 100%; border-radius: 0; background-color: transparent; }
-/* image animée : image fixe d'abord (main.js), bouton Pause / Lecture dans l'image */
+/* image animée : vidéo posée sur l'image fixe quand elle est lue (main.js), bouton Pause / Lecture dans l'image */
 .g-anim { position: relative; }
+.g-anim video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-md); opacity: 0; }
+.g-anim video.is-on { opacity: 1; }
 .g-play {
   position: absolute; left: var(--s-3); bottom: var(--s-3);
   display: inline-flex; align-items: center; gap: var(--s-2); height: var(--h-s); padding: 0 var(--s-3);
