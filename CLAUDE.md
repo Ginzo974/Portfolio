@@ -22,6 +22,7 @@ Standards à respecter à chaque modification, avec les commandes pour les véri
 - `main.js` lit EDITION et ROOT ; les images sont dans `assets/projects/<id>/`.
 - Polices (Anybody à axe wdth, Martian Mono) et Lenis auto-hébergés dans `assets/fonts` et `assets/vendor` : aucune requête externe, à garder ainsi.
 - Les liens CSS/JS portent un `?v=AAAAMMJJ` : le changer dans index.html et brand/index.html à chaque modification de style.css, main.js ou projects.js, puis régénérer en/.
+- `vercel.json` : protections du navigateur et durée de garde des fichiers. Un fichier appelé avec `?v=` est gardé un an chez le visiteur : toujours changer ce numéro quand le fichier change, prototypes et documentations compris (contrôlé par `tests/entetes.py`). Une image remplacée sous le même nom peut rester ancienne un jour. Aucun script écrit dans une page : la CSP le bloque, le mettre dans un fichier (`assets/depart.js`, `assets/404.js`).
 - `tests/` : Playwright Python sur Edge (`channel="msedge"`). `smoke.py` (long, filtre `SMOKE_ONLY`) et `brand_smoke.py`. Exclu du site par `.vercelignore`. Pour une petite retouche, ne pas relancer toute la suite.
 
 ## Règles
