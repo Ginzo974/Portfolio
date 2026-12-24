@@ -2245,3 +2245,32 @@ html.is-fitting .mail-txt { --wb: 100 !important; }
   :root { --h-s: 36px; --h-m: 48px; }
   .feat-link img { flex: none; }
 }
+
+/* Un mouvement par carte, joué une seule fois quand elle arrive à l'écran (main.js, cardMoves).
+   Des calques découpés dans l'image de la carte, posés dessus puis retirés : l'image finale ne change pas. */
+.mv, .mv span { position: absolute; inset: 0; pointer-events: none; }
+.mv-img { background: var(--mv) 0 0 / 100% 100% no-repeat; }
+.mv.is-off { opacity: 0; transition: opacity .24s var(--ease); }
+/* Veto : la dernière pièce se pose sur la tour, du même geste que dans l'outil */
+.mv--veto .mv-fond { background: #ffd219; clip-path: polygon(81.25% 4.35%, 95.42% 13.37%, 95.42% 18.83%, 81.25% 18.99%, 67.20% 18.83%, 67.20% 13.37%); }
+.mv--veto .mv-dessus { background: #16c183; clip-path: polygon(81.28% 9.97%, 95.14% 18.83%, 95.14% 19.07%, 81.28% 27.93%, 67.42% 19.07%, 67.42% 18.83%); }
+.mv--veto .mv-img { clip-path: polygon(81.28% 4.51%, 95.30% 13.45%, 95.30% 18.83%, 81.28% 27.73%, 67.26% 18.83%, 67.26% 13.45%); transform: translateY(-30%); }
+.mv--veto.is-go .mv-img { transform: none; transition: transform .7s cubic-bezier(.23, 1, .32, 1) .2s; }
+/* Doublure : le second téléphone sort de derrière le premier, comme une doublure */
+.mv--doublure .mv-fond { background: #d0121b; clip-path: polygon(53.22% 4.75%, 100.00% 4.75%, 100.00% 100.00%, 59.41% 100.00%, 59.41% 25.32%, 53.22% 25.32%); }
+.mv--doublure .mv-derriere { clip-path: inset(6.88% 7.64% 0 55.14% round 5.8% 5.8% 0 0 / 7.4% 7.4% 0 0); transform-origin: 73.76% 50%; transform: translate(-30.94%, 16.77%) scale(.97); }
+.mv--doublure .mv-devant { bottom: -1px; background-color: #d0121b; background-size: 100% calc(100% - 1px); clip-path: inset(calc(23.73% - .24px) 38.71% 0 24.26% round 5.8% 5.8% 0 0 / 7.4% 7.4% 0 0); }
+.mv--doublure.is-go .mv-derriere { transform: none; transition: transform 1s var(--ease) .3s; }
+/* WEI & GO : le car arrive et freine, les roues tournent de la distance parcourue */
+.mv--wei { background: linear-gradient(#2e7a3a 87.97%, #1a3420 87.97%); }
+.mv--wei .mv-car { transform: translateX(-100%); }
+.mv--wei .mv-car .mv-roue { inset: auto; aspect-ratio: 1; border-radius: 50%; background-image: var(--mv); transform: rotate(-713deg); left: 51.079%; top: 72.660%; width: 9.60%; background-size: 1041.7% 814.8%; background-position: 56.503% 82.826%; }
+.mv--wei .mv-roue + .mv-roue { display: none; }
+@media (min-width: 761px) {
+  .is-wide .mv--wei { background: linear-gradient(#2e7a3a 88.82%, #1a3420 88.82%); }
+  .is-wide .mv--wei .mv-car .mv-roue { transform: rotate(-1273deg); left: 22.022%; top: 73.908%; width: 5.40%; background-size: 1851.9% 825.0%; background-position: 23.279% 84.103%; }
+  .is-wide .mv--wei .mv-car .mv-roue + .mv-roue { display: block; left: 71.953%; top: 73.908%; width: 5.40%; background-size: 1851.9% 825.0%; background-position: 76.060% 84.103%; }
+}
+.work-list--grid .mv--wei.is-go .mv-car, .work-list--grid .mv--wei.is-go .mv-car .mv-roue { transform: none; transition: transform 1.6s cubic-bezier(.16, .8, .24, 1); }
+@media (prefers-reduced-motion: reduce) { .mv { display: none; } }
+@media print { .mv { display: none; } }

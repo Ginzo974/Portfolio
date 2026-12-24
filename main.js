@@ -477,6 +477,45 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
   const linkName = p => p.link.includes('behance.net') ? 'Behance' : new URL(p.link, location.href).host;
   const phoneQ = matchMedia('(max-width: 760px)');
   const rmQ = matchMedia('(prefers-reduced-motion: reduce)');   // relue à chaque changement (animations de la galerie)
+
+  /* ---------- un mouvement par carte (style.css, .mv) ----------
+     Préparé seulement si la carte est encore hors de l'écran et son image prête :
+     une carte déjà vue ne change jamais sous les yeux. Joué une fois, puis retiré.
+     Rien en mouvement réduit. */
+  const MOVES = {
+    veto: '<span class="mv-fond"></span><span class="mv-dessus"></span><span class="mv-img"></span>',
+    doublure: '<span class="mv-fond"></span><span class="mv-img mv-derriere"></span><span class="mv-img mv-devant"></span>',
+    wei: '<span class="mv-img mv-car"><span class="mv-roue"></span><span class="mv-roue"></span></span>',
+  };
+  function cardMoves() {
+    if (EDITION !== 'ux' || !gridList) return;
+    const away = c => { const r = c.getBoundingClientRect(); return r.top >= innerHeight || r.bottom <= 0; };
+    const playIO = new IntersectionObserver(es => es.forEach(({ isIntersecting, target: c }) => {
+      const mv = $('.mv', c);
+      if (!isIntersecting || !mv) return;
+      playIO.unobserve(c);
+      // finie, interrompue ou absente, l'animation rend toujours la main à l'image
+      const end = el => Promise.all(el.getAnimations().map(a => a.finished)).catch(() => {});
+      mv.classList.add('is-go');
+      end($('.mv-img', mv)).then(() => { mv.classList.add('is-off'); return end(mv); }).then(() => mv.remove());
+    }), { threshold: .4 });
+    const nearIO = new IntersectionObserver(es => es.forEach(({ isIntersecting, target: c }) => {
+      if (!isIntersecting) return;
+      nearIO.unobserve(c);
+      const img = $('img', c), id = PROJECTS[+c.closest('[data-i]').dataset.i].id;
+      const ready = () => img.decode().catch(() => {}).then(() => {
+        if (rmQ.matches || !img.naturalWidth || !away(c)) return;
+        c.insertAdjacentHTML('beforeend', `<span class="mv mv--${id}">${MOVES[id]}</span>`);
+        c.lastElementChild.style.setProperty('--mv', `url("${img.currentSrc}")`);
+        playIO.observe(c);
+      });
+      if (img.complete && img.naturalWidth) ready(); else img.addEventListener('load', ready, { once: true });
+    }), { rootMargin: '100% 0px' });
+    $$('.work-row[data-i]', list).forEach(b => { if (MOVES[PROJECTS[+b.dataset.i].id]) nearIO.observe($('.card-cover', b)); });
+    // l'image change de cadrage (téléphone ou ordinateur), ou le mouvement est refusé : plus de calque
+    [phoneQ, rmQ].forEach(q => q.addEventListener('change', () => $$('.mv', list).forEach(m => m.remove())));
+  }
+  cardMoves();
   const SIZES = {
     hero: '(max-width: 760px) 100vw, min(calc(100vw - 64px), 1616px)',
     heroBrowser: '(max-width: 760px) 62vw, min(calc(100vw - 88px), 1616px)',   // fenêtre sur toute la largeur de la fiche

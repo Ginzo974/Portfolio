@@ -18,7 +18,7 @@ Standards à respecter à chaque modification, avec les commandes pour les véri
 - Veto, Doublure et WEI & GO ont chacun leur design system, indépendant : un chapitre dans la fiche (images `ds-*`) et une documentation, ouverte par le bouton du chapitre (`cta: { href, label }` à côté de `text` dans projects.js).
 - Documentations : `proto/<veto|doublure|wei-go>/design-system/`. `proto/doc.js` porte le comportement commun (aperçus, états, code, copie), sans aucun style : chaque page a sa DA. Veto et Doublure affichent les composants avec le vrai `style.css` du prototype ; ceux de WEI & GO sont recréés dans `composants.css` d'après les mesures du site en ligne. Contrôle : `python tests/systemes_doc.py`.
 - Valeurs : `proto/<projet>/tokens.json` est la source, `python tests/systemes.py ecrire` génère `tokens.css` et vérifie les contrastes.
-- Accueil : 3 cartes, la dernière en pleine largeur (`cover.wide`, `card-wide-*`).
+- Accueil : 3 cartes, la dernière en pleine largeur (`cover.wide`, `card-wide-*`). Chacune a un mouvement joué une fois (main.js, `cardMoves` ; style.css, `.mv`) : des calques découpés dans l’image de la carte. **Refaire une image de carte = recaler ses découpes et ses couleurs**, puis `python tests/cartes.py`.
 - `main.js` lit EDITION et ROOT ; les images sont dans `assets/projects/<id>/`.
 - Polices (Anybody à axe wdth, Martian Mono) et Lenis auto-hébergés dans `assets/fonts` et `assets/vendor` : aucune requête externe, à garder ainsi.
 - Les liens CSS/JS portent un `?v=AAAAMMJJ` : le changer dans index.html et brand/index.html à chaque modification de style.css, main.js ou projects.js, puis régénérer en/.
