@@ -46,32 +46,12 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="/assets/quentin-band-1400.webp" imagesrcset="/assets/quentin-band-800.webp 800w, /assets/quentin-band-1400.webp 1400w" imagesizes="(max-width: 760px) 45vw, 48vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/vendor/lenis.css">
-<link rel="stylesheet" href="/style.css?v=20261224g">
+<link rel="stylesheet" href="/style.css?v=20261224h">
 <!-- chargés pendant la lecture de la page, exécutés dans cet ordre une fois qu’elle est lue -->
 <script defer src="/assets/vendor/lenis.min.js"></script>
-<script defer src="/projects.en.js?v=20261224g"></script>
-<script defer src="/main.js?v=20261224g"></script>
-<script>
-// JS actif : les états de départ des animations s'appliquent. Si main.js n'a pas fini de s'initialiser en 4 s,
-// ou si une erreur survient avant l'entrée du nom (is-named), tout s'affiche dans son état final,
-// et la liste des travaux de secours (celle du noscript) est posée si la liste est restée vide.
-document.documentElement.classList.add('js');
-function qlShowAll() {
-  var h = document.documentElement;
-  if (h.classList.contains('is-named')) return;
-  h.classList.remove('js');
-  var ns = document.querySelector('#travaux noscript'), list = document.querySelector('.work-list');
-  if (ns && !document.querySelector('.work-list--static') && !(list && list.children.length)) ns.insertAdjacentHTML('afterend', ns.textContent);
-}
-setTimeout(function () { if (!window.__qlBooted) qlShowAll(); }, 4000);
-// erreur de script ou promesse rejetée sans suite (pas un fichier manquant : sans capture,
-// window ne les reçoit pas)
-addEventListener('error', qlShowAll);
-addEventListener('unhandledrejection', qlShowAll);
-try { var t = localStorage.getItem('ql-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-// barre du navigateur mobile aux couleurs du thème (mise à jour par main.js au changement)
-if (document.documentElement.dataset.theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#f4f6ff';
-</script>
+<script defer src="/projects.en.js?v=20261224h"></script>
+<script defer src="/main.js?v=20261224h"></script>
+<script src="/assets/depart.js?v=20261224h"></script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>

@@ -6,16 +6,13 @@
 <title>Page introuvable, Quentin Louis</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#09090b">
-<!-- Page d'erreur autonome (pas de main.js) : servie à n'importe quelle adresse,
+<!-- Page d'erreur autonome (pas de main.js ni de style.css) : servie à n'importe quelle adresse,
      d'où les chemins partant de la racine. Au déploiement, la déclarer comme
      page 404 de l'hébergeur. -->
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/anybody-latin.woff2" crossorigin>
-<script>
-try { var t = localStorage.getItem('ql-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-if (document.documentElement.dataset.theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#f4f6ff';
-</script>
+<script src="/assets/404-tete.js?v=1"></script>
 <style>
 /* polices auto-hébergées, comme style.css (chemins depuis la racine) */
 @font-face { font-family: "Anybody"; src: url("/assets/fonts/anybody-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -121,43 +118,6 @@ main.wrap { position: relative; flex: 1; display: flex; flex-direction: column; 
     <a class="btn" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Retour à l’accueil</a>
   </div>
 </main>
-<script>
-// 404 ajusté à la largeur du contenu, comme le nom de l'accueil : mesuré à
-// 100 px, puis agrandi ; le plafond en hauteur (téléphone à l'horizontale,
-// écran bas) est en CSS. Tant qu'Anybody n'est pas là, la taille en cqi reste :
-// ajuster la police de secours décalerait la page deux fois.
-(function () {
-  var FONT = '850 100px Anybody';
-  // blanc de part et d'autre des chiffres, en em : avant le premier 4, après le
-  // dernier (interlettrage final compris). Vaut pour « 404 » en Anybody 850,
-  // wdth 100, interlettrage -.02em : ce sont les chiffres qui vont bord à bord
-  var INK_L = .0213, INK_R = .0074;
-  var main = document.querySelector('main'), code = document.querySelector('.code'), txt = code.firstElementChild, foot = document.querySelector('.foot');
-  function fit() {
-    if (document.fonts && !document.fonts.check(FONT)) return;
-    var cs = getComputedStyle(main);
-    var avail = main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    code.style.fontSize = '100px';
-    txt.style.marginLeft = '';
-    // hauteur du reste de la page (barre du haut, légende, marges), mesurée à 100 px
-    var rest = document.querySelector('.top').offsetHeight + parseFloat(cs.paddingBottom) +
-      foot.getBoundingClientRect().bottom - code.getBoundingClientRect().bottom;
-    var w = txt.getBoundingClientRect().width - 100 * (INK_L + INK_R);
-    var k = 100 / code.offsetHeight;
-    code.style.fontSize = '';
-    if (w <= 0) return;
-    code.style.setProperty('--fsw', (100 * avail / w).toFixed(2) + 'px');
-    code.style.setProperty('--rest', rest.toFixed(1) + 'px');
-    code.style.setProperty('--k', k.toFixed(4));
-    txt.style.marginLeft = -INK_L + 'em';
-  }
-  // --fsw et --rest ne dépendent que de la largeur ; la hauteur suit en CSS
-  var lastW = 0;
-  function onResize() { if (innerWidth !== lastW) { lastW = innerWidth; fit(); } }
-  onResize();
-  addEventListener('resize', onResize);
-  if (document.fonts) document.fonts.load(FONT).then(fit, function () {});
-})();
-</script>
+<script src="/assets/404.js?v=1"></script>
 </body>
 </html>

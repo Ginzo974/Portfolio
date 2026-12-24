@@ -11,7 +11,7 @@ D = os.path.dirname(os.path.abspath(__file__)); B = start() + '/'
 noms = lambda f: [n[1] or n[2] for n in re.findall(r"""^\s*check\((f?)(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")""", open(f'{D}/{f}', encoding='utf-8').read(), re.M)]
 NAMES, BRAND = noms('smoke.py'), noms('brand_smoke.py')
 N = 5
-RESTE = [('anglais.py',), ('systemes.py',), ('systemes_doc.py',), ('veto_fiche.py', 'veto'), ('veto_fiche.py', 'doublure'), ('agrandir.py',), ('lien_direct.py',), ('veto_axe.py',), ('doublure_axe.py',)]
+RESTE = [('anglais.py',), ('systemes.py',), ('systemes_doc.py',), ('veto_fiche.py', 'veto'), ('veto_fiche.py', 'doublure'), ('agrandir.py',), ('lien_direct.py',), ('entetes.py',), ('veto_axe.py',), ('doublure_axe.py',)]
 
 
 def go(job):
