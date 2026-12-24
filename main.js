@@ -629,8 +629,10 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     $('.g-play-lbl', btn).textContent = play ? 'Pause' : tr('Lecture', 'Play');
     btn.classList.toggle('is-paused', !play);
     el._on = play && !!el._vis;
+    // lecture refusée (iPhone en économie d'énergie) : le bouton propose de la lancer
+    const run = v => v.play().catch(e => { if (e.name === 'NotAllowedError') { el._play = false; animSet(el); } });
     if (!el._on) { if (el._v) el._v.pause(); return; }
-    if (el._v) { el._v.play().catch(() => {}); return; }
+    if (el._v) { run(el._v); return; }
     if (!img.complete || !img.naturalWidth) { img.addEventListener('load', () => { if (el.isConnected) animSet(el); }, { once: true }); return; }
     const v = el._v = document.createElement('video');
     v.muted = v.loop = v.playsInline = true;
@@ -638,7 +640,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
     v.src = phoneQ.matches && el.dataset.animS || el.dataset.anim;
     img.after(v);
-    v.play().catch(() => {});
+    run(v);
   }
   // vidéo : lecture automatique une seule fois par ouverture ; une pause choisie reste une pause
   function vidSet(v) {
@@ -848,6 +850,7 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     if (current < 0) return;
     current = target = -1;
     unwatchCase();   // animations et observateurs de la fiche : arrêtés
+    $$('video', caseBody).forEach(v => v.pause());   // la fiche reste dans la page, cachée : rien n'y tourne
     caseEl.classList.remove('is-direct');
     wakeCards();
     if (lateBoot) lateBoot();
@@ -1087,7 +1090,8 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
       d.classList.remove('is-in');
       const f = flight(thumb(), true); if (f) await f.finished.catch(() => {});
       d.close(); busy = false;
-      set[k].focus({ preventScroll: true });
+      const home = current >= 0 ? set[k] : lastFocus;   // fiche fermée entre-temps : le focus va à sa carte
+      if (home) home.focus({ preventScroll: true });
     };
     d.addEventListener('cancel', e => { e.preventDefault(); close(); });
     // les touches restent ici : Échap ne ferme pas la fiche, les flèches ne changent pas de projet
@@ -1136,7 +1140,8 @@ document.documentElement.classList.add('booted');   // même tard (CDN lent) : l
     if (zoom && zoom.isOpen) { zoom.shut(); if (i === current) return; }
     // « suivant » du navigateur vers une image déjà refermée : la fiche reste devant
     if (current >= 0 && i === current) { if (history.state && history.state.zoom) history.back(); return; }
-    if (i >= 0) return openCase(i, { push: false });
+    // l'entrée d'avant n'est plus forcément l'accueil : « Fermer » ferme, sans revenir en arrière
+    if (i >= 0) { pushed = false; return openCase(i, { push: false }); }
     const wasOpen = current >= 0, f = lastFocus;
     pushed = false; doClose();
     // le retour vers une adresse à ancre (#methode…) fait sauter la page vers

@@ -11,5 +11,8 @@ reports/
 mise-a-niveau/
 .claude/
 
+# anciennes animations, remplacées par les vidéos .anim.mp4 : gardées dans le dépôt, pas en ligne
+*.anim.webp
+
 # réglages locaux de la skill Impeccable
 .impeccable/

@@ -1,7 +1,9 @@
-"""Le mouvement des trois cartes de l'accueil : préparé sans être vu, joué une fois, retiré, jamais en mouvement réduit.
+"""Le mouvement des trois cartes de l'accueil : préparé sans être vu, joué une fois, retiré, jamais en mouvement réduit,
+et ses calques posés pile sur l'image.
 python tests/cartes.py"""
-import sys
+import io, sys
 from concurrent.futures import ThreadPoolExecutor
+from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 from _serveur import start
 
@@ -34,6 +36,22 @@ def essai(w, h, mode, page):
     return R
 
 
+def pose(w, h, decale=''):
+    """À la dernière image du mouvement, les calques tombent sur l'image de la carte. Comparé au quart de la taille : le lissage des lettres ne compte pas."""
+    R = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel='msedge')
+        for k in range(3):
+            g = b.new_page(viewport={'width': w, 'height': h}); g.goto(B + '/'); g.wait_for_timeout(900); r = g.locator('.card-cover').nth(k)
+            if decale: g.add_style_tag(content=decale)
+            g.evaluate(f"k => scrollTo({{ top: scrollY + {C}[k].getBoundingClientRect().top - innerHeight - 40, behavior: 'instant' }})", k); g.wait_for_timeout(600); g.evaluate(f"k => {C}[k].scrollIntoView({{ block: 'center', behavior: 'instant' }})", k)
+            g.wait_for_function(f"k => {{ const m = {C}[k].querySelector('.mv.is-go'), a = m ? m.getAnimations({{ subtree: true }}) : []; a.forEach(x => {{ x.pause(); x.currentTime = x.effect.getComputedTiming().endTime - .01; }}); window.A = a; return a.length > 0; }}", arg=k); g.wait_for_timeout(100)
+            vue = lambda: (lambda i: i.resize((i.width // 4, i.height // 4), Image.BOX))(Image.open(io.BytesIO(r.screenshot())).convert('L')); a = vue(); g.evaluate('A.forEach(x => x.play())'); g.wait_for_timeout(900); d = ImageChops.difference(a, vue()).histogram(); n = sum(d[41:]) / sum(d) * 100
+            R.append((f'{w} carte {k} : calques bien posés ({n:.2f} % d’écart)', n < .8))   # lissage normal : 0,4 % au plus ; calque décalé de 2 % : 1,9 % au moins; g.close()
+        b.close()
+    return R
+
+
 def bords(_):
     """Cas limites : clic pendant le mouvement, fenêtre qui change de format, lien direct, édition Brand."""
     R = []; ok = lambda n, v: R.append((n, bool(v)))
@@ -49,6 +67,6 @@ def bords(_):
 
 if __name__ == '__main__':
     J = [(1440, 900, '', ''), (390, 844, '', ''), (2300, 1300, '', ''), (1440, 900, 'mouvement réduit', ''), (820, 1180, '', 'en/')]
-    with ThreadPoolExecutor(6) as x: L = [x.submit(essai, *a) for a in J] + [x.submit(bords, 0)]; R = [r for f in L for r in f.result()]
+    with ThreadPoolExecutor(5) as x: L = [x.submit(essai, *a) for a in J] + [x.submit(bords, 0), x.submit(pose, 1440, 900), x.submit(pose, 390, 844)]; R = [r for f in L for r in f.result()]
     bad = [n for n, v in R if not v]; [print('  à revoir', n) for n in bad]
     print(f'{len(R)} contrôles :', 'OK' if not bad else f'{len(bad)} à revoir'); sys.exit(bool(bad))

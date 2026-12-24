@@ -80,7 +80,7 @@ LOTS = [[('', f"{CLIC}('.theme-btn'); {CLIC}('.inspect-btn')"), ('en/', None), (
 def garde():
     if not any('cache-control' in {h['key'].lower() for h in r['headers']} for r in REGLES): return
     c = lambda u: entetes(u).get('cache-control', '')
-    for u in ('/style.css?v=1', '/main.js?v=1', '/projects.en.js?v=1', '/assets/CV_Quentin_LOUIS.pdf?v=1', '/proto/veto/app.js?v=1', '/assets/fonts/anybody-latin.woff2'): ok(f'{u} : gardé un an', LONG in c(u))
+    for u in ('/style.css?v=1', '/main.js?v=1', '/projects.en.js?v=1', '/assets/CV_Quentin_LOUIS.pdf?v=1', '/proto/veto/app.js?v=1', '/assets/fonts/anybody-latin.woff2', '/assets/cv-apercu-400.webp?v=1', '/proto/veto/fonts/archivo-latin.woff2'): ok(f'{u} : gardé un an', LONG in c(u))
     for u in ('/', '/en/', '/?v=1', '/brand/', '/proto/veto/', '/404.html', '/proto/doc.js', '/proto/veto/tokens.json', '/assets/CV-Quentin-Louis.pdf', '/style.css'): ok(f'{u} : redemandé à chaque visite', not c(u))
     for u in ('/assets/projects/veto/card-cover-808.webp', '/assets/projects/veto/demo.mp4', '/assets/favicon.svg'): ok(f'{u} : gardé un jour', c(u).startswith('public, max-age=86400'))
 

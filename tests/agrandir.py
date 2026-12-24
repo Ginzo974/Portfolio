@@ -58,7 +58,14 @@ def retours():
         ouvre(); g.go_back(); g.wait_for_timeout(500); a = g.evaluate(E); g.go_back(); g.wait_for_timeout(1100); c = g.evaluate(E)
         R.append((f'deux retours : image, puis fiche {a} {c}', a[:2] == [False, True] and a[2] and c == [False, False, '']))
         ouvre(); g.keyboard.press('Escape'); g.wait_for_timeout(600); g.locator('button.case-close').first.click(); g.wait_for_timeout(1100); c = g.evaluate(E)
-        R.append((f"image fermée, puis bouton Fermer : retour à l'accueil {c}", c == [False, False, ''])); b.close()
+        R.append((f"image fermée, puis bouton Fermer : retour à l'accueil {c}", c == [False, False, '']))
+        # image fermée, projet suivant, puis « suivant » du navigateur : « Fermer » ferme du premier coup
+        g.locator('.work-row[data-i]').first.click(); g.wait_for_timeout(1200); g.evaluate("document.querySelector('.g-zoom').click()"); g.wait_for_timeout(600); g.keyboard.press('Escape'); g.wait_for_timeout(600)
+        g.keyboard.press('ArrowRight'); g.wait_for_timeout(900); g.evaluate('history.forward()'); g.wait_for_timeout(1000); a = g.evaluate(E); g.locator('button.case-close').first.click(); g.wait_for_timeout(1100); c = g.evaluate(E)
+        R.append((f"« suivant » vers une image fermée, puis Fermer : du premier coup {a} {c}", a[1] and c == [False, False, '']))
+        # deux retours presque ensemble : le focus revient à la carte
+        ouvre(); g.evaluate('history.back()'); g.wait_for_timeout(60); g.evaluate('history.back()'); g.wait_for_timeout(1500); c = g.evaluate(E); f = g.evaluate("document.activeElement.className")
+        R.append((f"deux retours très rapides : tout est fermé, focus sur la carte {c} « {f} »", c == [False, False, ''] and 'work-row' in f)); b.close()
     return R
 
 
