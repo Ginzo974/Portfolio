@@ -7,7 +7,7 @@ Standards à respecter à chaque modification, avec les commandes pour les véri
 
 ## Travailler sur deux PC
 
-- Toujours `git pull` avant de commencer, commit + push en fin de session.
+- Toujours `git pull` avant de commencer. Commit local à chaque étape ; **push seulement après l’accord de Quentin, redemandé à chaque fois** : un push met le site en ligne.
 - Aperçu local : `python -m http.server 5178` à la racine, puis http://localhost:5178 (et /brand/).
 
 ## Structure
@@ -23,13 +23,14 @@ Standards à respecter à chaque modification, avec les commandes pour les véri
 - Polices (Anybody à axe wdth, Martian Mono) et Lenis auto-hébergés dans `assets/fonts` et `assets/vendor` : aucune requête externe, à garder ainsi.
 - Les liens CSS/JS portent un `?v=AAAAMMJJ` : le changer dans index.html et brand/index.html à chaque modification de style.css, main.js ou projects.js, puis régénérer en/.
 - `vercel.json` : protections du navigateur et durée de garde des fichiers. Un fichier appelé avec `?v=` est gardé un an chez le visiteur : toujours changer ce numéro quand le fichier change, prototypes et documentations compris (contrôlé par `tests/entetes.py`). Une image remplacée sous le même nom peut rester ancienne un jour. Aucun script écrit dans une page : la CSP le bloque, le mettre dans un fichier (`assets/depart.js`, `assets/404.js`).
-- `tests/` : Playwright Python sur Edge (`channel="msedge"`). `smoke.py` (long, filtre `SMOKE_ONLY`) et `brand_smoke.py`. Exclu du site par `.vercelignore`. Pour une petite retouche, ne pas relancer toute la suite.
+- `tests/` : Playwright Python sur Edge (`channel="msedge"`). `smoke.py` (long, filtre `SMOKE_ONLY`) et `brand_smoke.py`. Exclu du site par `.vercelignore`. Tout lancer : `python tests/tout.py` (`accueil` ou `reste` pour une moitié). Comparer les écrans avant et après : `python tests/visuel.py`. Débordements de 320 à 2300 px : `python tests/ecrans.py`. Vitesse, sans rien d’autre en cours : `python tests/vitesse.py`. Pour une petite retouche, ne lancer que les suites concernées.
 
 ## Règles
 
 - Textes en français avec typographie française : espace fine insécable (U+202F) avant « : ; ? ! », insécable entre nombre et unité.
 - Pas d'emojis, pas de tirets cadratins, pas de tournures génériques « IA ».
 - Accessibilité RGAA/WCAG : axe-core sans violation, mouvement réduit respecté.
-- Garder les fins de ligne CRLF de index.html, main.js et projects.js lors d'éditions par script.
+- Garder les fins de ligne CRLF de index.html, brand/index.html, en/index.html, 404.html, main.js, style.css, projects.js et projects.en.js lors d'éditions par script (Python avec `newline=''`, jamais `sed -i`).
+- Dépôt public : `brouillons/`, `reports/`, `research_notes/` et `mise-a-niveau/` restent sur le PC (`.gitignore`). Ajouter les fichiers un par un, jamais `git add -A`.
 - Garde-fou volontaire dans main.js : `navigator.webdriver` bloque les liens mailto pendant les tests. À conserver.
 - CV PDF dans `assets/` : après remplacement, mettre à jour la taille affichée (Ko) et l'aperçu `cv-apercu-*`. Si le PDF s'ouvre sur le panneau des pièces jointes, retirer la pièce jointe « Content Credentials » et mettre /PageMode /UseNone.

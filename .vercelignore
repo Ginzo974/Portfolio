@@ -4,10 +4,12 @@ tests/
 CLAUDE.md
 STANDARDS.md
 
-# brouillons de rédaction : dans le dépôt, pas en ligne
+# brouillons et notes de travail : ni dans le dépôt (.gitignore), ni en ligne
 brouillons/
 research_notes/
 reports/
+mise-a-niveau/
+.claude/
 
 # réglages locaux de la skill Impeccable
 .impeccable/

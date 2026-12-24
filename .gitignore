@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 .vercel/
+
+# jamais dans ce dépôt public : brouillons, recherches, notes de travail
+brouillons/
+reports/
+research_notes/
+mise-a-niveau/
+.impeccable/
