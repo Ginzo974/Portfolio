@@ -32,7 +32,7 @@ Composant/Candidat · 5 propriétés => Component/Candidate · 5 properties
 >Disponibilité</dt> => >Availability</dt>
 Dès maintenant, en CDI => Now, permanent role
 >Expérience</dt><dd>4 alternances depuis 2022 => >Experience</dt><dd>4 work-study jobs since 2022
->Formation</dt><dd>Mastère, ESD Bordeaux => >Education</dt><dd>Master’s level, ESD Bordeaux
+>Formation</dt><dd>Mastère Bac+5, ESD Bordeaux => >Education</dt><dd>Master’s level (Bac+5), ESD Bordeaux
 >Langues</dt><dd>Français, anglais B2 => >Languages</dt><dd>French, English (B2)
 Je conçois des produits où l’IA fait le travail et où l’humain garde la décision. Je les prototype moi-même dans le code, accessibilité comprise (RGAA, WCAG). => I design products where AI does the work and people keep the decision. I prototype them myself in code, accessibility included (WCAG).
 >Agents IA< => >AI agents<
@@ -92,7 +92,7 @@ Crealise Réunion, Digital College. Une formation surtout tournée vers le marke
 Assistant en direction artistique, Livingstone => Art direction assistant, Livingstone
 Campagne réseaux sociaux des écoles de la CCI Réunion. Visuels Photoshop, templates vidéo et montages Premiere Pro. => Social media campaign for the schools of the Réunion chamber of commerce. Photoshop visuals, video templates and Premiere Pro edits.
 Départ pour Bordeaux => Moving to Bordeaux
-Mastère Digital Design &amp; Creative Technologies à l’ESD Bordeaux, de 2024 à 2026. => Master’s-level course in Digital Design &amp; Creative Technologies at ESD Bordeaux, from 2024 to 2026.
+Mastère Digital Design &amp; Creative Technologies à l’ESD Bordeaux, de 2024 à 2026. Diplôme obtenu, niveau Bac+5. => Master’s-level course in Digital Design &amp; Creative Technologies at ESD Bordeaux, from 2024 to 2026. Completed, five years of higher education in total.
 >9 250 km< => >9,250 km<
 UI/UX designer &amp; intégrateur web, Startec Energy => UI/UX designer &amp; web integrator, Startec Energy
 Refonte du site Neogy et création d’un design system, maquettes de <span lang="en">landing pages</span>, intégration et gestion des sites sur WordPress. => Redesign of the Neogy website and creation of a design system, landing page mockups, building and managing the websites on WordPress.
