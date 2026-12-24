@@ -17,7 +17,7 @@ Validés par Quentin le 24 décembre 2026. À respecter à chaque modification ;
 | | Standard | Vérifier |
 |---|---|---|
 | S1 | Aucun mot de passe, clé ou jeton dans le dépôt, qui est public | relecture avant chaque commit |
-| S2 | Cinq protections envoyées au navigateur : HSTS, CSP, nosniff, Referrer-Policy, anti-cadre | `curl -I` sur le site en ligne |
+| S2 | Cinq protections envoyées au navigateur : HSTS, CSP, nosniff, Referrer-Policy, anti-cadre | `python tests/entetes.py`, puis `--en-ligne` après publication |
 | S3 | Rien venant de l'adresse de la page ou d'une saisie n'est affiché sans contrôle | relecture |
 | S4 | Aucun service extérieur : polices, scripts et images sont dans le dépôt | compris dans `tout.py` |
 | S5 | Aucune donnée personnelle hors e-mail et CV | relecture |
